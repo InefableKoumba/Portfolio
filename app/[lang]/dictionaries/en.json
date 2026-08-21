@@ -51,7 +51,7 @@
         "platforms": ["Android", "iOS"],
         "tags": ["MOBILE GAME", "REALTIME TRIVIA", "TOURNAMENTS"],
         "description": "Real-time multiplayer trivia game app where players compete live in trivia battles and tournaments, fully playable even offline.",
-        "link": "https://koyeba.inefable.dev"
+        "link": "https://play.google.com/store/apps/details?id=me.inefable.koyeba"
       },
       {
         "id": "rhodium",

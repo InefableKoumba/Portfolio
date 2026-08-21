@@ -51,7 +51,7 @@
         "platforms": ["Android", "iOS"],
         "tags": ["JEU MOBILE", "QUIZ TEMPS RÉEL", "TOURNOIS"],
         "description": "Jeu mobile de quiz et de défis en direct où les joueurs s'affrontent en temps réel dans des tournois de culture générale, jouable même hors-ligne.",
-        "link": "https://koyeba.inefable.dev"
+        "link": "https://play.google.com/store/apps/details?id=me.inefable.koyeba"
       },
       {
         "id": "rhodium",

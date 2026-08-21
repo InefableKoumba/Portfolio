@@ -579,8 +579,9 @@ export const PROJECTS_DATA: Record<string, ProjectDetail> = {
       },
     ],
     links: {
-      live: "https://koyeba.inefable.dev",
+      live: "",
       github: "",
+      playStore: "https://play.google.com/store/apps/details?id=me.inefable.koyeba",
     },
   },
   rhodium: {
