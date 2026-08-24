@@ -130,12 +130,6 @@ export default function Nav({ dict, locale }: NavProps) {
                 </a>
               );
             })}
-            <Link
-              href={`/${locale}/post-ideas`}
-              className="relative font-ibm-sans text-xs font-bold tracking-wider uppercase px-3 py-1.5 rounded-full no-underline transition-all duration-300 text-brand-signal bg-brand-signal/10 hover:bg-brand-signal/20 border border-brand-signal/30 flex items-center gap-1"
-            >
-              <span>⚡ Ideas</span>
-            </Link>
           </div>
 
           {/* Right Action Cluster */}

@@ -26,8 +26,8 @@ export default function GrainyGradients() {
         className="absolute -top-[15%] -left-[10%] w-[55vw] h-[55vw] max-w-[700px] max-h-[700px] rounded-full blur-[90px] opacity-40 mix-blend-screen animate-pulse"
         style={{
           background:
-            'radial-gradient(circle, rgba(94, 234, 212, 0.45) 0%, rgba(14, 26, 43, 0) 70%)',
-          animationDuration: '8s',
+            "radial-gradient(circle, rgba(94, 234, 212, 0.45) 0%, rgba(14, 26, 43, 0) 70%)",
+          animationDuration: "8s",
         }}
       />
 
@@ -36,7 +36,7 @@ export default function GrainyGradients() {
         className="absolute -top-[10%] -right-[15%] w-[65vw] h-[65vw] max-w-[850px] max-h-[850px] rounded-full blur-[100px] opacity-50 mix-blend-screen"
         style={{
           background:
-            'radial-gradient(circle, rgba(255, 178, 56, 0.5) 0%, rgba(220, 120, 20, 0.25) 45%, rgba(14, 26, 43, 0) 75%)',
+            "radial-gradient(circle, rgba(255, 178, 56, 0.5) 0%, rgba(220, 120, 20, 0.25) 45%, rgba(14, 26, 43, 0) 75%)",
         }}
       />
 
@@ -45,7 +45,7 @@ export default function GrainyGradients() {
         className="absolute top-[40%] -left-[15%] w-[50vw] h-[50vw] max-w-[650px] max-h-[650px] rounded-full blur-[120px] opacity-30 mix-blend-screen"
         style={{
           background:
-            'radial-gradient(circle, rgba(94, 234, 212, 0.35) 0%, rgba(14, 26, 43, 0) 70%)',
+            "radial-gradient(circle, rgba(94, 234, 212, 0.35) 0%, rgba(14, 26, 43, 0) 70%)",
         }}
       />
 
@@ -54,7 +54,7 @@ export default function GrainyGradients() {
         className="absolute top-[65%] -right-[10%] w-[60vw] h-[60vw] max-w-[750px] max-h-[750px] rounded-full blur-[110px] opacity-40 mix-blend-screen"
         style={{
           background:
-            'radial-gradient(circle, rgba(255, 178, 56, 0.4) 0%, rgba(200, 100, 30, 0.2) 50%, rgba(14, 26, 43, 0) 75%)',
+            "radial-gradient(circle, rgba(255, 178, 56, 0.4) 0%, rgba(200, 100, 30, 0.2) 50%, rgba(14, 26, 43, 0) 75%)",
         }}
       />
 
@@ -62,9 +62,9 @@ export default function GrainyGradients() {
       <div
         className="absolute inset-0 opacity-[0.45] mix-blend-overlay"
         style={{
-          filter: 'url(#grainy-noise)',
+          filter: "url(#grainy-noise)",
         }}
       />
     </div>
-  )
+  );
 }

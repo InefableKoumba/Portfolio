@@ -6,100 +6,100 @@
 ═══════════════════════════════════════════════════════ */
 @theme inline {
   /* ── Colors (Personal Brand Launch Plan Design System) ── */
-  --color-primary:                  #FFB238;
-  --color-on-primary:               #0E1A2B;
-  --color-primary-container:        #16263D;
-  --color-on-primary-container:     #F5F3EC;
-  --color-primary-fixed:            #FFB238;
+  --color-primary: #ffb238;
+  --color-on-primary: #0e1a2b;
+  --color-primary-container: #16263d;
+  --color-on-primary-container: #f5f3ec;
+  --color-primary-fixed: #ffb238;
 
-  --color-secondary:                #5EEAD4;
-  --color-on-secondary:             #0E1A2B;
-  --color-secondary-container:      #16263D;
-  --color-on-secondary-container:   #5EEAD4;
-  --color-secondary-fixed:          #5EEAD4;
+  --color-secondary: #5eead4;
+  --color-on-secondary: #0e1a2b;
+  --color-secondary-container: #16263d;
+  --color-on-secondary-container: #5eead4;
+  --color-secondary-fixed: #5eead4;
 
-  --color-tertiary:                 #FFB238;
-  --color-on-tertiary:              #0E1A2B;
-  --color-tertiary-container:       #16263D;
-  --color-tertiary-fixed:           #FFB238;
+  --color-tertiary: #ffb238;
+  --color-on-tertiary: #0e1a2b;
+  --color-tertiary-container: #16263d;
+  --color-tertiary-fixed: #ffb238;
 
-  --color-surface:                  #0E1A2B;
-  --color-surface-dim:              #0A1320;
-  --color-surface-bright:           #16263D;
-  --color-surface-variant:          #16263D;
-  --color-surface-container-lowest: #0A1320;
-  --color-surface-container-low:    #0E1A2B;
-  --color-surface-container:        #16263D;
-  --color-surface-container-high:   #1E324F;
-  --color-surface-container-highest:#263E60;
-  --color-surface-tint:             #FFB238;
+  --color-surface: #0e1a2b;
+  --color-surface-dim: #0a1320;
+  --color-surface-bright: #16263d;
+  --color-surface-variant: #16263d;
+  --color-surface-container-lowest: #0a1320;
+  --color-surface-container-low: #0e1a2b;
+  --color-surface-container: #16263d;
+  --color-surface-container-high: #1e324f;
+  --color-surface-container-highest: #263e60;
+  --color-surface-tint: #ffb238;
 
-  --color-on-surface:               #F5F3EC;
-  --color-on-surface-variant:       #9FB0C3;
-  --color-on-background:            #F5F3EC;
-  --color-background:               #0E1A2B;
+  --color-on-surface: #f5f3ec;
+  --color-on-surface-variant: #9fb0c3;
+  --color-on-background: #f5f3ec;
+  --color-background: #0e1a2b;
 
-  --color-outline:                  #334866;
-  --color-outline-variant:          #23354E;
+  --color-outline: #334866;
+  --color-outline-variant: #23354e;
 
-  --color-inverse-surface:          #F5F3EC;
-  --color-inverse-on-surface:       #0E1A2B;
+  --color-inverse-surface: #f5f3ec;
+  --color-inverse-on-surface: #0e1a2b;
 
   /* ── Brand Specific Colors ── */
-  --color-brand-bg:                 #0E1A2B;
-  --color-brand-card:               #16263D;
-  --color-brand-signal:             #FFB238;
-  --color-brand-data:               #5EEAD4;
-  --color-brand-text:               #F5F3EC;
-  --color-brand-muted:              #9FB0C3;
+  --color-brand-bg: #0e1a2b;
+  --color-brand-card: #16263d;
+  --color-brand-signal: #ffb238;
+  --color-brand-data: #5eead4;
+  --color-brand-text: #f5f3ec;
+  --color-brand-muted: #9fb0c3;
 
   /* ── Spacing ── */
-  --spacing-section-gap:    128px;
-  --spacing-gutter:         32px;
+  --spacing-section-gap: 128px;
+  --spacing-gutter: 32px;
   --spacing-margin-desktop: 80px;
-  --spacing-margin-mobile:  24px;
-  --spacing-unit:           8px;
+  --spacing-margin-mobile: 24px;
+  --spacing-unit: 8px;
 
   /* ── Max-width ── */
   --width-container-max: 1200px;
 
   /* ── Border radius ── */
   --radius-DEFAULT: 0.5rem;
-  --radius-lg:      0.75rem;
-  --radius-xl:      1rem;
-  --radius-2xl:     1.5rem;
-  --radius-full:    9999px;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
 
   /* ── Font families ── */
-  --font-jetbrains:        var(--font-jetbrains), monospace;
-  --font-ibm-sans:         var(--font-ibm-sans), sans-serif;
-  --font-ibm-mono:         var(--font-ibm-mono), monospace;
-  --font-display:          var(--font-jetbrains), monospace;
-  --font-headline-lg:      var(--font-jetbrains), monospace;
-  --font-headline-md:      var(--font-jetbrains), monospace;
-  --font-headline-sm:      var(--font-jetbrains), monospace;
-  --font-headline-lg-mob:  var(--font-jetbrains), monospace;
-  --font-body-lg:          var(--font-ibm-sans), sans-serif;
-  --font-body-md:          var(--font-ibm-sans), sans-serif;
-  --font-label-caps:       var(--font-ibm-mono), monospace;
-  --font-sans:             var(--font-ibm-sans), sans-serif;
+  --font-jetbrains: var(--font-jetbrains), monospace;
+  --font-ibm-sans: var(--font-ibm-sans), sans-serif;
+  --font-ibm-mono: var(--font-ibm-mono), monospace;
+  --font-display: var(--font-jetbrains), monospace;
+  --font-headline-lg: var(--font-jetbrains), monospace;
+  --font-headline-md: var(--font-jetbrains), monospace;
+  --font-headline-sm: var(--font-jetbrains), monospace;
+  --font-headline-lg-mob: var(--font-jetbrains), monospace;
+  --font-body-lg: var(--font-ibm-sans), sans-serif;
+  --font-body-md: var(--font-ibm-sans), sans-serif;
+  --font-label-caps: var(--font-ibm-mono), monospace;
+  --font-sans: var(--font-ibm-sans), sans-serif;
 
   /* Legacy variable mappings so existing font variables map correctly */
-  --font-newsreader:       var(--font-jetbrains), monospace;
-  --font-hanken:           var(--font-ibm-sans), sans-serif;
-  --font-jetbrains-mono:   var(--font-jetbrains), monospace;
-  --font-ibm-sans-font:    var(--font-ibm-sans), sans-serif;
-  --font-ibm-mono-font:    var(--font-ibm-mono), monospace;
+  --font-newsreader: var(--font-jetbrains), monospace;
+  --font-hanken: var(--font-ibm-sans), sans-serif;
+  --font-jetbrains-mono: var(--font-jetbrains), monospace;
+  --font-ibm-sans-font: var(--font-ibm-sans), sans-serif;
+  --font-ibm-mono-font: var(--font-ibm-mono), monospace;
 
   /* ── Font sizes ── */
-  --text-display:          72px;
-  --text-headline-lg:      48px;
-  --text-headline-md:      32px;
-  --text-headline-sm:      24px;
-  --text-headline-lg-mob:  32px;
-  --text-body-lg:          18px;
-  --text-body-md:          16px;
-  --text-label-caps:       12px;
+  --text-display: 72px;
+  --text-headline-lg: 48px;
+  --text-headline-md: 32px;
+  --text-headline-sm: 24px;
+  --text-headline-lg-mob: 32px;
+  --text-body-lg: 18px;
+  --text-body-md: 16px;
+  --text-label-caps: 12px;
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -124,7 +124,11 @@ body {
 
 /* ── Material Symbols ── */
 .material-symbols-outlined {
-  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 300,
+    "GRAD" 0,
+    "opsz" 24;
 }
 
 /* ── Skill tag ── */
@@ -137,11 +141,11 @@ body {
   font-family: var(--font-label-caps);
   font-size: 11px;
   font-weight: 500;
-  letterSpacing: 0.06em;
+  letterspacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-brand-data);
   border-radius: var(--radius-lg);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
 /* ── Signal Trace Line ── */
@@ -150,11 +154,15 @@ body {
   position: relative;
 }
 .signal-trace::after {
-  content: '';
+  content: "";
   display: block;
   width: 100%;
   height: 2px;
-  background: linear-gradient(90deg, var(--color-brand-signal) 0%, var(--color-brand-data) 100%);
+  background: linear-gradient(
+    90deg,
+    var(--color-brand-signal) 0%,
+    var(--color-brand-data) 100%
+  );
   margin-top: 4px;
   border-radius: 2px;
 }
@@ -165,7 +173,10 @@ body {
   border: 1px solid var(--color-outline);
   border-radius: var(--radius-xl);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 .brand-card:hover {
   border-color: var(--color-brand-signal);
@@ -204,7 +215,9 @@ body {
   font-size: var(--text-body-lg);
   line-height: 1.6;
   color: var(--color-on-surface);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
   outline: none;
 }
 .form-input:focus {
@@ -214,7 +227,6 @@ body {
 .form-input::placeholder {
   color: var(--color-on-surface-variant);
 }
-
 
 /* ── Scroll progress bar ── */
 #scroll-progress {
@@ -234,5 +246,7 @@ body {
     transform: none;
     transition: none;
   }
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
 }

@@ -1,6 +1,6 @@
-import type { Dictionary } from '@/app/[lang]/dictionaries'
+import type { Dictionary } from "@/app/[lang]/dictionaries";
 
-type SkillsDict = Dictionary['skills']
+type SkillsDict = Dictionary["skills"];
 
 export default function Skills({ dict }: { dict: SkillsDict }) {
   return (
@@ -32,7 +32,7 @@ export default function Skills({ dict }: { dict: SkillsDict }) {
               {cat.title}
             </h3>
 
-            {cat.type === 'tags' ? (
+            {cat.type === "tags" ? (
               <div className="flex flex-wrap gap-2">
                 {cat.items.map((item) => (
                   <span key={item} className="skill-tag">
@@ -86,5 +86,5 @@ export default function Skills({ dict }: { dict: SkillsDict }) {
         </div>
       </div>
     </section>
-  )
+  );
 }

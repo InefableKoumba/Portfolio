@@ -1,13 +1,10 @@
-import type { Dictionary } from '@/app/[lang]/dictionaries'
+import type { Dictionary } from "@/app/[lang]/dictionaries";
 
-type AboutDict = Dictionary['about']
+type AboutDict = Dictionary["about"];
 
 export default function About({ dict }: { dict: AboutDict }) {
   return (
-    <section
-      id="about"
-      className="bg-brand-bg"
-    >
+    <section id="about" className="bg-brand-bg">
       <div className="px-[clamp(24px,6vw,80px)] py-32 max-w-[1440px] mx-auto">
         {/* Section heading */}
         <div className="scroll-reveal mb-16">
@@ -15,8 +12,10 @@ export default function About({ dict }: { dict: AboutDict }) {
             {dict.label}
           </span>
           <h2 className="font-jetbrains text-[clamp(32px,4.5vw,64px)] leading-[1.15] font-bold tracking-tight text-brand-text max-w-[840px]">
-            {dict.headline_1}{' '}
-            <em className="not-italic italic text-brand-signal">{dict.headline_italic}</em>{' '}
+            {dict.headline_1}{" "}
+            <em className="not-italic italic text-brand-signal">
+              {dict.headline_italic}
+            </em>{" "}
             {dict.headline_2}
           </h2>
         </div>
@@ -34,10 +33,10 @@ export default function About({ dict }: { dict: AboutDict }) {
                 </p>
               ))}
               <p className="font-ibm-sans text-lg leading-relaxed text-brand-muted">
-                {dict.bio_3_prefix}{' '}
+                {dict.bio_3_prefix}{" "}
                 <strong className="text-brand-text font-semibold">
                   {dict.bio_3_degree}
-                </strong>{' '}
+                </strong>{" "}
                 {dict.bio_3_suffix}
               </p>
 
@@ -82,11 +81,14 @@ export default function About({ dict }: { dict: AboutDict }) {
 
               <div className="pl-4 border-l border-outline flex flex-col gap-8">
                 {dict.experience.map((exp) => (
-                  <div key={`${exp.company}-${exp.role}`} className="relative pl-6">
+                  <div
+                    key={`${exp.company}-${exp.role}`}
+                    className="relative pl-6"
+                  >
                     {/* Timeline dot */}
                     <div
                       className={`absolute -left-[21px] top-[6px] w-[10px] h-[10px] rounded-full border-2 border-brand-card ${
-                        exp.current ? 'bg-brand-signal' : 'bg-brand-data'
+                        exp.current ? "bg-brand-signal" : "bg-brand-data"
                       }`}
                     />
                     <p className="font-ibm-mono text-xs font-semibold tracking-wider uppercase text-brand-data mb-1">
@@ -109,5 +111,5 @@ export default function About({ dict }: { dict: AboutDict }) {
         </div>
       </div>
     </section>
-  )
+  );
 }

@@ -581,6 +581,7 @@ export const PROJECTS_DATA: Record<string, ProjectDetail> = {
     links: {
       live: "",
       github: "",
+      appStore: "https://apps.apple.com/app/koyeba-culture-congolaise/id6786229121",
       playStore: "https://play.google.com/store/apps/details?id=me.inefable.koyeba",
     },
   },
