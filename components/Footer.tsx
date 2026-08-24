@@ -28,6 +28,12 @@ export default function Footer({ dict, locale }: FooterProps) {
           <p className="font-ibm-mono text-xs font-medium tracking-wider uppercase text-brand-muted m-0">
             {dict.copyright}
           </p>
+          <a
+            href={`/${locale}/post-ideas`}
+            className="font-ibm-mono text-xs font-semibold text-brand-signal hover:text-brand-data transition-colors no-underline inline-flex items-center gap-1.5"
+          >
+            <span>⚡ {locale === "fr" ? "300 Idées de Posts & Pipeline" : "300 Post Ideas & Pipeline"}</span>
+          </a>
         </div>
 
         <div className="flex gap-4 items-center">

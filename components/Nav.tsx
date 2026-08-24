@@ -130,6 +130,12 @@ export default function Nav({ dict, locale }: NavProps) {
                 </a>
               );
             })}
+            <Link
+              href={`/${locale}/post-ideas`}
+              className="relative font-ibm-sans text-xs font-bold tracking-wider uppercase px-3 py-1.5 rounded-full no-underline transition-all duration-300 text-brand-signal bg-brand-signal/10 hover:bg-brand-signal/20 border border-brand-signal/30 flex items-center gap-1"
+            >
+              <span>⚡ Ideas</span>
+            </Link>
           </div>
 
           {/* Right Action Cluster */}
@@ -231,6 +237,13 @@ export default function Nav({ dict, locale }: NavProps) {
                   </a>
                 );
               })}
+              <Link
+                href={`/${locale}/post-ideas`}
+                onClick={() => setMenuOpen(false)}
+                className="font-ibm-sans text-sm font-bold tracking-wider uppercase py-2.5 px-4 rounded-xl transition-all bg-brand-signal/15 text-brand-signal border border-brand-signal/40 flex items-center gap-2"
+              >
+                <span>⚡ 300 Post Ideas & Pipeline</span>
+              </Link>
             </div>
 
             <div className="flex items-center justify-between pt-4 border-t border-outline/40">
