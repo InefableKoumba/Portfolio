@@ -9,19 +9,19 @@
   },
   "hero": {
     "location": "BRAZZAVILLE, CONGO — OPEN TO REMOTE",
-    "role": "SOFTWARE DEVELOPER / TECHNICAL LEAD",
-    "tagline": "I design, build and scale digital products that solve real problems and create measurable impact.",
+    "role": "SOFTWARE ENGINEER · DATA SCIENCE & NETWORKS",
+    "tagline": "Engineering distributed software architectures, data science models, and resilient network systems.",
     "headline_1": "Building robust software with",
     "headline_italic": "architectural",
     "headline_2": "clarity.",
-    "bio": "I'm Inefable Koumba — Software Developer & Technical Lead. Lead Developer at FRANZER OÜ. I architect and engineer full-stack platforms, mobile applications, and high-throughput payment solutions that power real businesses in emerging markets and beyond.",
+    "bio": "I'm Inefable Koumba — Software Developer & Technical Lead (Lead Developer at FRANZER OÜ). I architect full-stack platforms, predictive data models, and high-availability network infrastructures that power real businesses.",
     "cta_work": "View My Work",
     "cta_contact": "Get in Touch",
-    "badge": "SCALABLE SYSTEMS & SOFTWARE ARCHITECT",
+    "badge": "SOFTWARE ENGINEERING · DATA SCIENCE · NETWORKS",
     "stats": [
-      { "value": "4+", "label": "Years of Experience" },
-      { "value": "10+", "label": "Projects Delivered" },
-      { "value": "4", "label": "SAS Certifications" },
+      { "value": "4+", "label": "Years Experience" },
+      { "value": "10+", "label": "Shipped Systems" },
+      { "value": "4", "label": "Official Certifications" },
       { "value": "2+", "label": "Countries Served" }
     ]
   },
@@ -97,15 +97,15 @@
   },
   "about": {
     "label": "THE PERSON",
-    "headline_1": "Engineer and",
-    "headline_italic": "problem-solver",
-    "headline_2": "at heart.",
-    "bio_1": "I'm Inefable Koumba, a Software Developer and Technical Lead based in Brazzaville, Republic of the Congo. I work as the Lead Developer at FRANZER OÜ building enterprise software and payment solutions that serve real businesses across Africa and beyond.",
-    "bio_2": "My work spans the full stack — from designing microservices architectures and high-throughput backends in Go to crafting pixel-perfect mobile interfaces with Flutter and React Native. I care deeply about both engineering quality and the human experience on the other side of the screen.",
-    "bio_3_prefix": "I'm currently pursuing a",
-    "bio_3_degree": "Bachelor's in Software Development",
-    "bio_3_suffix": "at Brigham Young University – Idaho, building on a foundation in Systems & Network Administration from ESGAE in Brazzaville.",
-    "education_label": "EDUCATION",
+    "headline_1": "Software engineering,",
+    "headline_italic": "data science",
+    "headline_2": "& network systems.",
+    "bio_1": "I'm Inefable Koumba, a Software Developer and Technical Lead based in Brazzaville, Republic of the Congo. Working as the Lead Developer at FRANZER OÜ, I design, architect, and deploy enterprise platforms, high-performance mobile applications, and resilient cross-border payment solutions across Africa and Europe.",
+    "bio_2": "My profile is defined by a rare triad of technical disciplines: full-stack and mobile platform engineering (Go, Flutter, React Native, Next.js), a rigorous foundation in Data Science & Statistical Analytics (triple-certified by SAS Institute in predictive modeling and business intelligence), and low-level infrastructure expertise in Linux systems administration and network protocols.",
+    "bio_3_prefix": "Holding a",
+    "bio_3_degree": "Licence (B.Sc.) in Systems & Network Administration",
+    "bio_3_suffix": "from ESGAE (Brazzaville), I am currently completing a Bachelor of Science in Software Development at Brigham Young University – Idaho (USA).",
+    "education_label": "ACADEMIC DEGREES",
     "education": [
       {
         "school": "Brigham Young University – Idaho",
@@ -115,145 +115,95 @@
       },
       {
         "school": "ESGAE",
-        "degree": "Licence — Systems & Network Administration",
+        "degree": "Licence — Systems & Networks Administration",
         "period": "Oct 2018 — Jun 2021",
         "location": "Brazzaville, Congo"
       }
     ],
-    "experience_label": "EXPERIENCE",
+    "certifications_label": "OFFICIAL CERTIFICATIONS",
+    "certifications": [
+      {
+        "name": "SAS Certified Associate: Modeling Using SAS Visual Statistics",
+        "issuer": "SAS Institute",
+        "tag": "Data Science & Predictive Modeling"
+      },
+      {
+        "name": "SAS Certified Specialist: Visual Business Analytics Using SAS Viya",
+        "issuer": "SAS Institute",
+        "tag": "Business Intelligence & Analytics"
+      },
+      {
+        "name": "SAS Certified Associate: Programming Fundamentals Using SAS 9.4",
+        "issuer": "SAS Institute",
+        "tag": "Statistical Programming"
+      },
+      {
+        "name": "Full-stack Web Development Nanodegree",
+        "issuer": "Udacity",
+        "tag": "Full-Stack Software Engineering"
+      }
+    ],
+    "experience_label": "PROFESSIONAL CAREER",
     "experience": [
       {
         "period": "JAN 2024 — PRESENT",
         "company": "FRANZER OÜ",
         "role": "Lead Developer & Technical Lead",
-        "desc": "Architectural decisions, backend high-throughput integrations & UI/UX engineering for enterprise applications and payment solutions.",
+        "desc": "Microservices architecture decisions, high-throughput backend integrations, cross-border payment solutions & UI/UX engineering.",
         "current": true
       },
       {
         "period": "JAN 2024 — PRESENT",
         "company": "MAZALA-FIRM",
         "role": "Founder & Solo Software Engineer",
-        "desc": "End-to-end design, full-stack development, and cloud infrastructure management for proprietary mobile and web applications (UI/UX, frontend, backend & DevOps).",
+        "desc": "End-to-end architecture, development, and cloud infrastructure for proprietary web & mobile platforms (Flutter, Go, PostgreSQL, cloud & DevOps).",
         "current": true
       },
       {
         "period": "JAN 2022 — PRESENT",
         "company": "Metrologix",
-        "role": "IT Consultant",
-        "desc": "Invoice management platform (50%+ time savings), POS deployments for Total Energies & PUMA, DOMS PSS 5000 configuration.",
+        "role": "IT & Systems Consultant",
+        "desc": "Automated invoice management platform (>50% time savings), network integration & POS terminal rollouts for TotalEnergies & PUMA, DOMS PSS 5000 protocols.",
         "current": false
       },
       {
         "period": "OCT 2021 — DEC 2022",
         "company": "E-Connect",
         "role": "Front-End Developer · Luxembourg",
-        "desc": "Built sandweiler.lu & berdorf.lu — high-fidelity municipal sites with seamless CMS integration.",
+        "desc": "Built sandweiler.lu & berdorf.lu — high-fidelity, high-availability municipal platforms with seamless CMS integration.",
         "current": false
       }
     ]
   },
   "skills": {
-    "title": "Skills & Tech Stack",
-    "categories": [
+    "title": "Capabilities & Technical Expertise",
+    "subtitle": "A threefold technical foundation across software engineering, data science, and network systems administration.",
+    "domains": [
       {
-        "id": "languages",
-        "icon": "code",
-        "title": "Languages & Frameworks",
-        "type": "tags",
-        "items": [
-          "Golang",
-          "TypeScript",
-          "JavaScript",
-          "Python",
-          "Dart",
-          "HTML5 / CSS3",
-          "Next.js 16",
-          "React 19",
-          "React Native (Expo 57)",
-          "NestJS 11",
-          "Fastify",
-          "Hono",
-          "Flutter",
-          "TailwindCSS v4",
-          "Unistyles 3",
-          "React Native Skia",
-          "Payload CMS 3",
-          "Bun",
-          "RxJS"
-        ]
+        "id": "software",
+        "number": "01",
+        "title": "Software Engineering & Architecture",
+        "desc": "Distributed microservices in Go, native cross-platform mobile apps, and high-concurrency payment platforms.",
+        "skills": ["Golang", "TypeScript", "Python", "Flutter (Dart)", "React Native", "Next.js 16 (React 19)", "NestJS 11", "Docker"]
       },
       {
-        "id": "infra",
-        "icon": "storage",
-        "title": "Data & Infrastructure",
-        "type": "tags",
-        "items": [
-          "PostgreSQL 16",
-          "pgvector (HNSW / GIN)",
-          "Prisma 7 ORM",
-          "Drizzle ORM",
-          "Turso (libSQL)",
-          "Expo SQLite",
-          "Redis (ioredis)",
-          "MongoDB",
-          "Cloudflare Workers",
-          "Cloudflare Durable Objects",
-          "Cloudflare R2",
-          "AWS S3 / EC2",
-          "Docker / Compose",
-          "RabbitMQ",
-          "Puppeteer Cluster",
-          "CI / CD",
-          "Git"
-        ]
+        "id": "data",
+        "number": "02",
+        "title": "Data Science & Statistical Analytics",
+        "desc": "Predictive statistical modeling, visual business intelligence, high-volume data pipelines, and AI vector embeddings.",
+        "skills": ["SAS Visual Statistics", "SAS Viya", "SAS 9.4", "PostgreSQL (pgvector)", "Python Data Stack", "Redis", "Prisma & Drizzle"]
       },
       {
-        "id": "integrations",
-        "icon": "hub",
-        "title": "Integrations & AI & APIs",
-        "type": "tags",
-        "items": [
-          "Meta Graph API (WhatsApp, IG, FB)",
-          "Revolut Merchant API",
-          "PawaPay (MTN MoMo & Airtel Money)",
-          "Vodacom M-Pesa",
-          "Google Cloud Vision OCR",
-          "Vercel AI SDK (Gemini & OpenAI)",
-          "Anthropic Claude API",
-          "Socket.IO / WebSockets",
-          "Firecrawl Parser",
-          "Firebase Admin / Push",
-          "OAuth (Google & Apple)"
-        ]
-      },
-      {
-        "id": "certs",
-        "icon": "verified",
-        "title": "Certifications & Degrees",
-        "type": "list",
-        "items": [
-          "B.Sc. Software Development — BYU Idaho (In progress)",
-          "B.Sc. Systems & Networks Administration — ESGAE",
-          "SAS Certified Associate: Modeling Using SAS Visual Statistics",
-          "SAS Certified Specialist: Visual Business Analytics Using SAS Viya",
-          "SAS Certified Associate: Programming Fundamentals Using SAS 9.4",
-          "Full-Stack Web Development Nanodegree"
-        ]
+        "id": "networks",
+        "number": "03",
+        "title": "Systems & Network Administration",
+        "desc": "Linux server management, secure network topology design, communication protocols, and automated CI/CD pipelines.",
+        "skills": ["Linux / Bash Administration", "Network Protocols (TCP/IP, DNS, HTTP/3)", "Security & Reverse Proxies (Nginx)", "Cloudflare Workers & R2", "AWS S3 / EC2", "GitHub Actions CI/CD"]
       }
     ],
-    "spoken_label": "SPOKEN LANGUAGES",
-    "spoken": ["Français — Native", "English — Advanced"],
-    "professional_label": "PROFESSIONAL SKILLS",
-    "professional": [
-      "Microservices & Edge Architecture",
-      "RAG & AI Truth Management Design",
-      "Mobile Money Payment Orchestration",
-      "Technical Leadership & Team Management",
-      "UI/UX Design Systems (60 FPS)",
-      "Performance Optimization & Latency Control",
-      "Complex Problem Solving",
-      "Linux / Bash Systems Administration"
-    ]
+    "certifications_title": "International Certifications & Accreditations",
+    "spoken_label": "LANGUAGES",
+    "spoken": ["Français — Native", "English — Advanced (Professional)"]
   },
   "cta": {
     "label": "OPEN FOR OPPORTUNITIES",

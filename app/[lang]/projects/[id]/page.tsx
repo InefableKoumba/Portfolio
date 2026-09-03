@@ -40,13 +40,13 @@ export default async function ProjectDetailPage({
       <GrainyGradients />
       <Nav dict={dict.nav} locale={locale} />
 
-      <main className="pt-32 pb-32 px-[clamp(24px,6vw,80px)] max-w-[1280px] mx-auto">
+      <main className="pt-36 pb-32 px-[clamp(24px,6vw,80px)] max-w-[1280px] mx-auto">
         {/* Back Link */}
         <Link
           href={`/${locale}#work`}
-          className="inline-flex items-center gap-2 font-ibm-mono text-xs font-semibold uppercase text-brand-muted hover:text-brand-signal transition-colors mb-10 border border-outline rounded-full px-5 py-2 bg-brand-card/50"
+          className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase text-white/50 hover:text-white transition-colors mb-10 border border-white/[0.08] rounded-full px-5 py-2 bg-white/[0.03]"
         >
-          <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+          <span className="material-symbols-outlined text-[16px]">arrow_back</span>
           {isFr ? 'Retour aux projets' : 'Back to projects'}
         </Link>
 
@@ -60,11 +60,11 @@ export default async function ProjectDetailPage({
             ))}
           </div>
 
-          <h1 className="font-jetbrains text-[clamp(36px,5vw,64px)] font-bold text-brand-text mb-6 leading-tight">
+          <h1 className="font-sans text-[clamp(36px,5vw,64px)] font-bold text-white mb-6 leading-tight tracking-tight">
             {project.name}
           </h1>
 
-          <p className="font-ibm-sans text-[clamp(18px,2vw,24px)] text-brand-signal font-medium max-w-[900px] leading-relaxed mb-8">
+          <p className="font-sans text-[clamp(18px,2vw,24px)] text-white/75 font-normal max-w-[900px] leading-relaxed mb-8">
             {tagline}
           </p>
 
@@ -75,9 +75,9 @@ export default async function ProjectDetailPage({
                 href={project.links.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 font-ibm-mono text-xs font-semibold uppercase bg-brand-signal text-brand-bg px-6 py-3.5 rounded-xl transition-all duration-300 hover:bg-brand-data shadow-lg"
+                className="inline-flex items-center gap-2.5 font-mono text-xs font-semibold uppercase bg-[#F4F4F6] text-[#08090B] px-6 py-3.5 rounded-xl transition-all duration-300 hover:bg-white shadow-lg"
               >
-                <span className="material-symbols-outlined text-[20px]">language</span>
+                <span className="material-symbols-outlined text-[18px]">language</span>
                 {isFr ? 'Visiter le site en direct' : 'Visit Live Site'}
               </a>
             )}
@@ -86,9 +86,9 @@ export default async function ProjectDetailPage({
                 href={project.links.appStore}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 font-ibm-mono text-xs font-semibold uppercase border border-outline text-brand-text px-6 py-3.5 rounded-xl bg-brand-card hover:border-brand-signal hover:text-brand-signal transition-all"
+                className="inline-flex items-center gap-2.5 font-mono text-xs font-semibold uppercase border border-white/[0.1] text-white/80 px-6 py-3.5 rounded-xl bg-white/[0.03] hover:border-white/30 hover:text-white transition-all"
               >
-                <span className="material-symbols-outlined text-[20px]">phone_iphone</span>
+                <span className="material-symbols-outlined text-[18px]">phone_iphone</span>
                 App Store
               </a>
             )}
@@ -97,9 +97,9 @@ export default async function ProjectDetailPage({
                 href={project.links.playStore}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 font-ibm-mono text-xs font-semibold uppercase border border-outline text-brand-text px-6 py-3.5 rounded-xl bg-brand-card hover:border-brand-data hover:text-brand-data transition-all"
+                className="inline-flex items-center gap-2.5 font-mono text-xs font-semibold uppercase border border-white/[0.1] text-white/80 px-6 py-3.5 rounded-xl bg-white/[0.03] hover:border-white/30 hover:text-white transition-all"
               >
-                <span className="material-symbols-outlined text-[20px]">android</span>
+                <span className="material-symbols-outlined text-[18px]">android</span>
                 Google Play Store
               </a>
             )}
@@ -108,9 +108,9 @@ export default async function ProjectDetailPage({
                 href={project.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 font-ibm-mono text-xs font-semibold uppercase border border-outline text-brand-text px-6 py-3.5 rounded-xl bg-brand-card hover:border-brand-signal hover:text-brand-signal transition-all"
+                className="inline-flex items-center gap-2.5 font-mono text-xs font-semibold uppercase border border-white/[0.1] text-white/80 px-6 py-3.5 rounded-xl bg-white/[0.03] hover:border-white/30 hover:text-white transition-all"
               >
-                <span className="material-symbols-outlined text-[20px]">code</span>
+                <span className="material-symbols-outlined text-[18px]">code</span>
                 {isFr ? 'Code Source' : 'View Source Code'}
               </a>
             )}
@@ -118,7 +118,7 @@ export default async function ProjectDetailPage({
         </div>
 
         {/* Project Image Banner */}
-        <div className="relative aspect-[21/9] w-full rounded-2xl overflow-hidden border border-outline mb-16 shadow-2xl">
+        <div className="relative aspect-[21/9] w-full rounded-2xl overflow-hidden border border-white/[0.08] mb-16 shadow-2xl">
           <Image
             src={project.image}
             alt={project.name}
@@ -131,25 +131,25 @@ export default async function ProjectDetailPage({
         {/* Overview, Problem & Solution */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-20">
           <div className="col-span-12 md:col-span-6 brand-card p-8">
-            <span className="font-ibm-mono text-xs font-semibold tracking-wider text-brand-data uppercase block mb-3">
+            <span className="font-mono text-[11px] font-semibold tracking-wider text-white/40 uppercase block mb-3">
               {isFr ? 'PRÉSENTATION DU PROJET' : 'OVERVIEW'}
             </span>
-            <p className="font-ibm-sans text-base leading-relaxed text-brand-text">
+            <p className="font-sans text-base leading-relaxed text-white/75">
               {overview}
             </p>
           </div>
 
           <div className="col-span-12 md:col-span-6 brand-card p-8">
-            <span className="font-ibm-mono text-xs font-semibold tracking-wider text-brand-signal uppercase block mb-3">
-              {isFr ? 'LE DÉFI / PROBLÈMED' : 'THE CHALLENGE'}
+            <span className="font-mono text-[11px] font-semibold tracking-wider text-white/40 uppercase block mb-3">
+              {isFr ? 'LE DÉFI / PROBLÈME' : 'THE CHALLENGE'}
             </span>
-            <p className="font-ibm-sans text-base leading-relaxed text-brand-muted mb-6">
+            <p className="font-sans text-base leading-relaxed text-white/50 mb-6">
               {problem}
             </p>
-            <span className="font-ibm-mono text-xs font-semibold tracking-wider text-brand-data uppercase block mb-3">
+            <span className="font-mono text-[11px] font-semibold tracking-wider text-white/40 uppercase block mb-3">
               {isFr ? 'LA SOLUTION TECHNIQUE' : 'THE TECHNICAL SOLUTION'}
             </span>
-            <p className="font-ibm-sans text-base leading-relaxed text-brand-text">
+            <p className="font-sans text-base leading-relaxed text-white/75">
               {solution}
             </p>
           </div>
@@ -158,16 +158,16 @@ export default async function ProjectDetailPage({
         {/* Key Metrics */}
         {project.metrics.length > 0 && (
           <div className="mb-20">
-            <h2 className="font-jetbrains text-2xl font-bold text-brand-text mb-8 border-b border-outline pb-4">
+            <h2 className="font-sans text-2xl font-bold text-white mb-8 border-b border-white/[0.08] pb-4 tracking-tight">
               {isFr ? 'Impact & Métriques Clés' : 'Impact & Key Metrics'}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               {project.metrics.map((m, idx) => (
-                <div key={idx} className="brand-card p-6 border-l-4 border-l-brand-signal">
-                  <p className="font-jetbrains text-4xl font-bold text-brand-signal mb-2">
+                <div key={idx} className="brand-card p-6 border-l-2 border-l-white/40">
+                  <p className="font-sans text-4xl font-bold text-white mb-2 tracking-tight">
                     {m.value}
                   </p>
-                  <p className="font-ibm-sans text-sm text-brand-muted leading-relaxed">
+                  <p className="font-sans text-sm text-white/50 leading-relaxed">
                     {m.label[locale]}
                   </p>
                 </div>
@@ -178,7 +178,7 @@ export default async function ProjectDetailPage({
 
         {/* Full Stack Specs */}
         <div className="mb-20">
-          <h2 className="font-jetbrains text-2xl font-bold text-brand-text mb-8 border-b border-outline pb-4">
+          <h2 className="font-sans text-2xl font-bold text-white mb-8 border-b border-white/[0.08] pb-4 tracking-tight">
             {isFr ? 'Spécifications Techniques Completes' : 'Full Stack Specifications'}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -195,13 +195,13 @@ export default async function ProjectDetailPage({
 
               return (
                 <div key={category} className="brand-card p-6">
-                  <h3 className="font-ibm-mono text-xs font-semibold uppercase text-brand-data tracking-wider mb-4 border-b border-outline/50 pb-2">
+                  <h3 className="font-mono text-[11px] font-semibold uppercase text-white/40 tracking-wider mb-4 border-b border-white/[0.08] pb-2">
                     {categoryName}
                   </h3>
                   <ul className="space-y-2">
                     {items.map((item) => (
-                      <li key={item} className="font-ibm-sans text-sm text-brand-text flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-brand-signal shrink-0" />
+                      <li key={item} className="font-sans text-sm text-white/75 flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-white/40 shrink-0" />
                         {item}
                       </li>
                     ))}
@@ -215,19 +215,19 @@ export default async function ProjectDetailPage({
         {/* Architectural Highlights */}
         {project.architectureHighlights.length > 0 && (
           <div className="mb-20">
-            <h2 className="font-jetbrains text-2xl font-bold text-brand-text mb-8 border-b border-outline pb-4">
+            <h2 className="font-sans text-2xl font-bold text-white mb-8 border-b border-white/[0.08] pb-4 tracking-tight">
               {isFr ? "Décisions d'Architecture Clés" : 'Key Architecture Decisions'}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {project.architectureHighlights.map((arch, idx) => (
                 <div key={idx} className="brand-card p-6">
-                  <span className="font-ibm-mono text-xs font-semibold text-brand-signal uppercase tracking-wider block mb-2">
+                  <span className="font-mono text-[11px] font-semibold text-white/40 uppercase tracking-wider block mb-2">
                     0{idx + 1}. HIGHLIGHT
                   </span>
-                  <h3 className="font-jetbrains text-lg font-bold text-brand-text mb-3">
+                  <h3 className="font-sans text-lg font-bold text-white mb-3">
                     {arch.title[locale]}
                   </h3>
-                  <p className="font-ibm-sans text-sm leading-relaxed text-brand-muted">
+                  <p className="font-sans text-sm leading-relaxed text-white/50">
                     {arch.description[locale]}
                   </p>
                 </div>
@@ -239,22 +239,22 @@ export default async function ProjectDetailPage({
         {/* Features Breakdown */}
         {project.features.length > 0 && (
           <div className="mb-20">
-            <h2 className="font-jetbrains text-2xl font-bold text-brand-text mb-8 border-b border-outline pb-4">
+            <h2 className="font-sans text-2xl font-bold text-white mb-8 border-b border-white/[0.08] pb-4 tracking-tight">
               {isFr ? 'Fonctionnalités Principales' : 'Core Features Breakdown'}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {project.features.map((feat, idx) => (
                 <div key={idx} className="brand-card p-6 flex flex-col justify-between">
                   <div>
-                    <h3 className="font-jetbrains text-xl font-bold text-brand-text mb-3">
+                    <h3 className="font-sans text-xl font-bold text-white mb-3">
                       {feat.title[locale]}
                     </h3>
-                    <p className="font-ibm-sans text-sm text-brand-muted leading-relaxed mb-6">
+                    <p className="font-sans text-sm text-white/50 leading-relaxed mb-6">
                       {feat.description[locale]}
                     </p>
                   </div>
                   {feat.tech && feat.tech.length > 0 && (
-                    <div className="flex flex-wrap gap-2 pt-4 border-t border-outline/50">
+                    <div className="flex flex-wrap gap-2 pt-4 border-t border-white/[0.08]">
                       {feat.tech.map((t) => (
                         <span key={t} className="skill-tag">
                           {t}

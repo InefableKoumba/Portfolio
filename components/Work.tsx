@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
+import { PROJECTS_DATA } from "@/app/[lang]/projects-data";
 
 type WorkDict = Dictionary["work"];
 
@@ -36,125 +37,197 @@ export default function Work({
   return (
     <section
       id="work"
-      className="px-[clamp(24px,6vw,80px)] pb-32 max-w-[1440px] mx-auto mt-12"
+      className="px-[clamp(24px,6vw,80px)] pb-36 max-w-[1440px] mx-auto mt-12"
     >
       {/* Section Header */}
-      <div className="scroll-reveal flex justify-between items-end mb-12 border-b border-outline pb-8">
+      <div className="scroll-reveal flex flex-col md:flex-row md:items-end justify-between mb-24 border-b border-white/[0.08] pb-10 gap-6">
         <div>
-          <span className="signal-trace font-ibm-mono text-xs font-semibold tracking-[0.12em] uppercase text-brand-data inline-block mb-3">
-            PORTFOLIO
-          </span>
-          <h2 className="font-jetbrains text-[clamp(28px,4vw,48px)] font-bold leading-tight text-brand-text">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="w-6 h-[1px] bg-white/40 inline-block"></span>
+            <span className="font-mono text-[10px] font-semibold tracking-[0.25em] uppercase text-white/40">
+              01 / SELECTED ARCHITECTURE & CASE STUDIES
+            </span>
+          </div>
+          <h2 className="font-sans text-[clamp(32px,5vw,60px)] font-bold tracking-tight text-white">
             {dict.title}
           </h2>
         </div>
-        <p className="hidden md:block font-ibm-mono text-xs font-semibold tracking-wider text-brand-muted uppercase">
-          {dict.date_range}
-        </p>
+        <div className="flex items-center gap-4">
+          <span className="font-mono text-xs font-medium tracking-widest text-white/40 uppercase">
+            {dict.date_range}
+          </span>
+          <span className="w-[1px] h-3 bg-white/20"></span>
+          <span className="font-mono text-xs font-medium tracking-widest text-white/60 uppercase">
+            {projects.length} Flagship Platforms
+          </span>
+        </div>
       </div>
 
-      {/* Grid: Clean 2-column equal-size grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {projects.map((project) => {
-          const imgSrc = PROJECT_IMAGES[project.id] ?? "";
-          const liveUrl = (project as { link?: string }).link;
-          const hasWeb = project.platforms.includes("Web");
-          const hasAndroid = project.platforms.includes("Android");
-          const hasIOS = project.platforms.includes("iOS");
+      {/* Immersive Editorial Case-Study List */}
+      <div className="space-y-32 lg:space-y-40">
+        {projects.map((project, idx) => {
+          const projectDetail = PROJECTS_DATA[project.id];
+          const imgSrc =
+            PROJECT_IMAGES[project.id] ?? projectDetail?.image ?? "";
+          const liveUrl =
+            (project as { link?: string }).link ?? projectDetail?.links.live;
+          const isReversed = idx % 2 === 1;
+          const metrics = projectDetail?.metrics?.slice(0, 2) ?? [];
+          const topTech = projectDetail
+            ? [
+                ...(projectDetail.techStack.backend?.slice(0, 2) ?? []),
+                ...(projectDetail.techStack.frontend?.slice(0, 2) ?? []),
+                ...(projectDetail.techStack.database?.slice(0, 1) ?? []),
+              ]
+            : project.tags.slice(0, 4);
 
           return (
             <article
               key={project.id}
               id={`project-${project.id}`}
-              className="project-card brand-card scroll-reveal group p-6 flex flex-col justify-between"
+              className="scroll-reveal group grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
             >
-              <div>
-                {/* Image */}
-                <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-surface-container mb-6 relative border border-outline">
-                  <Image
-                    src={imgSrc}
-                    alt={project.name}
-                    fill
-                    loading="lazy"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="project-image object-cover transition-transform duration-700 ease-in-out"
-                  />
-
-                  {/* Platform Icons Badge Overlay */}
-                  <div className="absolute top-3 right-3 flex items-center gap-1.5 bg-brand-bg/85 border border-outline/80 backdrop-blur-md px-3 py-1.5 rounded-full shadow-lg">
-                    {hasWeb && (
-                      <span
-                        className="material-symbols-outlined text-brand-text text-[16px]"
-                        title="Web"
-                      >
-                        language
-                      </span>
-                    )}
-                    {hasAndroid && (
-                      <span
-                        className="material-symbols-outlined text-brand-data text-[16px]"
-                        title="Android"
-                      >
-                        android
-                      </span>
-                    )}
-                    {hasIOS && (
-                      <span
-                        className="material-symbols-outlined text-brand-signal text-[16px]"
-                        title="iOS App"
-                      >
-                        phone_iphone
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                {/* Meta */}
-                <div className="flex justify-between items-start">
-                  <div>
-                    <h3 className="font-jetbrains text-2xl font-bold leading-snug text-brand-text mb-3">
-                      {project.name}
-                    </h3>
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {project.tags.map((tag) => (
-                        <span key={tag} className="skill-tag">
-                          {tag}
+              {/* Visual Media Stage (7 cols) */}
+              <div
+                className={`lg:col-span-7 ${
+                  isReversed ? "lg:order-2" : "lg:order-1"
+                }`}
+              >
+                <Link
+                  href={`/${locale}/projects/${project.id}`}
+                  className="block group/media relative rounded-2xl overflow-hidden border border-white/[0.1] bg-[#0E1015] transition-all duration-500 hover:border-white/30 hover:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)]"
+                >
+                  {/* Minimal Window Bar */}
+                  <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.07] bg-[#0A0B0E]/90 backdrop-blur-md">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-white/20 inline-block"></span>
+                      <span className="w-2.5 h-2.5 rounded-full bg-white/10 inline-block"></span>
+                      <span className="w-2.5 h-2.5 rounded-full bg-white/10 inline-block"></span>
+                    </div>
+                    <span className="font-mono text-[10px] tracking-wider text-white/40 uppercase">
+                      {project.id}.prod
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      {project.platforms.map((plat) => (
+                        <span
+                          key={plat}
+                          className="font-mono text-[9px] uppercase tracking-wider text-white/50 bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.05]"
+                        >
+                          {plat}
                         </span>
                       ))}
                     </div>
                   </div>
-                </div>
 
-                <p className="font-ibm-sans text-base leading-relaxed text-brand-muted">
-                  {project.description}
-                </p>
+                  {/* High-Resolution Project Preview */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#12141A]">
+                    <Image
+                      src={imgSrc}
+                      alt={project.name}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 1024px) 100vw, 60vw"
+                      className="object-cover object-top transition-transform duration-700 ease-out group-hover/media:scale-[1.03]"
+                    />
+                    {/* Inner Hairline Ring */}
+                    <div className="absolute inset-0 ring-1 ring-inset ring-white/[0.08] pointer-events-none" />
+                  </div>
+                </Link>
               </div>
 
-              {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3 mt-6 pt-4 border-t border-outline/50">
-                <Link
-                  href={`/${locale}/projects/${project.id}`}
-                  className="inline-flex items-center gap-2 font-ibm-mono text-xs font-semibold tracking-wider uppercase bg-brand-primary/10 text-brand-signal border border-brand-signal/30 rounded-lg px-4 py-2.5 hover:bg-brand-signal hover:text-brand-bg transition-all duration-200"
-                >
-                  <span className="material-symbols-outlined text-[18px]">
-                    read_more
+              {/* Editorial & Technical Column (5 cols) */}
+              <div
+                className={`lg:col-span-5 flex flex-col justify-center ${
+                  isReversed ? "lg:order-1" : "lg:order-2"
+                }`}
+              >
+                {/* Index & Category Badge */}
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="font-mono text-xs font-bold tracking-[0.25em] text-white/30 uppercase">
+                    0{idx + 1}
                   </span>
-                  {isFr ? "Détails Techniques" : "Technical Details"}
-                </Link>
+                  <span className="w-4 h-[1px] bg-white/20"></span>
+                  <span className="font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-white/50">
+                    {project.tags[0] ?? "ARCHITECTURE"}
+                  </span>
+                </div>
 
-                {liveUrl && (
-                  <a
-                    href={liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 font-ibm-mono text-xs font-semibold tracking-wider uppercase bg-surface-bright text-brand-text border border-outline rounded-lg px-4 py-2.5 hover:border-brand-data hover:text-brand-data transition-all duration-200"
+                {/* Project Title */}
+                <h3 className="font-sans text-3xl sm:text-4xl font-bold tracking-tight text-white mb-3">
+                  <Link
+                    href={`/${locale}/projects/${project.id}`}
+                    className="hover:text-white/80 transition-colors"
                   >
-                    <span className="material-symbols-outlined text-[18px]">
-                      open_in_new
-                    </span>
-                    {isFr ? "Visiter le site" : "Visit Live Site"}
-                  </a>
+                    {project.name}
+                  </Link>
+                </h3>
+
+                {/* Core Thesis / Tagline */}
+                <p className="font-sans text-base sm:text-lg leading-snug text-white/80 font-medium mb-4">
+                  {projectDetail?.tagline[locale] ?? project.description}
+                </p>
+
+                {/* Short Technical Description */}
+                <p className="font-sans text-sm leading-relaxed text-white/50 mb-5">
+                  {project.description}
+                </p>
+
+                {/* Impact Metrics Callout Strip */}
+                {metrics.length > 0 && (
+                  <div className="grid grid-cols-2 gap-4 py-4 my-2 border-y border-white/[0.08]">
+                    {metrics.map((m, mIdx) => (
+                      <div key={mIdx}>
+                        <p className="font-sans text-2xl font-bold text-white tracking-tight">
+                          {m.value}
+                        </p>
+                        <p className="font-mono text-[10px] uppercase tracking-wider text-white/40 mt-0.5 line-clamp-1">
+                          {m.label[locale]}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 )}
+
+                {/* Tech Stack Chips */}
+                <div className="flex flex-wrap gap-1.5 my-4">
+                  {topTech.map((tech) => (
+                    <span
+                      key={tech}
+                      className="font-mono text-[10px] uppercase tracking-wider text-white/70 bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-md"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex flex-wrap items-center gap-3 mt-4 pt-1">
+                  <Link
+                    href={`/${locale}/projects/${project.id}`}
+                    className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-wider uppercase bg-[#F4F4F6] text-[#08090B] hover:bg-white hover:shadow-[0_0_25px_rgba(255,255,255,0.25)] px-5 py-3 rounded-xl transition-all duration-200"
+                  >
+                    <span>
+                      {isFr ? "Étude de Cas Technique" : "Technical Case Study"}
+                    </span>
+                    <span className="material-symbols-outlined text-[16px]">
+                      arrow_forward
+                    </span>
+                  </Link>
+
+                  {liveUrl && (
+                    <a
+                      href={liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider uppercase text-white/70 hover:text-white border border-white/[0.1] hover:border-white/30 bg-white/[0.02] hover:bg-white/[0.06] px-4 py-3 rounded-xl transition-all duration-200"
+                    >
+                      <span>{isFr ? "Voir en direct" : "Live Platform"}</span>
+                      <span className="material-symbols-outlined text-[15px]">
+                        open_in_new
+                      </span>
+                    </a>
+                  )}
+                </div>
               </div>
             </article>
           );

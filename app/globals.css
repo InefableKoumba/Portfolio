@@ -1,57 +1,58 @@
 @import "tailwindcss";
 
 /* ═══════════════════════════════════════════════════════
-   Design System — Minimal Professional Portfolio
-   "Luxury through Restraint"
+   Design System — Stealth Obsidian & Architectural Luxury
+   "Luxury through Restraint, Precision & Contrast"
 ═══════════════════════════════════════════════════════ */
 @theme inline {
-  /* ── Colors (Personal Brand Launch Plan Design System) ── */
-  --color-primary: #ffb238;
-  --color-on-primary: #0e1a2b;
-  --color-primary-container: #16263d;
-  --color-on-primary-container: #f5f3ec;
-  --color-primary-fixed: #ffb238;
+  /* ── Colors (Stealth Obsidian & Titanium Architecture) ── */
+  --color-primary: #f4f4f6;
+  --color-on-primary: #08090b;
+  --color-primary-container: #14161c;
+  --color-on-primary-container: #f4f4f6;
+  --color-primary-fixed: #f4f4f6;
 
-  --color-secondary: #5eead4;
-  --color-on-secondary: #0e1a2b;
-  --color-secondary-container: #16263d;
-  --color-on-secondary-container: #5eead4;
-  --color-secondary-fixed: #5eead4;
+  --color-secondary: #b4b9c4;
+  --color-on-secondary: #08090b;
+  --color-secondary-container: #14161c;
+  --color-on-secondary-container: #b4b9c4;
+  --color-secondary-fixed: #b4b9c4;
 
-  --color-tertiary: #ffb238;
-  --color-on-tertiary: #0e1a2b;
-  --color-tertiary-container: #16263d;
-  --color-tertiary-fixed: #ffb238;
+  --color-tertiary: #e5e0d8;
+  --color-on-tertiary: #08090b;
+  --color-tertiary-container: #14161c;
+  --color-tertiary-fixed: #e5e0d8;
 
-  --color-surface: #0e1a2b;
-  --color-surface-dim: #0a1320;
-  --color-surface-bright: #16263d;
-  --color-surface-variant: #16263d;
-  --color-surface-container-lowest: #0a1320;
-  --color-surface-container-low: #0e1a2b;
-  --color-surface-container: #16263d;
-  --color-surface-container-high: #1e324f;
-  --color-surface-container-highest: #263e60;
-  --color-surface-tint: #ffb238;
+  --color-surface: #08090b;
+  --color-surface-dim: #050607;
+  --color-surface-bright: #16181f;
+  --color-surface-variant: #16181f;
+  --color-surface-container-lowest: #050607;
+  --color-surface-container-low: #08090b;
+  --color-surface-container: #111317;
+  --color-surface-container-high: #181a21;
+  --color-surface-container-highest: #21242e;
+  --color-surface-tint: #f4f4f6;
 
-  --color-on-surface: #f5f3ec;
-  --color-on-surface-variant: #9fb0c3;
-  --color-on-background: #f5f3ec;
-  --color-background: #0e1a2b;
+  --color-on-surface: #f4f4f6;
+  --color-on-surface-variant: #8e93a0;
+  --color-on-background: #f4f4f6;
+  --color-background: #08090b;
 
-  --color-outline: #334866;
-  --color-outline-variant: #23354e;
+  --color-outline: rgba(255, 255, 255, 0.08);
+  --color-outline-variant: rgba(255, 255, 255, 0.04);
 
-  --color-inverse-surface: #f5f3ec;
-  --color-inverse-on-surface: #0e1a2b;
+  --color-inverse-surface: #f4f4f6;
+  --color-inverse-on-surface: #08090b;
 
   /* ── Brand Specific Colors ── */
-  --color-brand-bg: #0e1a2b;
-  --color-brand-card: #16263d;
-  --color-brand-signal: #ffb238;
-  --color-brand-data: #5eead4;
-  --color-brand-text: #f5f3ec;
-  --color-brand-muted: #9fb0c3;
+  --color-brand-bg: #08090b;
+  --color-brand-card: #111318;
+  --color-brand-signal: #f4f4f6;
+  --color-brand-data: #a1a7b5;
+  --color-brand-text: #f4f4f6;
+  --color-brand-muted: #8e93a0;
+  --color-brand-accent: #e2dfd8;
 
   /* ── Spacing ── */
   --spacing-section-gap: 128px;
@@ -71,21 +72,20 @@
   --radius-full: 9999px;
 
   /* ── Font families ── */
-  --font-jetbrains: var(--font-jetbrains), monospace;
-  --font-ibm-sans: var(--font-ibm-sans), sans-serif;
-  --font-ibm-mono: var(--font-ibm-mono), monospace;
-  --font-display: var(--font-jetbrains), monospace;
-  --font-headline-lg: var(--font-jetbrains), monospace;
-  --font-headline-md: var(--font-jetbrains), monospace;
-  --font-headline-sm: var(--font-jetbrains), monospace;
-  --font-headline-lg-mob: var(--font-jetbrains), monospace;
+  --font-inter: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-jetbrains: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-headline-lg: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-headline-md: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-headline-sm: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-headline-lg-mob: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-body-lg: var(--font-ibm-sans), sans-serif;
   --font-body-md: var(--font-ibm-sans), sans-serif;
   --font-label-caps: var(--font-ibm-mono), monospace;
   --font-sans: var(--font-ibm-sans), sans-serif;
 
-  /* Legacy variable mappings so existing font variables map correctly */
-  --font-newsreader: var(--font-jetbrains), monospace;
+  /* Legacy variable mappings */
+  --font-newsreader: var(--font-inter), sans-serif;
   --font-hanken: var(--font-ibm-sans), sans-serif;
   --font-jetbrains-mono: var(--font-jetbrains), monospace;
   --font-ibm-sans-font: var(--font-ibm-sans), sans-serif;
@@ -107,6 +107,8 @@
 ═══════════════════════════════════════════════════════ */
 html {
   scroll-behavior: smooth;
+  background-color: var(--color-background);
+  color-scheme: dark;
 }
 
 body {
@@ -118,8 +120,8 @@ body {
 }
 
 ::selection {
-  background-color: var(--color-brand-signal);
-  color: var(--color-brand-bg);
+  background-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
 }
 
 /* ── Material Symbols ── */
@@ -135,17 +137,22 @@ body {
 .skill-tag {
   display: inline-flex;
   align-items: center;
-  background: var(--color-surface-container);
-  border: 1px solid var(--color-outline);
-  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 5px 11px;
   font-family: var(--font-label-caps);
   font-size: 11px;
   font-weight: 500;
-  letterspacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-brand-data);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  color: #a1a7b5;
+  border-radius: 6px;
+  transition: all 0.25s ease;
+}
+.skill-tag:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #f4f4f6;
+  background: rgba(255, 255, 255, 0.07);
 }
 
 /* ── Signal Trace Line ── */
@@ -157,36 +164,37 @@ body {
   content: "";
   display: block;
   width: 100%;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    var(--color-brand-signal) 0%,
-    var(--color-brand-data) 100%
-  );
-  margin-top: 4px;
-  border-radius: 2px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  margin-top: 6px;
 }
 
-/* ── Card Styling ── */
+/* ── Luxury Card Styling (Milled Obsidian Glass) ── */
 .brand-card {
-  background-color: var(--color-brand-card);
-  border: 1px solid var(--color-outline);
-  border-radius: var(--radius-xl);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  background-color: rgba(17, 19, 24, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-2xl);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 40px -15px rgba(0, 0, 0, 0.7);
   transition:
-    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
 }
 .brand-card:hover {
-  border-color: var(--color-brand-signal);
-  box-shadow: 0 8px 30px rgba(255, 178, 56, 0.15);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 25px 50px -12px rgba(0, 0, 0, 0.85);
 }
 
 /* ── Scroll reveal ── */
 .scroll-reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(20px);
   transition:
     opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
@@ -201,28 +209,28 @@ body {
   border-radius: var(--radius-2xl);
 }
 .project-card:hover .project-image {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
-/* ── Form inputs (rounded container) ── */
+/* ── Form inputs (glass container) ── */
 .form-input {
   width: 100%;
-  background: var(--color-surface-container);
-  border: 1px solid var(--color-outline);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: var(--radius-lg);
   padding: 14px 18px;
   font-family: var(--font-body-lg);
   font-size: var(--text-body-lg);
   line-height: 1.6;
-  color: var(--color-on-surface);
+  color: #f4f4f6;
   transition:
     border-color 0.3s ease,
     box-shadow 0.3s ease;
   outline: none;
 }
 .form-input:focus {
-  border-color: var(--color-brand-signal);
-  box-shadow: 0 0 0 3px rgba(255, 178, 56, 0.2);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
 }
 .form-input::placeholder {
   color: var(--color-on-surface-variant);
@@ -233,9 +241,9 @@ body {
   position: fixed;
   top: 0;
   left: 0;
-  height: 2px;
+  height: 1.5px;
   width: 0%;
-  background: var(--color-on-surface);
+  background: #f4f4f6;
   z-index: 100;
   transition: width 0.1s linear;
 }

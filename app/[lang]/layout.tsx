@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { JetBrains_Mono, IBM_Plex_Sans, IBM_Plex_Mono, Inter } from "next/font/google";
 import "../globals.css";
 import { hasLocale, locales } from "./dictionaries";
 import { notFound } from "next/navigation";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+  weight: ["300", "400", "500", "600", "700", "800"],
+});
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -37,13 +44,18 @@ export async function generateMetadata({
   const { lang } = await params;
   const isFr = lang === "fr";
   return {
-    title: "Inefable Koumba — Software Developer & Technical Lead",
+    title: isFr
+      ? "Inefable Koumba — Ingénieur Logiciel · Data Science & Réseaux"
+      : "Inefable Koumba — Software Engineer · Data Science & Networks",
     description: isFr
-      ? "Inefable Koumba est Développeur Logiciel et Responsable Technique basé à Brazzaville, Congo (Lead Developer chez FRANZER OÜ). Spécialisé en full-stack, applications mobiles et architecture de plateformes d'entreprise."
-      : "Inefable Koumba is a Software Developer and Technical Lead based in Brazzaville, Congo (Lead Developer at FRANZER OÜ). Specializing in full-stack engineering, mobile apps, and enterprise platform architecture.",
+      ? "Inefable Koumba est Ingénieur Logiciel, spécialiste en Data Science et Administration des Systèmes & Réseaux (Lead Developer chez FRANZER OÜ). Concepteur d'architectures distribuées et solutions de paiement."
+      : "Inefable Koumba is a Software Engineer specializing in Data Science, Network Systems, and Distributed Architecture (Lead Developer at FRANZER OÜ).",
     keywords: [
       "Inefable Koumba",
-      "Software Developer",
+      "Software Engineer",
+      "Data Science",
+      "Network Administration",
+      "SAS Certified",
       "Technical Lead",
       "FRANZER OÜ",
       "Full-Stack",
@@ -70,7 +82,7 @@ export default async function LangLayout({
   return (
     <html
       lang={lang}
-      className={`${jetbrainsMono.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
+      className={`${inter.variable} ${jetbrainsMono.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
     >
       <head>
         <link
