@@ -30,9 +30,18 @@ export default function Footer({ dict, locale }: FooterProps) {
             <span>Inefable Koumba</span>
           </Link>
 
-          <p className="font-mono text-[11px] font-medium tracking-wider uppercase text-white/40 m-0">
-            {dict.copyright}
-          </p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <p className="font-mono text-[11px] font-medium tracking-wider uppercase text-white/40 m-0">
+              {dict.copyright}
+            </p>
+            <span className="hidden sm:inline text-white/20 text-xs">·</span>
+            <Link
+              href={`/${locale}/legal`}
+              className="font-mono text-[11px] font-medium tracking-wider uppercase text-white/40 hover:text-white transition-colors underline-offset-4 hover:underline"
+            >
+              {dict.legal || (locale === "fr" ? "Mentions Légales & Confidentialité" : "Legal & Privacy Hub")}
+            </Link>
+          </div>
 
         </div>
 
