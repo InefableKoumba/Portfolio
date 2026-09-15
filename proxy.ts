@@ -4,6 +4,11 @@ import { locales } from '@/app/[lang]/dictionaries'
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
+  // Redirect /mybgr directly to the Google Play Store
+  if (pathname === '/mybgr') {
+    return NextResponse.redirect('https://play.google.com/store/apps/details?id=com.franzer.mybgr')
+  }
+
   // Skip Next.js internals and static files
   if (
     pathname.startsWith('/_next') ||
