@@ -187,7 +187,11 @@ export default function Nav({ dict, locale }: NavProps) {
 
             {/* CV Download CTA */}
             <a
-              href="/assets/inefable_resume.pdf"
+              href={
+                locale === "fr"
+                  ? "/assets/inefable_koumba_cv_french.pdf"
+                  : "/assets/Inefable_Koumba_CV.pdf"
+              }
               target="_blank"
               rel="noopener"
               className="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-wider uppercase bg-[#F4F4F6] text-[#08090B] hover:bg-white hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] px-4 py-2 rounded-lg no-underline transition-all duration-200"
@@ -244,7 +248,11 @@ export default function Nav({ dict, locale }: NavProps) {
             })}
             <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between">
               <a
-                href="/assets/inefable_resume.pdf"
+                href={
+                  locale === "fr"
+                    ? "/assets/inefable_koumba_cv_french.pdf"
+                    : "/assets/Inefable_Koumba_CV.pdf"
+                }
                 target="_blank"
                 rel="noopener"
                 className="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-wider uppercase bg-white text-black px-4 py-2.5 rounded-lg w-full justify-center"
