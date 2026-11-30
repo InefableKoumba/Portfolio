@@ -4,108 +4,181 @@
     "about": "À propos",
     "skills": "Compétences",
     "contact": "Contact",
-    "resume": "Voir mon CV",
-    "toggle_menu": "Ouvrir le menu de navigation"
+    "resume": "CV",
+    "toggle_menu": "Ouvrir le menu de navigation",
+    "language": "Langue"
   },
   "hero": {
-    "location": "BRAZZAVILLE, CONGO — DISPONIBLE À DISTANCE",
-    "role": "INGÉNIEUR LOGICIEL · DATA SCIENCE & RÉSEAUX",
-    "tagline": "Conception d'architectures logicielles d'entreprise, modélisation en science des données et infrastructures réseaux résilientes.",
-    "headline_1": "Construire des logiciels robustes avec une",
-    "headline_italic": "clarté architecturale",
-    "headline_2": ".",
-    "bio": "Je suis Inefable Koumba — Développeur Logiciel & Responsable Technique (Lead Developer chez FRANZER OÜ). Je conçois et déploie des plateformes distribuées, des modèles d'analyse de données et des infrastructures réseaux haute disponibilité.",
+    "role": "Ingénieur logiciel",
+    "intro": "Je conçois et développe des produits web et mobiles de bout en bout — services backend, intégrations de paiement et applications utilisées au quotidien. Actuellement Lead Developer chez FRANZER OÜ.",
+    "location": "Brazzaville, Congo · Disponible à distance",
     "cta_work": "Voir mes projets",
-    "cta_contact": "Me contacter",
-    "badge": "INGÉNIERIE LOGICIELLE · DATA SCIENCE · RÉSEAUX",
-    "stats": [
-      { "value": "4+", "label": "Ans d'expérience" },
-      { "value": "10+", "label": "Systèmes déployés" },
-      { "value": "4", "label": "Certifications officielles" },
-      { "value": "2+", "label": "Pays desservis" }
-    ]
+    "cta_contact": "Me contacter"
   },
   "work": {
-    "title": "Projets Sélectionnés",
-    "date_range": "2022 — 2026",
+    "title": "Projets choisis",
+    "intro": "Des produits que j'ai conçus et développés. La plupart sont en production aujourd'hui.",
+    "case_study": "Lire l'étude de cas",
+    "visit": "Visiter",
     "projects": [
       {
         "id": "jecontribue-crowdfunding",
         "name": "JE CONTRIBUE",
-        "platforms": ["Web"],
-        "tags": ["FINTECH", "CROWDFUNDING", "NEXT.JS 16", "NESTJS"],
+        "platforms": [
+          "Web"
+        ],
+        "tags": [
+          "FINTECH",
+          "CROWDFUNDING",
+          "NEXT.JS 16",
+          "NESTJS"
+        ],
         "description": "Plateforme de collecte de dons solidaire permettant à la diaspora d'envoyer facilement des fonds et d'aider des projets humanitaires en Afrique via carte bancaire et Mobile Money.",
         "link": "https://jecontribue.com"
       },
       {
         "id": "volten",
         "name": "Volten AI",
-        "platforms": ["Web", "Android", "iOS"],
-        "tags": ["ASSISTANT IA", "AUTOMATISATION", "SUPPORT CLIENT"],
+        "platforms": [
+          "Web",
+          "Android",
+          "iOS"
+        ],
+        "tags": [
+          "ASSISTANT IA",
+          "AUTOMATISATION",
+          "SUPPORT CLIENT"
+        ],
         "description": "Assistant IA d'entreprise qui répond automatiquement aux clients sur WhatsApp, Instagram et Facebook 24/7 avec passage fluide vers un agent humain en cas de besoin.",
         "link": "https://voltenai.com"
       },
       {
         "id": "koyeba",
         "name": "Koyeba",
-        "platforms": ["Android", "iOS"],
-        "tags": ["JEU MOBILE", "QUIZ TEMPS RÉEL", "TOURNOIS"],
+        "platforms": [
+          "Android",
+          "iOS"
+        ],
+        "tags": [
+          "JEU MOBILE",
+          "QUIZ TEMPS RÉEL",
+          "TOURNOIS"
+        ],
         "description": "Jeu mobile de quiz et de défis en direct où les joueurs s'affrontent en temps réel dans des tournois de culture générale, jouable même hors-ligne.",
         "link": "https://play.google.com/store/apps/details?id=me.inefable.koyeba"
       },
       {
         "id": "rhodium",
         "name": "Rhodium",
-        "platforms": ["Android", "iOS", "Web"],
-        "tags": ["BILLETTERIE", "ÉVÉNEMENTS", "MOBILE MONEY"],
+        "platforms": [
+          "Android",
+          "iOS",
+          "Web"
+        ],
+        "tags": [
+          "BILLETTERIE",
+          "ÉVÉNEMENTS",
+          "MOBILE MONEY"
+        ],
         "description": "Application mobile de billetterie événementielle pour découvrir les meilleurs événements, acheter ses billets via Mobile Money et les faire scanner à l'entrée.",
         "link": "https://apps.apple.com/cg/app/rhodium/id6680194933"
       },
       {
         "id": "sandweiler",
         "name": "Sandweiler.lu",
-        "platforms": ["Web"],
-        "tags": ["PORTAIL MUNICIPAL", "SERVICES CITOYENS", "LUXEMBOURG"],
+        "platforms": [
+          "Web"
+        ],
+        "tags": [
+          "PORTAIL MUNICIPAL",
+          "SERVICES CITOYENS",
+          "LUXEMBOURG"
+        ],
         "description": "Site web officiel de la commune de Sandweiler offrant aux habitants un accès rapide aux démarches administratives, actualités et avis officiels.",
         "link": "https://sandweiler.lu/"
       },
       {
         "id": "berdorf",
         "name": "Berdorf.lu",
-        "platforms": ["Web"],
-        "tags": ["PORTAIL MUNICIPAL", "SERVICES CITOYENS", "LUXEMBOURG"],
+        "platforms": [
+          "Web"
+        ],
+        "tags": [
+          "PORTAIL MUNICIPAL",
+          "SERVICES CITOYENS",
+          "LUXEMBOURG"
+        ],
         "description": "Site officiel de la commune de Berdorf facilitant l'accès aux services municipaux, informations locales et démarches administratives pour les citoyens.",
         "link": "https://berdorf.lu/"
       },
       {
         "id": "rhoptique",
         "name": "Belle Vue RHOP",
-        "platforms": ["Web"],
-        "tags": ["CABINET OPTIQUE", "PRISE DE RENDEZ-VOUS", "CATALOGUE"],
+        "platforms": [
+          "Web"
+        ],
+        "tags": [
+          "CABINET OPTIQUE",
+          "PRISE DE RENDEZ-VOUS",
+          "CATALOGUE"
+        ],
         "description": "Site web pour cabinet d'optique permettant de réserver des examens de la vue en ligne, consulter le catalogue de montures et verres, et contacter directement les opticiens.",
         "link": "https://rhoptique.com/"
       },
       {
         "id": "mybgr",
         "name": "MyBGR",
-        "platforms": ["Android", "iOS", "Web"],
-        "tags": ["ASSISTANT CV IA", "SCANNER OCR", "EXPORT PDF"],
+        "platforms": [
+          "Android",
+          "iOS",
+          "Web"
+        ],
+        "tags": [
+          "ASSISTANT CV IA",
+          "SCANNER OCR",
+          "EXPORT PDF"
+        ],
         "description": "Application mobile intelligente pour créer un CV professionnel aux normes des recruteurs, scanner un ancien document et générer des téléchargements PDF instantanés.",
         "link": "https://play.google.com/store/apps/details?id=com.franzer.mybgr&hl=fr"
       }
     ]
   },
   "about": {
-    "label": "LA PERSONNE",
-    "headline_1": "Ingénierie logicielle,",
-    "headline_italic": "science des données",
-    "headline_2": "& systèmes réseaux.",
-    "bio_1": "Je suis Inefable Koumba, Développeur Logiciel et Responsable Technique basé à Brazzaville, en République du Congo. En tant que Lead Developer chez FRANZER OÜ, je conçois et déploie des architectures logicielles d'entreprise, des applications mobiles et des passerelles de paiement résilientes à travers l'Afrique et l'Europe.",
-    "bio_2": "Mon profil se distingue par une triple expertise : le développement full-stack et mobile (Go, Flutter, React Native, Next.js), une solide maîtrise de la Science des Données et de l'Analyse Statistique (triple certifié SAS Institute en modélisation prédictive et analyse décisionnelle), ainsi qu'une compréhension approfondie de l'infrastructure réseau et de l'administration système Linux.",
-    "bio_3_prefix": "Diplômé d'une",
-    "bio_3_degree": "Licence en Administration des Systèmes et Réseaux Informatiques",
-    "bio_3_suffix": "à l'ESGAE (Brazzaville), je prépare actuellement un Bachelor of Science in Software Development à la Brigham Young University – Idaho (États-Unis).",
-    "education_label": "FORMATION ACADÉMIQUE",
+    "title": "À propos",
+    "bio_1": "Je suis ingénieur logiciel, basé à Brazzaville. Depuis 2024, je dirige le développement chez FRANZER OÜ : services backend, intégrations de paiement par carte et Mobile Money, et les applications web et mobiles qui reposent dessus.",
+    "bio_2": "Auparavant, j'ai développé les sites de deux communes luxembourgeoises avec E-Connect, et j'ai travaillé comme consultant systèmes pour Metrologix (automatisation de la facturation, déploiement de terminaux de paiement en stations-service). Je suis également triple certifié SAS en modélisation statistique et analyse de données.",
+    "bio_3_prefix": "Titulaire d'une",
+    "bio_3_degree": "Licence en Administration des Systèmes et Réseaux",
+    "bio_3_suffix": "de l'ESGAE (Brazzaville), je termine un B.Sc. en Software Development à Brigham Young University – Idaho.",
+    "experience_label": "Expérience",
+    "education_label": "Formation",
+    "certifications_label": "Certifications",
+    "experience": [
+      {
+        "period": "JANV. 2024 — PRÉSENT",
+        "company": "FRANZER OÜ",
+        "role": "Lead Developer / Responsable Technique",
+        "desc": "Conception d'architectures microservices, intégrations backend haute performance, solutions de paiement transfrontalier et ingénierie UI/UX."
+      },
+      {
+        "period": "JANV. 2024 — PRÉSENT",
+        "company": "MAZALA-FIRM",
+        "role": "Fondateur & Ingénieur Logiciel",
+        "desc": "Conception et déploiement de plateformes web & mobiles propriétaires (Flutter, Go, PostgreSQL, cloud & DevOps)."
+      },
+      {
+        "period": "JANV. 2022 — PRÉSENT",
+        "company": "Metrologix",
+        "role": "Consultant IT & Systèmes",
+        "desc": "Plateforme de facturation automatisée, intégration réseau et déploiement POS pour TotalEnergies & PUMA, protocoles DOMS PSS 5000."
+      },
+      {
+        "period": "OCT. 2021 — DÉC. 2022",
+        "company": "E-Connect",
+        "role": "Développeur Front-End · Luxembourg",
+        "desc": "Développement de sandweiler.lu & berdorf.lu — plateformes publiques communales haute disponibilité."
+      }
+    ],
     "education": [
       {
         "school": "Brigham Young University – Idaho",
@@ -120,128 +193,109 @@
         "location": "Brazzaville, Congo"
       }
     ],
-    "certifications_label": "CERTIFICATIONS OFFICIELLES",
     "certifications": [
       {
         "name": "SAS Certified Associate: Modeling Using SAS Visual Statistics",
-        "issuer": "SAS Institute",
-        "tag": "Data Science & Predictive Modeling"
+        "issuer": "SAS Institute"
       },
       {
         "name": "SAS Certified Specialist: Visual Business Analytics Using SAS Viya",
-        "issuer": "SAS Institute",
-        "tag": "Business Intelligence & Analytics"
+        "issuer": "SAS Institute"
       },
       {
         "name": "SAS Certified Associate: Programming Fundamentals Using SAS 9.4",
-        "issuer": "SAS Institute",
-        "tag": "Statistical Programming"
+        "issuer": "SAS Institute"
       },
       {
         "name": "Full-stack Web Development Nanodegree",
-        "issuer": "Udacity",
-        "tag": "Full-Stack Software Engineering"
-      }
-    ],
-    "experience_label": "PARCOURS PROFESSIONNEL",
-    "experience": [
-      {
-        "period": "JANV. 2024 — PRÉSENT",
-        "company": "FRANZER OÜ",
-        "role": "Lead Developer / Responsable Technique",
-        "desc": "Conception d'architectures microservices, intégrations backend haute performance, solutions de paiement transfrontalier et ingénierie UI/UX.",
-        "current": true
-      },
-      {
-        "period": "JANV. 2024 — PRÉSENT",
-        "company": "MAZALA-FIRM",
-        "role": "Fondateur & Ingénieur Logiciel",
-        "desc": "Conception et déploiement de plateformes web & mobiles propriétaires (Flutter, Go, PostgreSQL, cloud & DevOps).",
-        "current": true
-      },
-      {
-        "period": "JANV. 2022 — PRÉSENT",
-        "company": "Metrologix",
-        "role": "Consultant IT & Systèmes",
-        "desc": "Plateforme de facturation automatisée, intégration réseau et déploiement POS pour TotalEnergies & PUMA, protocoles DOMS PSS 5000.",
-        "current": false
-      },
-      {
-        "period": "OCT. 2021 — DÉC. 2022",
-        "company": "E-Connect",
-        "role": "Développeur Front-End · Luxembourg",
-        "desc": "Développement de sandweiler.lu & berdorf.lu — plateformes publiques communales haute disponibilité.",
-        "current": false
+        "issuer": "Udacity"
       }
     ]
   },
   "skills": {
-    "title": "Compétences & Domaines d'Expertise",
-    "subtitle": "Une triple compétence en ingénierie logicielle, science des données et administration des systèmes réseaux.",
+    "title": "Compétences",
+    "spoken_label": "Langues",
+    "spoken": [
+      "Français — langue maternelle",
+      "Anglais — professionnel"
+    ],
     "domains": [
       {
         "id": "software",
-        "number": "01",
-        "title": "Ingénierie Logicielle & Architecture",
-        "desc": "Architectures distribuées en Go, applications mobiles multi-plateformes et solutions de paiement haute disponibilité.",
-        "skills": ["Golang", "TypeScript", "Python", "Flutter (Dart)", "React Native", "Next.js 16 (React 19)", "NestJS 11", "Docker"]
+        "title": "Ingénierie logicielle",
+        "desc": "Services backend en Go et NestJS, applications mobiles multiplateformes, systèmes de paiement.",
+        "skills": [
+          "Go",
+          "TypeScript",
+          "Python",
+          "Dart / Flutter",
+          "React Native",
+          "Next.js",
+          "NestJS",
+          "Docker"
+        ]
       },
       {
         "id": "data",
-        "number": "02",
-        "title": "Science des Données & Analyse",
-        "desc": "Modélisation statistique prédictive, analyse décisionnelle avancée, manipulation de données volumineuses et vectorisation IA.",
-        "skills": ["SAS Visual Statistics", "SAS Viya", "SAS 9.4", "PostgreSQL (pgvector)", "Python Data Stack", "Redis", "Prisma & Drizzle"]
+        "title": "Data & analyse",
+        "desc": "Modélisation statistique, informatique décisionnelle et pipelines de données. Certifié SAS.",
+        "skills": [
+          "SAS Viya",
+          "SAS Visual Statistics",
+          "SAS 9.4",
+          "PostgreSQL",
+          "pgvector",
+          "Python (pandas)",
+          "Redis"
+        ]
       },
       {
         "id": "networks",
-        "number": "03",
-        "title": "Administration Systèmes & Réseaux",
-        "desc": "Gestion de serveurs Linux, conception d'architectures réseau sécurisées, protocoles de communication et pipelines CI/CD.",
-        "skills": ["Administration Linux / Bash", "Protocoles Réseau (TCP/IP, DNS, HTTP/3)", "Sécurité & Proxies (Nginx)", "Cloudflare Workers & R2", "AWS S3 / EC2", "GitHub Actions CI/CD"]
+        "title": "Systèmes & réseaux",
+        "desc": "Administration Linux, protocoles réseau, reverse proxies et CI/CD.",
+        "skills": [
+          "Linux",
+          "Bash",
+          "TCP/IP, DNS",
+          "Nginx",
+          "Cloudflare Workers & R2",
+          "AWS (S3, EC2)",
+          "GitHub Actions"
+        ]
       }
-    ],
-    "certifications_title": "Certifications & Accréditations Internationales",
-    "spoken_label": "LANGUES",
-    "spoken": ["Français — Natif", "Anglais — Avancé (Professionnel)"]
-  },
-  "cta": {
-    "label": "OUVERT AUX OPPORTUNITÉS",
-    "headline_1": "Construisons ensemble quelque chose",
-    "headline_italic": "durable",
-    "headline_2": ".",
-    "body": "Que vous ayez un projet en tête, une équipe à faire grandir, ou simplement envie de parler technologie — ma boîte mail est ouverte."
+    ]
   },
   "contact": {
-    "direct_label": "EMAIL DIRECT",
-    "phone_label": "TÉLÉPHONE",
-    "location_label": "LOCALISATION",
-    "location_city": "Brazzaville",
-    "location_country": "République du Congo",
-    "location_remote": "Disponible à distance",
-    "social_label": "RÉSEAUX",
-    "form_label": "ENVOYER UN MESSAGE",
-    "name_label": "NOM COMPLET",
-    "name_placeholder": "Votre nom",
-    "email_label": "ADRESSE EMAIL",
-    "email_placeholder": "email@exemple.com",
-    "subject_label": "SUJET",
-    "subjects": [
-      "Renseignement général",
-      "Collaboration sur un projet",
-      "Responsable Technique / Conseil",
-      "Opportunité d'emploi",
-      "Médias & Presse"
-    ],
-    "message_label": "VOTRE MESSAGE",
-    "message_placeholder": "Décrivez brièvement votre projet ou idée",
-    "submit": "ENVOYER",
-    "sending": "ENVOI EN COURS...",
-    "sent": "MESSAGE ENVOYÉ"
+    "section": "Contact",
+    "title": "Un projet en cours ? Parlons-en.",
+    "body": "Je suis ouvert aux missions freelance, aux postes de lead technique et aux postes à temps plein, sur site ou à distance. L'email est le moyen le plus rapide de me joindre.",
+    "phone_label": "Téléphone",
+    "location_label": "Localisation",
+    "location_value": "Brazzaville, République du Congo",
+    "social_label": "Profils"
+  },
+  "project": {
+    "back": "Tous les projets",
+    "overview": "Présentation",
+    "challenge": "Le problème",
+    "solution": "La solution",
+    "metrics": "Résultats",
+    "stack": "Stack technique",
+    "architecture": "Choix d'architecture",
+    "features": "Fonctionnalités",
+    "live": "Visiter le site",
+    "source": "Code source",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "database": "Données",
+      "devops": "Infrastructure",
+      "integrations": "Intégrations"
+    }
   },
   "footer": {
     "back_to_top": "Haut de page",
-    "copyright": "© 2026 Inefable Koumba. Tous droits réservés.",
-    "legal": "Mentions Légales & Confidentialité"
+    "copyright": "© 2026 Inefable Koumba",
+    "legal": "Mentions légales"
   }
 }

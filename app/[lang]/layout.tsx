@@ -1,35 +1,28 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, IBM_Plex_Sans, IBM_Plex_Mono, Inter } from "next/font/google";
+import { Newsreader, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "../globals.css";
 import { hasLocale, locales } from "./dictionaries";
 import { notFound } from "next/navigation";
 
-const inter = Inter({
+const newsreader = Newsreader({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-newsreader",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800"],
+  style: ["normal", "italic"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
+  variable: "--font-plex-sans",
   display: "swap",
-  weight: ["400", "500", "700", "800"],
+  weight: ["400", "500", "600"],
 });
 
-const ibmPlexSans = IBM_Plex_Sans({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-ibm-sans",
+  variable: "--font-plex-mono",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  variable: "--font-ibm-mono",
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500"],
 });
 
 export async function generateStaticParams() {
@@ -45,11 +38,11 @@ export async function generateMetadata({
   const isFr = lang === "fr";
   return {
     title: isFr
-      ? "Inefable Koumba — Ingénieur Logiciel · Data Science & Réseaux"
-      : "Inefable Koumba — Software Engineer · Data Science & Networks",
+      ? "Inefable Koumba — Ingénieur logiciel"
+      : "Inefable Koumba — Software Engineer",
     description: isFr
-      ? "Inefable Koumba est Ingénieur Logiciel, spécialiste en Data Science et Administration des Systèmes & Réseaux (Lead Developer chez FRANZER OÜ). Concepteur d'architectures distribuées et solutions de paiement."
-      : "Inefable Koumba is a Software Engineer specializing in Data Science, Network Systems, and Distributed Architecture (Lead Developer at FRANZER OÜ).",
+      ? "Ingénieur logiciel basé à Brazzaville, Lead Developer chez FRANZER OÜ. Applications web et mobiles, intégrations de paiement, data et réseaux."
+      : "Software engineer based in Brazzaville, Lead Developer at FRANZER OÜ. Web and mobile products, payment integrations, data and networks.",
     keywords: [
       "Inefable Koumba",
       "Software Engineer",
@@ -82,14 +75,8 @@ export default async function LangLayout({
   return (
     <html
       lang={lang}
-      className={`${inter.variable} ${jetbrainsMono.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
+      className={`${newsreader.variable} ${plexSans.variable} ${plexMono.variable}`}
     >
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
-        />
-      </head>
       <body>{children}</body>
     </html>
   );

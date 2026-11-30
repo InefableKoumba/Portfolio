@@ -5,11 +5,8 @@ import Hero from '@/components/Hero'
 import Work from '@/components/Work'
 import About from '@/components/About'
 import Skills from '@/components/Skills'
-import CtaBanner from '@/components/CtaBanner'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
-import ScrollInit from '@/components/ScrollInit'
-import GrainyGradients from '@/components/GrainyGradients'
 
 export default async function Page({
   params,
@@ -20,21 +17,18 @@ export default async function Page({
   if (!hasLocale(lang)) notFound()
 
   const dict = await getDictionary(lang)
-  const locale = lang as 'en' | 'fr'
 
   return (
     <>
-      <GrainyGradients />
-      <ScrollInit />
-      <Nav dict={dict.nav} locale={locale} />
+      <Nav dict={dict.nav} locale={lang} />
       <main>
         <Hero dict={dict.hero} />
+        <Work dict={dict.work} locale={lang} />
         <About dict={dict.about} />
-        <Work dict={dict.work} locale={locale} />
         <Skills dict={dict.skills} />
-        <CtaBanner dict={dict.cta} contactDict={dict.contact} />
+        <Contact dict={dict.contact} />
       </main>
-      <Footer dict={dict.footer} locale={locale} />
+      <Footer dict={dict.footer} locale={lang} />
     </>
   )
 }

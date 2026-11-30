@@ -4,7 +4,6 @@ import { getDictionary, hasLocale, locales } from "../dictionaries";
 import { LEGAL_DATA } from "@/lib/legal-data";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import GrainyGradients from "@/components/GrainyGradients";
 import LegalContent from "@/components/LegalContent";
 
 export async function generateStaticParams() {
@@ -76,7 +75,6 @@ export default async function LegalPage({
 
   return (
     <>
-      <GrainyGradients />
       <Nav dict={dict.nav} locale={locale} />
       <main id="legal-main">
         <LegalContent locale={locale} />
