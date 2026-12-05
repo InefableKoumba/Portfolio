@@ -1,180 +1,229 @@
-import Image from 'next/image'
-import Link from 'next/link'
-import { notFound } from 'next/navigation'
-import type { ReactNode } from 'react'
-import { ArrowLeft, ArrowUpRight } from 'lucide-react'
-import { PROJECTS_DATA } from '../../projects-data'
-import { getDictionary, hasLocale, locales } from '../../dictionaries'
-import Nav from '@/components/Nav'
-import Footer from '@/components/Footer'
-import ButtonLink from '@/components/ui/Button'
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
+import { PROJECTS_DATA } from "../../../projects-data";
+import { getDictionary, hasLocale, locales } from "../../../dictionaries";
+import PageHero from "@/components/ui/PageHero";
+import Reveal from "@/components/ui/Reveal";
+import Barcode from "@/components/ui/Barcode";
 
 export async function generateStaticParams() {
-  const projectIds = Object.keys(PROJECTS_DATA)
-  return locales.flatMap((lang) => projectIds.map((id) => ({ lang, id })))
+  const ids = Object.keys(PROJECTS_DATA);
+  return locales.flatMap((lang) => ids.map((id) => ({ lang, id })));
 }
 
-/** Ledger row: label on the left, content on the right. */
-function Block({ title, children }: { title: string; children: ReactNode }) {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string; id: string }> }): Promise<Metadata> {
+  const { lang, id } = await params;
+  const p = PROJECTS_DATA[id];
+  if (!p || !hasLocale(lang)) return {};
+  return { title: p.name, description: p.tagline[lang] };
+}
+
+/** One line of the receipt: label in the margin, content on the right. */
+function Block({ n, title, children }: { n: string; title: string; children: ReactNode }) {
   return (
-    <section className="grid gap-6 py-14 border-t border-line md:grid-cols-[200px_1fr] md:gap-16">
-      <h2 className="font-serif text-[22px] leading-tight text-fg">{title}</h2>
+    <section className="grid gap-6 border-t border-line py-14 md:grid-cols-[240px_1fr] md:gap-16 md:py-20">
+      <h2 className="t-label flex items-start gap-3 text-muted">
+        <span className="text-momo">{n}</span>
+        {title}
+      </h2>
       <div className="min-w-0">{children}</div>
     </section>
-  )
+  );
 }
 
-export default async function ProjectDetailPage({
-  params,
-}: {
-  params: Promise<{ lang: string; id: string }>
-}) {
-  const { lang, id } = await params
-  if (!hasLocale(lang)) notFound()
+export default async function ProjectPage({ params }: { params: Promise<{ lang: string; id: string }> }) {
+  const { lang, id } = await params;
+  if (!hasLocale(lang)) notFound();
+  const project = PROJECTS_DATA[id];
+  if (!project) notFound();
 
-  const project = PROJECTS_DATA[id]
-  if (!project) notFound()
-
-  const dict = await getDictionary(lang)
-  const t = dict.project
-  const locale = lang
+  const dict = await getDictionary(lang);
+  const t = dict.project;
+  const ui = dict.project_ui;
+  const list = dict.work.projects;
+  const idx = list.findIndex((p) => p.id === id);
+  const next = list[(idx + 1) % list.length] ?? list[0];
 
   const stack = (Object.keys(t.categories) as (keyof typeof t.categories)[])
     .map((key) => ({ label: t.categories[key], items: project.techStack[key] ?? [] }))
-    .filter((row) => row.items.length > 0)
+    .filter((row) => row.items.length > 0);
+  const stackTotal = stack.reduce((a, r) => a + r.items.length, 0);
 
   const links = [
     project.links.live && { href: project.links.live, label: t.live },
-    project.links.appStore && { href: project.links.appStore, label: 'App Store' },
-    project.links.playStore && { href: project.links.playStore, label: 'Google Play' },
+    project.links.appStore && { href: project.links.appStore, label: "App Store" },
+    project.links.playStore && { href: project.links.playStore, label: "Google Play" },
     project.links.github && { href: project.links.github, label: t.source },
-  ].filter(Boolean) as { href: string; label: string }[]
+  ].filter(Boolean) as { href: string; label: string }[];
+
+  let n = 0;
+  const num = () => String(++n).padStart(2, "0");
 
   return (
     <>
-      <Nav dict={dict.nav} locale={locale} />
-
-      <main id="top" className="mx-auto max-w-[1120px] px-6 md:px-10 pt-28 md:pt-32 pb-20">
-        <Link
-          href={`/${locale}#work`}
-          className="inline-flex items-center gap-2 text-[15px] text-muted hover:text-fg transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          {t.back}
-        </Link>
-
-        <header className="mt-10 max-w-[820px]">
-          <p className="font-mono text-[13px] text-subtle">{project.platforms.join(' · ')}</p>
-          <h1 className="mt-2 font-serif text-[clamp(40px,6vw,64px)] leading-[1.02] tracking-[-0.01em] text-fg">
-            {project.name}
-          </h1>
-          <p className="mt-5 text-xl leading-relaxed text-muted">{project.tagline[locale]}</p>
-
+      <PageHero
+        n={idx >= 0 ? `N° ${String(idx + 1).padStart(2, "0")}` : "N° —"}
+        label={ui.label}
+        titleA={project.name}
+        lead={project.tagline[lang]}
+        back={{ href: `/${lang}#work`, label: t.back }}
+      >
+        <div className="mt-10 flex flex-wrap items-end justify-between gap-8">
+          <div>
+            <p className="t-label text-subtle">{dict.hero.printer.platforms}</p>
+            <p className="t-display mt-2 text-[34px] text-fg">{project.platforms.join(" · ")}</p>
+          </div>
           {links.length > 0 && (
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3">
               {links.map((l, i) => (
-                <ButtonLink key={l.href} href={l.href} variant={i === 0 ? 'primary' : 'secondary'}>
-                  {l.label}
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </ButtonLink>
+                <a
+                  key={l.href}
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`sweep inline-flex h-12 items-center gap-3 rounded-[3px] px-6 t-label text-[12px] transition-colors ${
+                    i === 0 ? "bg-paper text-print" : "border border-line-strong text-fg hover:text-ink"
+                  }`}
+                >
+                  {l.label} <span aria-hidden="true">↗</span>
+                </a>
               ))}
             </div>
           )}
-        </header>
-
-        <div className="relative mt-14 aspect-[16/9] w-full overflow-hidden rounded-[6px] border border-line bg-surface">
-          <Image
-            src={project.image}
-            alt={project.name}
-            fill
-            priority
-            sizes="(max-width: 1120px) 100vw, 1040px"
-            className="object-cover object-top"
-          />
         </div>
+      </PageHero>
 
-        <div className="mt-16">
-          <Block title={t.overview}>
-            <p className="max-w-[680px] text-lg leading-relaxed text-fg">{project.overview[locale]}</p>
+      <div className="mx-auto max-w-[1440px] px-5 md:px-10">
+        <Reveal variant="print" className="paper tear-tb relative p-3 md:p-6" style={{ ["--tooth" as string]: "16px" }}>
+          <div className="relative aspect-[16/9] w-full overflow-hidden bg-paper-2">
+            <Image
+              src={project.image}
+              alt={project.name}
+              fill
+              priority
+              sizes="(max-width: 1440px) 100vw, 1360px"
+              className="object-cover object-top"
+            />
+          </div>
+          <div className="flex items-center justify-between px-1 pt-4 t-label text-print-soft">
+            <span>{project.name}</span>
+            <Barcode value={project.id.slice(0, 12)} height={22} unit={1.3} showValue={false} className="text-print" />
+          </div>
+        </Reveal>
+
+        <div className="mt-20">
+          <Block n={num()} title={t.overview}>
+            <Reveal variant="print">
+              <p className="max-w-[860px] text-[clamp(20px,2.1vw,28px)] font-medium leading-[1.4] text-fg">{project.overview[lang]}</p>
+            </Reveal>
           </Block>
 
-          <Block title={t.challenge}>
-            <p className="max-w-[680px] text-lg leading-relaxed text-muted">{project.problem[locale]}</p>
-          </Block>
-
-          <Block title={t.solution}>
-            <p className="max-w-[680px] text-lg leading-relaxed text-muted">{project.solution[locale]}</p>
+          <Block n={num()} title={`${t.challenge} / ${t.solution}`}>
+            <div className="grid gap-6 lg:grid-cols-2">
+              <Reveal variant="drop" className="rounded-[4px] bg-ink-2 p-6 ring-1 ring-line md:p-8">
+                <p className="t-label text-thermal">✕ {ui.before}</p>
+                <p className="mt-4 text-lg leading-relaxed text-muted">{project.problem[lang]}</p>
+              </Reveal>
+              <Reveal variant="drop" delay={0.12} className="paper rounded-[4px] p-6 md:p-8">
+                <p className="t-label text-ok">✓ {ui.after}</p>
+                <p className="mt-4 text-lg leading-relaxed text-print">{project.solution[lang]}</p>
+              </Reveal>
+            </div>
           </Block>
 
           {project.metrics.length > 0 && (
-            <Block title={t.metrics}>
-              <dl className="grid gap-8 sm:grid-cols-3">
+            <Block n={num()} title={t.metrics}>
+              <Reveal as="dl" variant="stamp" stagger={0.12} className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {project.metrics.map((m) => (
-                  <div key={m.label.en}>
-                    <dt className="sr-only">{m.label[locale]}</dt>
-                    <dd className="font-serif text-[40px] leading-none text-fg">{m.value}</dd>
-                    <dd className="mt-3 text-[15px] leading-snug text-muted">{m.label[locale]}</dd>
+                  <div key={m.label.en} className="flex flex-col rounded-[6px] bg-ink-3 p-4 ring-1 ring-line-strong">
+                    <dt className="mb-3 t-label text-[10px] leading-relaxed text-muted">{m.label[lang]}</dt>
+                    <dd className="mt-auto rounded-[4px] bg-black px-4 py-3 t-display text-[clamp(40px,4.4vw,60px)] text-momo shadow-[inset_0_2px_12px_rgb(0_0_0/0.9)] [filter:drop-shadow(0_0_6px_rgb(244_194_27/0.35))]">
+                      {m.value}
+                    </dd>
                   </div>
                 ))}
-              </dl>
+              </Reveal>
+              <p className="mt-5 t-label text-subtle">* {ui.results_note}</p>
             </Block>
           )}
 
           {project.architectureHighlights.length > 0 && (
-            <Block title={t.architecture}>
-              <ol className="max-w-[680px] space-y-8">
-                {project.architectureHighlights.map((arch, idx) => (
-                  <li key={arch.title.en} className="grid grid-cols-[32px_1fr]">
-                    <span className="font-mono text-[13px] text-subtle pt-1">{idx + 1}.</span>
+            <Block n={num()} title={t.architecture}>
+              <ol className="max-w-[900px]">
+                {project.architectureHighlights.map((arch, i) => (
+                  <Reveal as="li" variant="slide" key={arch.title.en} className="grid grid-cols-[64px_1fr] gap-4 border-b border-line py-6 first:pt-0">
+                    <span className="t-display text-[44px] leading-none text-line-strong">{String(i + 1).padStart(2, "0")}</span>
                     <div>
-                      <h3 className="text-fg font-medium">{arch.title[locale]}</h3>
-                      <p className="mt-1.5 text-[15px] leading-relaxed text-muted">
-                        {arch.description[locale]}
-                      </p>
+                      <h3 className="text-[19px] font-medium text-fg">{arch.title[lang]}</h3>
+                      <p className="mt-2 text-[15px] leading-relaxed text-muted">{arch.description[lang]}</p>
                     </div>
-                  </li>
+                  </Reveal>
                 ))}
               </ol>
             </Block>
           )}
 
           {project.features.length > 0 && (
-            <Block title={t.features}>
-              <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
-                {project.features.map((feat) => (
-                  <li key={feat.title.en}>
-                    <h3 className="text-fg font-medium">{feat.title[locale]}</h3>
-                    <p className="mt-1.5 text-[15px] leading-relaxed text-muted">
-                      {feat.description[locale]}
-                    </p>
-                    {feat.tech && feat.tech.length > 0 && (
-                      <p className="mt-3 font-mono text-[13px] text-subtle">{feat.tech.join(' · ')}</p>
+            <Block n={num()} title={t.features}>
+              <ul className="grid gap-x-10 gap-y-12 sm:grid-cols-2">
+                {project.features.map((f) => (
+                  <Reveal as="li" variant="print" key={f.title.en} className="border-t-2 border-momo pt-5">
+                    <h3 className="t-display text-[28px] leading-[0.95] text-fg">{f.title[lang]}</h3>
+                    <p className="mt-3 text-[15px] leading-relaxed text-muted">{f.description[lang]}</p>
+                    {f.tech && f.tech.length > 0 && (
+                      <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.1em] text-subtle">{f.tech.join(" · ")}</p>
                     )}
-                  </li>
+                  </Reveal>
                 ))}
               </ul>
             </Block>
           )}
 
           {stack.length > 0 && (
-            <Block title={t.stack}>
-              <dl className="border-t border-line">
+            <Block n={num()} title={t.stack}>
+              <Reveal variant="print" className="paper tear-tb max-w-[760px] px-6 py-10 md:px-10" style={{ ["--tooth" as string]: "12px" }}>
                 {stack.map((row) => (
-                  <div
-                    key={row.label}
-                    className="grid gap-1 py-4 border-b border-line sm:grid-cols-[160px_1fr] sm:gap-8"
-                  >
-                    <dt className="font-mono text-[13px] text-subtle pt-0.5">{row.label}</dt>
-                    <dd className="text-[15px] text-fg">{row.items.join(', ')}</dd>
+                  <div key={row.label} className="mb-6 last:mb-0">
+                    <p className="t-label text-thermal">{row.label}</p>
+                    <ul className="mt-2">
+                      {row.items.map((it) => (
+                        <li key={it} className="flex items-baseline gap-3 py-[3px] font-mono text-[13px] text-print">
+                          <span>1</span>
+                          <span className="uppercase">{it}</span>
+                          <span aria-hidden="true" className="perf flex-1 translate-y-[-3px] text-print/30" />
+                          <span className="text-print-soft">✓</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 ))}
-              </dl>
+                <div className="mt-6 border-t-2 border-double border-print pt-4 flex items-baseline justify-between">
+                  <span className="t-label text-print">{ui.total}</span>
+                  <span className="t-display text-[40px] text-print">{stackTotal}</span>
+                </div>
+              </Reveal>
             </Block>
           )}
         </div>
-      </main>
 
-      <Footer dict={dict.footer} locale={locale} />
+        {next && next.id !== id && (
+          <Link
+            href={`/${lang}/projects/${next.id}`}
+            className="group mt-10 block border-t border-line py-14 md:py-20"
+          >
+            <p className="t-label text-muted">
+              <span className="text-momo">→</span> {ui.next}
+            </p>
+            <p className="t-display mt-4 text-[clamp(56px,11vw,180px)] text-fg transition-colors duration-300 group-hover:text-momo">
+              {next.name}
+              <span className="ml-4 inline-block transition-transform duration-500 group-hover:translate-x-4">→</span>
+            </p>
+          </Link>
+        )}
+      </div>
     </>
-  )
+  );
 }

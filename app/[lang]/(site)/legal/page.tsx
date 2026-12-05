@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getDictionary, hasLocale, locales } from "../dictionaries";
+import { getDictionary, hasLocale, locales } from "../../dictionaries";
 import { LEGAL_DATA } from "@/lib/legal-data";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
 import LegalContent from "@/components/LegalContent";
 
 export async function generateStaticParams() {
@@ -74,12 +72,8 @@ export default async function LegalPage({
   const dict = await getDictionary(locale);
 
   return (
-    <>
-      <Nav dict={dict.nav} locale={locale} />
-      <main id="legal-main">
-        <LegalContent locale={locale} />
-      </main>
-      <Footer dict={dict.footer} locale={locale} />
-    </>
+    <div id="legal-main">
+      <LegalContent locale={locale} label={dict.legal_ui.label} />
+    </div>
   );
 }

@@ -1,25 +1,33 @@
-import type { Metadata } from "next";
-import { Newsreader, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Big_Shoulders, Instrument_Serif, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "../globals.css";
 import { hasLocale, locales } from "./dictionaries";
 import { notFound } from "next/navigation";
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  variable: "--font-newsreader",
+const shoulders = Big_Shoulders({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-shoulders",
   display: "swap",
+  axes: ["opsz"],
+});
+
+const instrument = Instrument_Serif({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-instrument",
+  display: "swap",
+  weight: "400",
   style: ["normal", "italic"],
 });
 
 const plexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-plex-sans",
   display: "swap",
   weight: ["400", "500", "600"],
 });
 
 const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-plex-mono",
   display: "swap",
   weight: ["400", "500"],
@@ -29,37 +37,43 @@ export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}): Promise<Metadata> {
+export const viewport: Viewport = {
+  themeColor: "#0e0d0b",
+  colorScheme: "dark",
+};
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   const isFr = lang === "fr";
+  const title = isFr ? "Inefable Koumba — Ingénieur logiciel" : "Inefable Koumba — Software Engineer";
+  const description = isFr
+    ? "Ingénieur logiciel basé à Brazzaville, Lead Developer chez FRANZER OÜ. Applications web et mobiles, intégrations de paiement, data et réseaux."
+    : "Software engineer based in Brazzaville, Lead Developer at FRANZER OÜ. Web and mobile products, payment integrations, data and networks.";
   return {
-    title: isFr
-      ? "Inefable Koumba — Ingénieur logiciel"
-      : "Inefable Koumba — Software Engineer",
-    description: isFr
-      ? "Ingénieur logiciel basé à Brazzaville, Lead Developer chez FRANZER OÜ. Applications web et mobiles, intégrations de paiement, data et réseaux."
-      : "Software engineer based in Brazzaville, Lead Developer at FRANZER OÜ. Web and mobile products, payment integrations, data and networks.",
+    title: { default: title, template: "%s — Inefable Koumba" },
+    description,
     keywords: [
       "Inefable Koumba",
       "Software Engineer",
-      "Data Science",
-      "Network Administration",
-      "SAS Certified",
+      "Ingénieur logiciel",
       "Technical Lead",
       "FRANZER OÜ",
+      "Mobile Money",
       "Full-Stack",
       "Flutter",
       "Go",
       "Next.js",
+      "Brazzaville",
     ],
     authors: [{ name: "Inefable Koumba" }],
     robots: "index, follow",
+    alternates: { languages: { fr: "/fr", en: "/en" } },
+    openGraph: { title, description, type: "website", locale: isFr ? "fr_FR" : "en_US" },
   };
 }
+
+// Hide the boot loader before first paint on repeat views in the same session.
+const bootScript = `try{if(sessionStorage.getItem("ik-terminal-booted")==="1")document.documentElement.dataset.booted="1"}catch(e){}`;
 
 export default async function LangLayout({
   children,
@@ -69,14 +83,21 @@ export default async function LangLayout({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
-
   if (!hasLocale(lang)) notFound();
 
   return (
     <html
       lang={lang}
-      className={`${newsreader.variable} ${plexSans.variable} ${plexMono.variable}`}
+      className={`${shoulders.variable} ${instrument.variable} ${plexSans.variable} ${plexMono.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        <style>{`html[data-booted="1"] .boot-loader{display:none}`}</style>
+        <noscript>
+          <style>{`.boot-loader{display:none}`}</style>
+        </noscript>
+      </head>
       <body>{children}</body>
     </html>
   );

@@ -1,38 +1,68 @@
 @import "tailwindcss";
 
 /*
-  Design tokens — see DESIGN.md for usage rules.
-  Keep this list short: every token here should be used somewhere.
+  "Le Terminal" — design tokens. See DESIGN.md.
+  Base: night ink. Material: thermal paper. Accents: thermal red, Mobile Money yellow, "approved" green.
 */
 @theme inline {
-  /* Color */
-  --color-bg: #0f0f0e;
-  --color-surface: #171715;
-  --color-line: #2a2a27;
-  --color-line-strong: #3d3d38;
-  --color-fg: #ecebe6;
-  --color-muted: #a6a59e;
-  --color-subtle: #7a7972;
-  --color-accent: #e3a857;
-  --color-paper: #d6d1c7; /* portrait backdrop only */
+  /* Base */
+  --color-ink: #0e0d0b;
+  --color-ink-2: #161410;
+  --color-ink-3: #1f1c17;
+  --color-line: #2c2924;
+  --color-line-strong: #423d35;
+  --color-fg: #f0ebe1;
+  --color-muted: #aaa498;
+  --color-subtle: #7f796e;
 
-  /* Type families (variables injected by next/font in app/[lang]/layout.tsx) */
-  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  /* Material: thermal paper */
+  --color-paper: #f2ede2;
+  --color-paper-2: #e6dfd0;
+  --color-paper-ghost: #d3cab7;
+  --color-print: #1b1915;
+  --color-print-soft: #5b564c;
+
+  /* Accents */
+  --color-thermal: #e2482c;
+  --color-momo: #f4c21b;
+  --color-ok: #34b36c;
+
+  /* Legacy aliases (legal + internal dashboard) */
+  --color-bg: var(--color-ink);
+  --color-surface: var(--color-ink-2);
+  --color-accent: var(--color-momo);
+
+  /* Type: display / serif italic accent / sans body / mono labels */
+  --font-display: var(--font-shoulders), "Arial Narrow", Impact, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-plex-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  /* Legacy alias, used by the internal /post-ideas dashboard */
   --font-jetbrains: var(--font-plex-mono), ui-monospace, monospace;
+
+  --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-stamp: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
-  background-color: var(--color-bg);
+  background-color: var(--color-ink);
   color-scheme: dark;
+  overflow-x: clip;
+  scroll-padding-top: 88px;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
-  background-color: var(--color-bg);
+  background-color: var(--color-ink);
   color: var(--color-fg);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -40,40 +70,197 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 ::selection {
-  background-color: var(--color-accent);
-  color: var(--color-bg);
+  background-color: var(--color-momo);
+  color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-momo);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
-/* Inline text link: underlined, accent on hover */
+/* ---------- Typographic roles ---------- */
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: "opsz" 72;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+}
+.t-em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+.t-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+/* ---------- Motif: the tear edge ("la dentelure") ---------- */
+/* A receipt's serrated edge. Used as section edges, ticket edges, dividers and menu edge. */
+.tear-b {
+  --tooth: 14px;
+  -webkit-mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
+}
+.tear-t {
+  --tooth: 14px;
+  -webkit-mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
+  mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
+}
+.tear-tb {
+  --tooth: 14px;
+  -webkit-mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x;
+  mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x;
+}
+/* A standalone serrated rule */
+.tear-rule {
+  height: 8px;
+  background:
+    linear-gradient(135deg, transparent 50%, currentColor 50%) 0 0 / 10px 8px repeat-x,
+    linear-gradient(-135deg, transparent 50%, currentColor 50%) 0 0 / 10px 8px repeat-x;
+  opacity: 0.9;
+}
+/* Perforation: a dotted cut line */
+.perf {
+  background-image: radial-gradient(circle, currentColor 1.4px, transparent 1.6px);
+  background-size: 9px 4px;
+  background-repeat: repeat-x;
+  background-position: left center;
+  height: 4px;
+}
+
+/* ---------- Textures ---------- */
+.paper {
+  background-color: var(--color-paper);
+  color: var(--color-print);
+  background-image:
+    radial-gradient(ellipse at 30% 0%, rgb(255 255 255 / 0.55), transparent 60%),
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.018) 0 1px, transparent 1px 3px);
+}
+.ruled {
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0 47px,
+    rgb(27 25 21 / 0.14) 47px 48px
+  );
+}
+.dot-matrix {
+  background-image: radial-gradient(circle, rgb(240 235 225 / 0.07) 1px, transparent 1.3px);
+  background-size: 6px 6px;
+}
+.lcd {
+  background-color: #a7b394;
+  color: #1f2618;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.08), transparent 40%),
+    radial-gradient(circle, rgb(31 38 24 / 0.07) 0.7px, transparent 0.9px);
+  background-size: auto, 3px 3px;
+  box-shadow: inset 0 2px 10px rgb(0 0 0 / 0.35);
+}
+
+/* Film grain over everything */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 0.9s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-4%, 3%); }
+  40% { transform: translate(3%, -5%); }
+  60% { transform: translate(-6%, -2%); }
+  80% { transform: translate(5%, 4%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---------- Hover fill: thermal sweep ---------- */
+.sweep {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--sweep, var(--color-momo));
+  transform: translateY(101%);
+  transition: transform 380ms var(--ease-paper);
+}
+.sweep:hover::before,
+.sweep:focus-visible::before,
+.sweep[aria-pressed="true"]::before {
+  transform: translateY(0);
+}
+
+/* Inline text link */
 .text-link {
-  color: var(--color-fg);
+  color: inherit;
   text-decoration: underline;
-  text-decoration-color: var(--color-line-strong);
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
   transition: text-decoration-color 150ms ease, color 150ms ease;
 }
 .text-link:hover {
-  color: var(--color-accent);
-  text-decoration-color: var(--color-accent);
+  color: var(--color-momo);
+  text-decoration-color: var(--color-momo);
+}
+
+/* Marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .grain {
+    animation: none;
   }
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .grain,
+  header[data-shell],
+  footer[data-shell] {
+    display: none !important;
   }
 }

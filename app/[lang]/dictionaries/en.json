@@ -6,14 +6,36 @@
     "contact": "Contact",
     "resume": "Résumé",
     "toggle_menu": "Toggle navigation menu",
-    "language": "Language"
+    "language": "Language",
+    "home": "Home",
+    "menu": "Menu",
+    "close": "Close"
   },
   "hero": {
     "role": "Software Engineer",
     "intro": "I build web and mobile products end to end — backend services, payment integrations, and the apps people actually use. Currently Lead Developer at FRANZER OÜ.",
     "location": "Brazzaville, Congo · Open to remote work",
     "cta_work": "See my work",
-    "cta_contact": "Get in touch"
+    "cta_contact": "Get in touch",
+    "label": "Software engineer · Brazzaville",
+    "title_a": "Software",
+    "title_em": "engineer",
+    "printer": {
+      "printing": "Printing…",
+      "ready": "Pull the ticket",
+      "torn": "Ticket torn",
+      "hint": "Grab the receipt and pull it down to tear it off.",
+      "canvas_label": "Interactive receipt printer. The receipt lists the projects shown on this site; drag it down to tear it off.",
+      "terminal": "Terminal",
+      "date": "Date",
+      "ticket": "Ticket no.",
+      "qty": "Qty",
+      "item": "Item",
+      "platforms": "Platforms",
+      "items": "Items",
+      "approved": "Transaction approved",
+      "thanks": "Thank you for visiting"
+    }
   },
   "work": {
     "title": "Selected work",
@@ -296,5 +318,130 @@
     "back_to_top": "Back to top",
     "copyright": "© 2026 Inefable Koumba",
     "legal": "Legal & privacy"
+  },
+  "meta": {
+    "concept": "The Terminal"
+  },
+  "loader": {
+    "booting": "Starting terminal",
+    "approved": "Approved"
+  },
+  "sections": {
+    "about": {
+      "n": "01",
+      "label": "The statement"
+    },
+    "work": {
+      "n": "02",
+      "label": "The tickets",
+      "title_a": "Selected",
+      "title_em": "work"
+    },
+    "ledger": {
+      "n": "03",
+      "label": "The ledger",
+      "title_a": "The",
+      "title_em": "track record"
+    },
+    "pump": {
+      "n": "04",
+      "label": "The counter",
+      "title_a": "By the",
+      "title_em": "numbers"
+    },
+    "skills": {
+      "n": "05",
+      "label": "The patch panel",
+      "title_a": "What's",
+      "title_em": "plugged in"
+    },
+    "contact": {
+      "n": "06",
+      "label": "The dial code"
+    }
+  },
+  "work_ui": {
+    "filter_label": "Filter by platform",
+    "all": "All",
+    "ticket": "Ticket",
+    "stack": "Stack",
+    "shown": "shown"
+  },
+  "ledger": {
+    "date": "Date",
+    "entry": "Entry",
+    "detail": "Detail",
+    "ongoing": "Ongoing",
+    "closed": "Closed",
+    "kind_work": "Work",
+    "kind_school": "School",
+    "certs_title": "Certifications",
+    "spoken_title": "Languages"
+  },
+  "pump": {
+    "products": "Products on this site",
+    "stores": "On the App Store or Google Play",
+    "certs": "Certifications",
+    "since": "Working since",
+    "note": "Counted from the projects and records on this page.",
+    "unit_products": "pcs",
+    "unit_stores": "apps",
+    "unit_certs": "certs",
+    "unit_since": "year"
+  },
+  "patch": {
+    "projects": "Projects",
+    "legend_cable": "A cable means the technology appears in that project's stack.",
+    "legend_port": "Ports without a cable are skills used outside these projects: consulting, certifications, systems work.",
+    "hint": "Hover a port or a project to trace its cables."
+  },
+  "contact_ui": {
+    "title_a": "Working on something?",
+    "title_em": "Let's talk.",
+    "marquee": [
+      "Freelance projects",
+      "Technical lead roles",
+      "Full-time positions",
+      "On-site or remote"
+    ],
+    "dial": "*242*IK#",
+    "menu_title": "IK Contact",
+    "keypad": "Keypad",
+    "key": "Key",
+    "opening": "Opening",
+    "choose": "Dial a number",
+    "options": {
+      "email": "Email",
+      "phone": "Phone",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "x": "X",
+      "cv": "Résumé (PDF)"
+    },
+    "email_label": "Email"
+  },
+  "footer_ui": {
+    "thanks": "Thank you for visiting",
+    "keep": "Keep this receipt"
+  },
+  "not_found": {
+    "label": "Error 404",
+    "title_a": "Transaction",
+    "title_em": "declined",
+    "body": "This page doesn't exist or has moved.",
+    "back": "Back to the terminal",
+    "code": "Reason code"
+  },
+  "project_ui": {
+    "label": "Itemised receipt",
+    "next": "Next ticket",
+    "links": "Links",
+    "before": "Before",
+    "after": "After",
+    "total": "Technologies",
+    "results_note": "Figures as documented for this project."
+  },
+  "legal_ui": {
+    "label": "Fine print"
   }
 }
