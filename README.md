@@ -47,7 +47,7 @@ restyled with the system's tokens, without the glass cards, glows and blur.
 Any unknown URL under a locale (`app/[lang]/(site)/[...rest]`) renders a declined slip inside the shell,
 with the requested URL and a real 404 status.
 
-`/[lang]/post-ideas` (internal, `noindex`) is outside the shell and unchanged.
+
 
 ---
 

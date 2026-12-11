@@ -73,7 +73,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
       >
         <div className="mt-10 flex flex-wrap items-end justify-between gap-8">
           <div>
-            <p className="t-label text-subtle">{dict.hero.printer.platforms}</p>
+            <p className="t-label text-subtle">{dict.hero.panel.platforms}</p>
             <p className="t-display mt-2 text-[34px] text-fg">{project.platforms.join(" · ")}</p>
           </div>
           {links.length > 0 && (

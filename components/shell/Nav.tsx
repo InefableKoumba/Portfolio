@@ -17,7 +17,6 @@ const SECTION_TO_NAV: Record<string, NavKey> = {
   about: "about",
   ledger: "about",
   pump: "skills",
-  skills: "skills",
   contact: "contact",
 };
 
@@ -35,7 +34,7 @@ export default function Nav({ dict, locale }: { dict: Dictionary["nav"]; locale:
   const links: { key: NavKey; href: string; label: string; n: string }[] = [
     { key: "work", href: `${home}#work`, label: dict.work, n: "01" },
     { key: "about", href: `${home}#about`, label: dict.about, n: "02" },
-    { key: "skills", href: `${home}#skills`, label: dict.skills, n: "03" },
+    { key: "skills", href: `${home}#pump`, label: dict.skills, n: "03" },
     { key: "contact", href: `${home}#contact`, label: dict.contact, n: "04" },
   ];
 

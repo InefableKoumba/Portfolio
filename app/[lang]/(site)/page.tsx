@@ -1,14 +1,13 @@
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "../dictionaries";
 import { PROJECTS_DATA } from "../projects-data";
-import { earliestYear, projectsUsingSkill, terminalStats } from "@/lib/terminal";
+import { earliestYear, terminalStats } from "@/lib/terminal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Hero from "@/components/home/Hero";
 import Statement from "@/components/home/Statement";
 import Tickets, { type TicketItem } from "@/components/home/Tickets";
 import Ledger from "@/components/home/Ledger";
 import Pump from "@/components/home/Pump";
-import PatchPanel from "@/components/home/PatchPanel";
 import Contact from "@/components/home/Contact";
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
@@ -42,13 +41,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     certifications: dict.about.certifications.length,
     earliestYear: earliestYear(dict.about.experience.map((e) => e.period)),
   });
-
-  const domains = dict.skills.domains.map((d) => ({
-    id: d.id,
-    title: d.title,
-    desc: d.desc,
-    skills: d.skills.map((label) => ({ label, projects: projectsUsingSkill(label, projectIds) })),
-  }));
 
   const a = dict.about;
   const paragraphs = [a.bio_1, a.bio_2, `${a.bio_3_prefix} ${a.bio_3_degree} ${a.bio_3_suffix}`];
@@ -88,22 +80,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               { label: dict.pump.certs, value: stats.certs, digits: 2, unit: dict.pump.unit_certs },
               { label: dict.pump.since, value: stats.since, digits: 4, unit: dict.pump.unit_since },
             ]}
-          />
-        </div>
-      </section>
-
-      <section id="skills" aria-label={sec.skills.label} className="mx-auto max-w-[1440px] px-5 py-20 md:px-10 md:py-28">
-        <SectionHeading n={sec.skills.n} label={sec.skills.label} titleA={sec.skills.title_a} titleEm={sec.skills.title_em} />
-        <div className="mt-14">
-          <PatchPanel
-            domains={domains}
-            projects={dict.work.projects.map((p) => ({ id: p.id, name: p.name }))}
-            labels={{
-              projects: dict.patch.projects,
-              legendCable: dict.patch.legend_cable,
-              legendPort: dict.patch.legend_port,
-              hint: dict.patch.hint,
-            }}
           />
         </div>
       </section>

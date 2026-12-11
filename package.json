@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:plan": "rm -rf node_modules/.cache/plan-test && tsc lib/plan/schedule.test.ts --outDir node_modules/.cache/plan-test --module commonjs --moduleResolution node --target es2022 --esModuleInterop --strict --skipLibCheck && TZ=Africa/Brazzaville node node_modules/.cache/plan-test/schedule.test.js && TZ=America/Los_Angeles node node_modules/.cache/plan-test/schedule.test.js"
   },
   "dependencies": {
     "@libsql/client": "^0.17.4",

@@ -3,7 +3,6 @@ import { PROFILE } from "@/lib/profile";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import Marquee from "./Marquee";
-import UssdPhone, { type UssdOption } from "./UssdPhone";
 
 export default function Contact({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const c = dict.contact;
@@ -11,7 +10,7 @@ export default function Contact({ dict, locale }: { dict: Dictionary; locale: Lo
   const s = dict.sections.contact;
   const social = (label: string) => PROFILE.socials.find((x) => x.label === label)?.href ?? "";
 
-  const options: UssdOption[] = [
+  const options = [
     { n: "1", label: ui.options.email, href: `mailto:${PROFILE.email}`, external: false },
     { n: "2", label: ui.options.phone, href: PROFILE.phone.href, external: false },
     { n: "3", label: ui.options.linkedin, href: social("LinkedIn"), external: true },
@@ -70,13 +69,24 @@ export default function Contact({ dict, locale }: { dict: Dictionary; locale: Lo
           </dl>
         </div>
 
-        <Reveal variant="drop">
-          <UssdPhone
-            dial={ui.dial}
-            title={ui.menu_title}
-            options={options}
-            ui={{ keypad: ui.keypad, key: ui.key, opening: ui.opening, choose: ui.choose }}
-          />
+        <Reveal variant="slide">
+          <ul className="border-t border-line-strong">
+            {options.map((o) => (
+              <li key={o.n} className="border-b border-line">
+                <a
+                  href={o.href}
+                  {...(o.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="group flex items-center gap-5 py-5 transition-colors"
+                >
+                  <span className="t-label w-6 text-subtle">{o.n.padStart(2, "0")}</span>
+                  <span className="flex-1 text-xl text-fg transition-colors group-hover:text-momo">{o.label}</span>
+                  <span aria-hidden="true" className="text-momo transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">
+                    {o.external ? "↗" : "→"}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </div>
     </section>

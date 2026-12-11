@@ -23,41 +23,6 @@ export function barcode(seed: string, length = 42): number[] {
   return out;
 }
 
-/** Map a skill label (as written in the dictionaries) to a pattern that finds it in a project's stack. */
-const SKILL_PATTERNS: [RegExp, RegExp][] = [
-  [/^go$/i, /\b(go|golang)\b/i],
-  [/typescript/i, /typescript/i],
-  [/^python$/i, /python/i],
-  [/flutter|dart/i, /flutter|\bdart\b/i],
-  [/react native/i, /react native/i],
-  [/next\.js/i, /next\.js/i],
-  [/nestjs/i, /nestjs/i],
-  [/docker/i, /docker/i],
-  [/\bsas\b/i, /\bsas\b/i],
-  [/postgres/i, /postgres/i],
-  [/pgvector/i, /pgvector/i],
-  [/pandas/i, /pandas/i],
-  [/redis/i, /redis/i],
-  [/linux/i, /linux/i],
-  [/bash/i, /\bbash\b/i],
-  [/tcp/i, /tcp\/ip/i],
-  [/nginx/i, /nginx/i],
-  [/cloudflare/i, /cloudflare/i],
-  [/aws/i, /\baws\b/i],
-  [/github actions/i, /github actions/i],
-];
-
-export function projectsUsingSkill(label: string, projectIds: string[]): string[] {
-  const entry = SKILL_PATTERNS.find(([test]) => test.test(label));
-  if (!entry) return [];
-  const pattern = entry[1];
-  return projectIds.filter((id) => {
-    const p = PROJECTS_DATA[id];
-    if (!p) return false;
-    return Object.values(p.techStack).flat().some((t) => pattern.test(t));
-  });
-}
-
 /** Figures shown on the counter. Every number is derived from data on the page. */
 export function terminalStats(input: {
   projectIds: string[];

@@ -1,39 +1,15 @@
 import type { Dictionary, Locale } from "@/app/[lang]/dictionaries";
 import { PROFILE } from "@/lib/profile";
 import Reveal from "@/components/ui/Reveal";
-import HeroPrinter, { type ReceiptData } from "./HeroPrinter";
+import Link from "next/link";
 
 const ABBR: Record<string, string> = { Web: "WEB", Android: "AND", iOS: "IOS" };
 
 export default function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const h = dict.hero;
-  const p = h.printer;
+  const p = h.panel;
   const [first, ...rest] = PROFILE.name.split(" ");
-
-  const receipt: ReceiptData = {
-    name: PROFILE.name,
-    role: h.role,
-    location: h.location.split(" · "),
-    email: PROFILE.email,
-    items: dict.work.projects.map((pr) => ({
-      name: pr.name,
-      platforms: pr.platforms.map((x) => ABBR[x] ?? x.toUpperCase()).join("/"),
-    })),
-    labels: {
-      terminal: p.terminal,
-      date: p.date,
-      ticket: p.ticket,
-      qty: p.qty,
-      item: p.item,
-      platforms: p.platforms,
-      items: p.items,
-      approved: p.approved,
-      thanks: p.thanks,
-    },
-    status: { printing: p.printing, ready: p.ready, torn: p.torn },
-    aria: p.canvas_label,
-    locale,
-  };
+  const projects = dict.work.projects;
 
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden">
@@ -85,11 +61,34 @@ export default function Hero({ dict, locale }: { dict: Dictionary; locale: Local
           </div>
         </div>
 
-        <div className="relative">
-          <HeroPrinter data={receipt} className="h-[720px] lg:absolute lg:inset-0 lg:h-auto" />
-          <p className="pointer-events-none absolute bottom-6 left-5 right-5 t-label text-subtle md:left-10 lg:bottom-10">
-            <span className="text-momo">↖</span> {p.hint}
-          </p>
+        <div className="flex items-end px-5 pb-16 md:px-10 lg:pt-32 lg:pb-20">
+          <Reveal variant="print" delay={0.25} className="w-full">
+            <div className="border border-line-strong">
+              <div className="flex items-center justify-between border-b border-line px-5 py-4 t-label text-subtle">
+                <span>{p.title}</span>
+                <span>{String(projects.length).padStart(2, "0")}</span>
+              </div>
+              <ul>
+                {projects.map((pr) => (
+                  <li key={pr.id} className="border-b border-line last:border-b-0">
+                    <Link
+                      href={`/${locale}/projects/${pr.id}`}
+                      className="group flex items-baseline justify-between gap-4 px-5 py-3.5 transition-colors hover:bg-fg/[0.03]"
+                    >
+                      <span className="text-fg transition-colors group-hover:text-momo">{pr.name}</span>
+                      <span className="t-label shrink-0 text-subtle">
+                        {pr.platforms.map((x) => ABBR[x] ?? x.toUpperCase()).join(" / ")}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <div className="flex items-center gap-3 border-t border-line-strong px-5 py-4 t-label text-muted">
+                <span className="inline-block h-2 w-2 rounded-full bg-ok" />
+                {p.available}
+              </div>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

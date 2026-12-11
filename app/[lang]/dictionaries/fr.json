@@ -20,21 +20,10 @@
     "label": "Ingénieur logiciel · Brazzaville",
     "title_a": "Ingénieur",
     "title_em": "logiciel",
-    "printer": {
-      "printing": "Impression…",
-      "ready": "Tirez le ticket",
-      "torn": "Ticket arraché",
-      "hint": "Attrapez le ticket et tirez-le vers le bas pour l'arracher.",
-      "canvas_label": "Imprimante à tickets interactive. Le ticket liste les projets présentés sur ce site ; tirez-le vers le bas pour l'arracher.",
-      "terminal": "Terminal",
-      "date": "Date",
-      "ticket": "Ticket n°",
-      "qty": "Qté",
-      "item": "Article",
+    "panel": {
       "platforms": "Plateformes",
-      "items": "Articles",
-      "approved": "Transaction approuvée",
-      "thanks": "Merci de votre visite"
+      "title": "Projets choisis",
+      "available": "Disponible pour de nouveaux projets"
     }
   },
   "work": {
@@ -350,15 +339,9 @@
       "title_a": "En",
       "title_em": "chiffres"
     },
-    "skills": {
-      "n": "05",
-      "label": "Le tableau de brassage",
-      "title_a": "Ce qui est",
-      "title_em": "branché"
-    },
     "contact": {
-      "n": "06",
-      "label": "Le code USSD"
+      "n": "05",
+      "label": "Contact"
     }
   },
   "work_ui": {
@@ -390,12 +373,6 @@
     "unit_certs": "certifs",
     "unit_since": "année"
   },
-  "patch": {
-    "projects": "Projets",
-    "legend_cable": "Un câble signifie que la technologie figure dans la stack du projet.",
-    "legend_port": "Les ports sans câble sont des compétences exercées hors de ces projets : conseil, certifications, systèmes.",
-    "hint": "Survolez un port ou un projet pour suivre ses câbles."
-  },
   "contact_ui": {
     "title_a": "Un projet en tête ?",
     "title_em": "Parlons-en.",
@@ -405,12 +382,6 @@
       "Postes à temps plein",
       "Sur site ou à distance"
     ],
-    "dial": "*242*IK#",
-    "menu_title": "IK Contact",
-    "keypad": "Clavier",
-    "key": "Touche",
-    "opening": "Ouverture",
-    "choose": "Composez un numéro",
     "options": {
       "email": "E-mail",
       "phone": "Téléphone",
@@ -423,7 +394,8 @@
   },
   "footer_ui": {
     "thanks": "Merci de votre visite",
-    "keep": "Conservez ce ticket"
+    "keep": "Conservez ce ticket",
+    "plan": "Plan d'apprentissage"
   },
   "not_found": {
     "label": "Erreur 404",

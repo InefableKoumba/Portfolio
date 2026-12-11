@@ -20,21 +20,10 @@
     "label": "Software engineer · Brazzaville",
     "title_a": "Software",
     "title_em": "engineer",
-    "printer": {
-      "printing": "Printing…",
-      "ready": "Pull the ticket",
-      "torn": "Ticket torn",
-      "hint": "Grab the receipt and pull it down to tear it off.",
-      "canvas_label": "Interactive receipt printer. The receipt lists the projects shown on this site; drag it down to tear it off.",
-      "terminal": "Terminal",
-      "date": "Date",
-      "ticket": "Ticket no.",
-      "qty": "Qty",
-      "item": "Item",
+    "panel": {
       "platforms": "Platforms",
-      "items": "Items",
-      "approved": "Transaction approved",
-      "thanks": "Thank you for visiting"
+      "title": "Selected work",
+      "available": "Available for new projects"
     }
   },
   "work": {
@@ -349,15 +338,9 @@
       "title_a": "By the",
       "title_em": "numbers"
     },
-    "skills": {
-      "n": "05",
-      "label": "The patch panel",
-      "title_a": "What's",
-      "title_em": "plugged in"
-    },
     "contact": {
-      "n": "06",
-      "label": "The dial code"
+      "n": "05",
+      "label": "Contact"
     }
   },
   "work_ui": {
@@ -389,12 +372,6 @@
     "unit_certs": "certs",
     "unit_since": "year"
   },
-  "patch": {
-    "projects": "Projects",
-    "legend_cable": "A cable means the technology appears in that project's stack.",
-    "legend_port": "Ports without a cable are skills used outside these projects: consulting, certifications, systems work.",
-    "hint": "Hover a port or a project to trace its cables."
-  },
   "contact_ui": {
     "title_a": "Working on something?",
     "title_em": "Let's talk.",
@@ -404,12 +381,6 @@
       "Full-time positions",
       "On-site or remote"
     ],
-    "dial": "*242*IK#",
-    "menu_title": "IK Contact",
-    "keypad": "Keypad",
-    "key": "Key",
-    "opening": "Opening",
-    "choose": "Dial a number",
     "options": {
       "email": "Email",
       "phone": "Phone",
@@ -422,7 +393,8 @@
   },
   "footer_ui": {
     "thanks": "Thank you for visiting",
-    "keep": "Keep this receipt"
+    "keep": "Keep this receipt",
+    "plan": "Learning plan"
   },
   "not_found": {
     "label": "Error 404",

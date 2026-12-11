@@ -54,6 +54,9 @@ export default function Footer({
             <Barcode value={`IK-${locale.toUpperCase()}-2026`} height={34} unit={2} className="text-print" />
             <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
               <span>{dict.copyright}</span>
+              <Link href={`/${locale}/plan`} className="transition-colors hover:text-thermal">
+                {ui.plan}
+              </Link>
               <Link href={`/${locale}/legal`} className="transition-colors hover:text-thermal">
                 {dict.legal}
               </Link>
