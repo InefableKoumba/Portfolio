@@ -196,10 +196,13 @@ A 20-month plan, **January 4, 2027 → August 13, 2028**, covering nearly all of
 | Calculus 3 and differential equations moved to electives | They rarely come up in infra work outside ML infra, simulation and control systems. |
 | *Clean Code* replaced by Ousterhout, *A Philosophy of Software Design* | Ousterhout focuses on module depth and complexity, which suits systems design. Much of *Clean Code*'s advice is now disputed. |
 | CLRS used as a reference, Skiena as the main algorithms text | Skiena reads faster. Use CLRS for proofs and the chapters each project needs. |
-| K&R C comes before CS:APP | CS:APP and OSTEP assume you can read and write C. |
-| The LSM engine and the replicated KV store are one project | Build the storage engine once, then add Raft on top. |
+| C (King + K&R) and Nand2Tetris come before CS:APP | CS:APP and OSTEP assume you can read and write C; Nand2Tetris Part 1 gives you a graded hardware-from-gates project. |
+| Rosen replaced by MIT *Mathematics for Computer Science* | More rigorous, written for CS students, and covers discrete probability. |
+| TUN/TAP replaced by Stanford CS144 labs, and *Crafting Interpreters* replaces SICP | Graded specs and tests for a real TCP implementation and a bytecode VM with GC; SICP moves to electives. |
+| Trappe & Washington replaced by *Serious Cryptography* + Cryptopals | Practical cryptography and hands-on attacks instead of math-heavy theory. |
+| The LSM engine and the replicated KV store are one project | Build the storage engine once, then add Raft on top via MIT 6.5840 labs. |
 | Leadership books read along the way | They're light reading and most useful while still working. |
-| Added *Systems Performance* (Gregg) and free course labs (CS:APP labs, MIT 6.5840) | They give graded, well-scoped versions of several projects. |
+| Added Kerrisk (*TLPI*), Drepper's memory paper, Beej's Guide, CMU 15-445, foundational papers, Gossip Glomers, TLA+/Jepsen, Google *SRE*, and *Systems Performance* | Fills the Linux systems, databases, distributed verification, and operations gaps with hands-on labs and primary sources. |
 
 ### 9.3 Daily rhythm (Mon–Sat)
 
@@ -251,26 +254,30 @@ Phases: `foundations` (Jan–Jul 2027), `machine` (Jul–Dec 2027), `distributed
     {
       "id": "foundations", "phase": "foundations", "type": "study",
       "weekStart": 4, "weekEnd": 8, "start": "2027-01-25", "end": "2027-02-28",
-      "title": "C, Code, parser, CPU",
+      "title": "C, Nand2Tetris and parser",
       "reading": [
-        "Petzold — Code: The Hidden Language of Computer Hardware and Software (2nd ed.)",
-        "Kernighan & Ritchie — The C Programming Language"
+        "King — C Programming: A Modern Approach (main text)",
+        "Kernighan & Ritchie — The C Programming Language (second pass)",
+        "Nisan & Schocken — The Elements of Computing Systems (Nand2Tetris, Part 1)"
       ],
-      "lightReading": ["Ousterhout — A Philosophy of Software Design"],
+      "lightReading": [
+        "Ousterhout — A Philosophy of Software Design",
+        "Petzold — Code: The Hidden Language of Computer Hardware and Software (2nd ed.)"
+      ],
       "projects": [
         "Expression parser & evaluator in a typed language, no libraries (tokenizer, AST, tree optimization)",
-        "8-bit CPU emulator in C (gates → ALU, registers, RAM, fetch-decode-execute loop)"
+        "Nand2Tetris Part 1 projects (logic gates, ALU, RAM, Hack CPU, assembler)"
       ],
       "doneWhen": [
         "Parser handles nested functions with correct precedence and has tests",
-        "CPU emulator runs a hand-assembled program"
+        "Nand2Tetris Part 1 hardware simulator tests pass and the Hack CPU runs assembled programs"
       ]
     },
     {
       "id": "discrete", "phase": "foundations", "type": "study",
       "weekStart": 9, "weekEnd": 13, "start": "2027-03-01", "end": "2027-04-04",
       "title": "Discrete math and proofs",
-      "reading": ["Rosen — Discrete Mathematics and Its Applications (logic, proofs, induction, counting, relations, graphs)"],
+      "reading": ["Lehman, Leighton & Meyer — Mathematics for Computer Science (MIT, free): logic, proofs, induction, counting, relations, graphs, discrete probability"],
       "lightReading": [],
       "projects": ["Mathematical proof portfolio: 20 core theorems (e.g. Euclid's algorithm correctness via induction, Handshaking Lemma)"],
       "doneWhen": ["Every proof checked against the book's solution or by a reviewer"]
@@ -320,7 +327,11 @@ Phases: `foundations` (Jan–Jul 2027), `machine` (Jul–Dec 2027), `distributed
       "id": "csapp", "phase": "machine", "type": "study",
       "weekStart": 28, "weekEnd": 36, "start": "2027-07-12", "end": "2027-09-12",
       "title": "CS:APP, labs and Unix shell",
-      "reading": ["Bryant & O'Hallaron — Computer Systems: A Programmer's Perspective (cover to cover)"],
+      "reading": [
+        "Bryant & O'Hallaron — Computer Systems: A Programmer's Perspective (cover to cover)",
+        "Kerrisk — The Linux Programming Interface (processes, signals, pipes, IPC)",
+        "Drepper — \"What Every Programmer Should Know About Memory\" (free)"
+      ],
       "lightReading": [],
       "projects": [
         "CS:APP labs: Data Lab, Bomb Lab, Cache Lab, Malloc Lab",
@@ -351,16 +362,20 @@ Phases: `foundations` (Jan–Jul 2027), `machine` (Jul–Dec 2027), `distributed
     {
       "id": "networking", "phase": "machine", "type": "study",
       "weekStart": 42, "weekEnd": 47, "start": "2027-10-18", "end": "2027-11-28",
-      "title": "Networking, epoll server, TUN/TAP stack",
-      "reading": ["Kurose & Ross — Computer Networking: A Top-Down Approach, chapters 1–6 plus the TLS sections"],
+      "title": "Networking, epoll server, CS144 TCP",
+      "reading": [
+        "Kurose & Ross — Computer Networking: A Top-Down Approach, chapters 1–6 plus the TLS sections",
+        "Beej's Guide to Network Programming (free)",
+        "Kerrisk — The Linux Programming Interface (sockets, epoll)"
+      ],
       "lightReading": [],
       "projects": [
         "High-performance async TCP server on raw epoll (C or Rust), binary payloads, async routing, no thread per connection",
-        "User-space network stack over TUN/TAP (Ethernet, IPv4, ICMP, UDP)"
+        "Stanford CS144 labs: implement TCP from scratch (byte stream, reassembler, receiver, sender, network interface)"
       ],
       "doneWhen": [
         "Server holds 10,000+ idle connections",
-        "`ping` gets replies from the user-space stack"
+        "CS144 TCP lab test suite passes"
       ]
     },
     {
@@ -382,11 +397,13 @@ Phases: `foundations` (Jan–Jul 2027), `machine` (Jul–Dec 2027), `distributed
       "title": "DDIA, LSM engine and ledger",
       "reading": [
         "Kleppmann — Designing Data-Intensive Applications",
-        "Nygard — Release It!"
+        "Nygard — Release It!",
+        "CMU 15-445 (Database Systems, Andy Pavlo) lectures",
+        "Foundational papers: GFS, MapReduce, Bigtable, Dynamo, Spanner"
       ],
       "lightReading": [],
       "projects": [
-        "Persistent LSM storage engine (WAL, memtable, SSTables, Bloom filters, background compaction)",
+        "Persistent LSM storage engine (WAL, memtable, SSTables, Bloom filters, background compaction) + CMU 15-445 storage-engine labs",
         "Idempotent distributed ledger & payment engine (event sourcing, idempotency keys, chaos-testing scripts)"
       ],
       "doneWhen": [
@@ -402,28 +419,31 @@ Phases: `foundations` (Jan–Jul 2027), `machine` (Jul–Dec 2027), `distributed
       "reading": [
         "Ongaro & Ousterhout — the Raft paper",
         "Petrov — Database Internals",
-        "MIT 6.5840 (Distributed Systems) lectures"
+        "MIT 6.5840 (Distributed Systems) lectures",
+        "Jepsen analyses (how real databases fail)"
       ],
       "lightReading": [],
       "projects": [
-        "Raft in Go or Rust (leader election, log replication, persistence)",
-        "3-node replicated KV store built on the LSM engine"
+        "MIT 6.5840 labs: Raft in Go or Rust + 3-node replicated KV store built on the LSM engine",
+        "TLA+ specification for Raft",
+        "Fly.io Gossip Glomers distributed systems challenges"
       ],
       "doneWhen": [
-        "Passes 1,000+ randomized partition and crash runs",
-        "Client histories pass a linearizability checker (e.g. Porcupine)"
+        "Passes MIT 6.5840 tests and 1,000+ randomized partition and crash runs",
+        "Client histories pass a linearizability checker (e.g. Porcupine)",
+        "TLA+ spec model-checks Raft safety properties"
       ]
     },
     {
       "id": "sicp", "phase": "distributed", "type": "study",
       "weekStart": 70, "weekEnd": 75, "start": "2028-05-01", "end": "2028-06-11",
-      "title": "SICP and Scheme interpreter",
-      "reading": ["Abelson & Sussman — Structure and Interpretation of Computer Programs, chapters 1–4"],
+      "title": "Crafting Interpreters and bytecode VM",
+      "reading": ["Nystrom — Crafting Interpreters (free)"],
       "lightReading": [],
-      "projects": ["Scheme interpreter: lexical scope, closures, first-class functions, generational GC"],
+      "projects": ["Bytecode VM and interpreter: lexical scope, closures, first-class functions, garbage collector"],
       "doneWhen": [
-        "Runs the SICP metacircular evaluator examples",
-        "Memory stays flat on long runs"
+        "Passes the Lox test suite",
+        "Memory stays flat on long runs under GC"
       ]
     },
     { "id": "rest-6", "phase": "distributed", "type": "rest", "weekStart": 76, "weekEnd": 76, "start": "2028-06-12", "end": "2028-06-18", "title": "Rest week" },
@@ -431,10 +451,16 @@ Phases: `foundations` (Jan–Jul 2027), `machine` (Jul–Dec 2027), `distributed
       "id": "crypto", "phase": "distributed", "type": "study",
       "weekStart": 77, "weekEnd": 80, "start": "2028-06-19", "end": "2028-07-16",
       "title": "Cryptography and encrypted P2P chat",
-      "reading": ["Trappe & Washington — Introduction to Cryptography with Coding Theory"],
+      "reading": ["Aumasson — Serious Cryptography"],
       "lightReading": [],
-      "projects": ["Encrypted P2P chat: ECDH key exchange, AES-GCM, signatures (own primitives for learning; vetted libraries for anything real)"],
-      "doneWhen": ["Two peers exchange messages that a packet capture shows are encrypted"]
+      "projects": [
+        "Cryptopals cryptography challenges (sets 1–4)",
+        "Encrypted P2P chat: ECDH key exchange, AES-GCM, signatures (vetted libraries for anything real)"
+      ],
+      "doneWhen": [
+        "Cryptopals sets 1–4 solved",
+        "Two peers exchange messages that a packet capture shows are encrypted"
+      ]
     },
     {
       "id": "staff", "phase": "distributed", "type": "study",
@@ -442,7 +468,8 @@ Phases: `foundations` (Jan–Jul 2027), `machine` (Jul–Dec 2027), `distributed
       "title": "Staff capstone",
       "reading": [
         "Larson — Staff Engineer",
-        "Winters, Manshreck & Wright — Software Engineering at Google (selected chapters)"
+        "Winters, Manshreck & Wright — Software Engineering at Google (selected chapters)",
+        "Beyer et al. — Site Reliability Engineering (Google, free: monitoring, incidents, on-call)"
       ],
       "lightReading": [],
       "projects": ["15-page technical design document for a real infrastructure change (consistency, capacity, cost, migration)"],
@@ -465,7 +492,8 @@ Spend about half the time contributing to a real infrastructure project (etcd, T
   { "id": "el-probability-models", "title": "Ross — Introduction to Probability Models (Markov chains, deeper queueing)", "duration": "6 weeks", "pickIf": "You want to do capacity planning or performance modeling seriously." },
   { "id": "el-calc3-diffeq", "title": "OpenStax — Calculus Volume 3 and Differential Equations", "duration": "8–10 weeks", "pickIf": "You're moving into ML infrastructure, simulation or control systems." },
   { "id": "el-sipser-compiler", "title": "Sipser chapters 2–5, plus a small compiler", "duration": "6–8 weeks", "pickIf": "You're aiming at compilers or language tooling." },
-  { "id": "el-ddd-poeaa", "title": "Evans — Domain-Driven Design; Fowler — Patterns of Enterprise Application Architecture", "duration": "4–6 weeks", "pickIf": "You lean toward product and platform architecture rather than core infra." }
+  { "id": "el-ddd-poeaa", "title": "Evans — Domain-Driven Design; Fowler — Patterns of Enterprise Application Architecture", "duration": "4–6 weeks", "pickIf": "You lean toward product and platform architecture rather than core infra." },
+  { "id": "el-sicp", "title": "Abelson & Sussman — Structure and Interpretation of Computer Programs (chapters 1–4)", "duration": "6 weeks", "pickIf": "You want the classic functional programming and metacircular evaluator ideas." }
 ]
 ```
 

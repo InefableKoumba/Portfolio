@@ -6,7 +6,7 @@ Dec 11, 2026 · @Inefable KOUMBA
 
 This is a 20-month plan, January 2027 to August 2028. It covers nearly all of your original roadmap, followed by electives. You put in 5 hours a day, 6 days a week, so about 30 hours a week and 2,300 hours in total. Sunday is a full day off.
 
-At this pace most of the original scope fits back in, so calculus, the TUN/TAP stack, cryptography and the 20-proof portfolio are part of the core plan again. Some changes from your PDF still stand:
+At this pace most of the original scope fits back in, so calculus, TCP implementation, cryptography and the 20-proof portfolio are part of the core plan again. Some changes from your PDF still stand:
 
 | Change from the original roadmap | Why |
 | --- | --- |
@@ -14,10 +14,13 @@ At this pace most of the original scope fits back in, so calculus, the TUN/TAP s
 | Calculus 3 and differential equations moved to electives | They rarely come up in infra work outside ML infra, simulation and control systems. |
 | *Clean Code* replaced by Ousterhout, *A Philosophy of Software Design* | Ousterhout focuses on module depth and complexity, which suits systems design. Much of *Clean Code*'s advice is now disputed. |
 | CLRS used as a reference, with Skiena as the main algorithms text | Skiena reads faster. Use CLRS for proofs and the chapters each project needs. |
-| K&R C comes before CS:APP | CS:APP and OSTEP assume you can read and write C. |
-| The LSM engine and the replicated KV store are one project | Build the storage engine once, then add Raft on top. |
+| C (King + K&R) and Nand2Tetris come before CS:APP | CS:APP and OSTEP assume you can read and write C; Nand2Tetris Part 1 gives you a graded hardware-from-gates project. |
+| Rosen replaced by MIT *Mathematics for Computer Science* | More rigorous, written for CS students, and covers discrete probability. |
+| TUN/TAP replaced by Stanford CS144 labs, and *Crafting Interpreters* replaces SICP | Graded specs and tests for a real TCP implementation and a bytecode VM with GC; SICP moves to electives. |
+| Trappe & Washington replaced by *Serious Cryptography* + Cryptopals | Practical cryptography and hands-on attacks instead of math-heavy theory. |
+| The LSM engine and the replicated KV store are one project | Build the storage engine once, then add Raft on top via MIT 6.5840 labs. |
 | Leadership books are read along the way | They are light reading and are most useful while you're still working. |
-| Added *Systems Performance* (Gregg) and free course labs (CS:APP labs, MIT 6.5840) | They give you graded, well-scoped versions of several of your projects. |
+| Added Kerrisk (*TLPI*), Drepper's memory paper, Beej's Guide, CMU 15-445, foundational papers, Gossip Glomers, TLA+/Jepsen, Google *SRE*, and *Systems Performance* | Fills the Linux systems, databases, distributed verification, and operations gaps with hands-on labs and primary sources. |
 
 &#91;embedded content: core plan timeline · 15 blocks, Jan 2027 – Aug 2028\]
 
@@ -47,8 +50,8 @@ By July 11, 2027 you can write C, reason with proofs, and implement classic algo
 | Weeks | Dates (2027) | Main reading | Projects | Done when |
 | --- | --- | --- | --- | --- |
 | 1–3 | Jan 4 – Jan 24 | Gelfand & Shen, *Algebra*; Gelfand et al., *Functions and Graphs*; OpenStax *Precalculus* (functions, exponents and logarithms, trigonometry). Light: *The Pragmatic Programmer*. | Asymptote engine: 10 rational functions analyzed and sketched by hand. Proof log of the log identities and coordinate rotations. | Your hand analysis of all 10 functions matches a plotted check, and the proof log is complete. |
-| 4–8 | Jan 25 – Feb 28 | Petzold, *Code* (2nd ed.); K&R, *The C Programming Language*. Light: Ousterhout. | Expression parser and evaluator in your typed language (AST, tree optimization). 8-bit CPU emulator in C. | The parser handles nested functions with tests. The CPU runs a hand-assembled program. |
-| 9–13 | Mar 1 – Apr 4 | Rosen, *Discrete Mathematics*: logic, proofs, induction, counting, relations, graphs | Proof portfolio of 20 theorems | Every proof is checked against the book's solution or by a reviewer. |
+| 4–8 | Jan 25 – Feb 28 | King, *C Programming: A Modern Approach* (main text); K&R, *The C Programming Language* (second pass); Nisan & Schocken, *The Elements of Computing Systems* (Nand2Tetris, Part 1). Light: Ousterhout; Petzold, *Code* (2nd ed.). | Expression parser and evaluator in your typed language (AST, tree optimization). Nand2Tetris Part 1 projects (logic gates, ALU, RAM, Hack CPU, assembler). | The parser handles nested functions with tests. Nand2Tetris Part 1 hardware simulator tests pass and the Hack CPU runs assembled programs. |
+| 9–13 | Mar 1 – Apr 4 | Lehman, Leighton & Meyer, *Mathematics for Computer Science* (MIT, free): logic, proofs, induction, counting, relations, graphs, discrete probability | Proof portfolio of 20 theorems | Every proof is checked against the book's solution or by a reviewer. |
 | 14 | Apr 5 – Apr 11 | Rest week |  |  |
 | 15–20 | Apr 12 – May 23 | Skiena, *Algorithm Design Manual*; CLRS chapters on heaps, hashing, trees, graphs and DP | In-memory graph database: your own hash map, adjacency lists and priority heap, plus BFS, Dijkstra and Tarjan's SCC | Results match a reference library on random graphs with 100k+ edges. |
 | 21–22 | May 24 – Jun 6 | Sipser, chapter 1 (regular languages) | Regex engine: NFA built with Thompson's construction, turned into a DFA by subset construction | It passes 50+ pattern tests. |
@@ -61,10 +64,10 @@ By January 2, 2028 you understand what your code becomes on the CPU, how the OS 
 
 | Weeks | Dates (2027) | Main reading | Projects | Done when |
 | --- | --- | --- | --- | --- |
-| 28–36 | Jul 12 – Sep 12 | Bryant & O'Hallaron, *CS:APP*, cover to cover | CS:APP labs: Data, Bomb, Cache, Malloc. Custom Unix shell in C (fork/exec, pipes, redirection, &, signals). | The labs pass their autograders. The shell runs `cat f \| grep x \| wc -l > out &`, and Ctrl-C and Ctrl-Z behave correctly. |
+| 28–36 | Jul 12 – Sep 12 | Bryant & O'Hallaron, *CS:APP*, cover to cover; Kerrisk, *The Linux Programming Interface* (processes, signals, pipes, IPC); Drepper, *"What Every Programmer Should Know About Memory"* (free) | CS:APP labs: Data, Bomb, Cache, Malloc. Custom Unix shell in C (fork/exec, pipes, redirection, &, signals). | The labs pass their autograders. The shell runs `cat f \| grep x \| wc -l > out &`, and Ctrl-C and Ctrl-Z behave correctly. |
 | 37–40 | Sep 13 – Oct 10 | Arpaci-Dusseau, *OSTEP*. Light: *The Mythical Man-Month*. | Thread pool and concurrent hash map in C. One xv6 kernel project from OSTEP. | It runs clean under ThreadSanitizer, and the xv6 change boots and passes its tests. |
 | 41 | Oct 11 – Oct 17 | Rest week |  |  |
-| 42–47 | Oct 18 – Nov 28 | Kurose & Ross, *Computer Networking*, chapters 1–6, plus the TLS sections | Async TCP server on raw epoll (C or Rust). User-space network stack over TUN/TAP (Ethernet, IPv4, ICMP, UDP). | The server holds 10,000+ idle connections. `ping` gets replies from your stack. |
+| 42–47 | Oct 18 – Nov 28 | Kurose & Ross, *Computer Networking*, chapters 1–6, plus the TLS sections; *Beej's Guide to Network Programming* (free); Kerrisk, *The Linux Programming Interface* (sockets, epoll) | Async TCP server on raw epoll (C or Rust). Stanford CS144 labs: implement TCP from scratch (byte stream, reassembler, receiver, sender, network interface). | The server holds 10,000+ idle connections. The CS144 TCP lab test suite passes. |
 | 48–51 | Nov 29 – Dec 26 | Blitzstein & Hwang, *Introduction to Probability* (core chapters); Harchol-Balter, *Performance Modeling and Design of Computer Systems* (queueing chapters). Light: Gregg, *Systems Performance*. | Load-test your TCP server and compare its predicted p50 and p99 latency with what you measure | A 2-page write-up of predicted vs. measured latency, explaining where the model breaks down. |
 | 52 | Dec 27 – Jan 2 | Rest week |  |  |
 
@@ -74,13 +77,13 @@ By August 13, 2028 you have built a replicated, fault-tolerant KV store, an inte
 
 | Weeks | Dates (2028) | Main reading | Projects | Done when |
 | --- | --- | --- | --- | --- |
-| 53–61 | Jan 3 – Mar 5 | Kleppmann, *Designing Data-Intensive Applications*; Nygard, *Release It!* | LSM storage engine (WAL, memtable, SSTables, Bloom filters, compaction). Idempotent, event-sourced ledger with chaos scripts. | The engine survives `kill -9` mid-write. Ledger balances stay correct after 10,000 chaos runs. |
+| 53–61 | Jan 3 – Mar 5 | Kleppmann, *Designing Data-Intensive Applications*; Nygard, *Release It!*; CMU 15-445 (Database Systems, Andy Pavlo) lectures; Foundational papers: GFS, MapReduce, Bigtable, Dynamo, Spanner | LSM storage engine (WAL, memtable, SSTables, Bloom filters, compaction) + CMU 15-445 storage-engine labs. Idempotent, event-sourced ledger with chaos scripts. | The engine survives `kill -9` mid-write. Ledger balances stay correct after 10,000 chaos runs. |
 | 62 | Mar 6 – Mar 12 | Rest week |  |  |
-| 63–69 | Mar 13 – Apr 30 | The Raft paper (Ongaro & Ousterhout); Petrov, *Database Internals*; MIT 6.5840 lectures | Raft in Go or Rust, then a 3-node replicated KV store built on your LSM engine | It passes 1,000+ randomized partition and crash runs, and its histories pass a linearizability checker (e.g. Porcupine). |
-| 70–75 | May 1 – Jun 11 | Abelson & Sussman, *SICP*, chapters 1–4 | Scheme interpreter with lexical scope, closures, first-class functions and a generational GC | It runs the SICP evaluator examples, and memory stays flat on long runs. |
+| 63–69 | Mar 13 – Apr 30 | The Raft paper (Ongaro & Ousterhout); Petrov, *Database Internals*; MIT 6.5840 lectures; Jepsen analyses | MIT 6.5840 labs (Raft + 3-node replicated KV store built on your LSM engine). TLA+ specification for Raft. Fly.io Gossip Glomers challenges. | Passes MIT 6.5840 tests and 1,000+ randomized partition/crash runs; histories pass a linearizability checker (e.g. Porcupine); TLA+ spec model-checks Raft safety properties. |
+| 70–75 | May 1 – Jun 11 | Nystrom, *Crafting Interpreters* (free) | Bytecode VM and interpreter with lexical scope, closures, first-class functions and a garbage collector | Passes the Lox test suite, and memory stays flat on long runs under GC. |
 | 76 | Jun 12 – Jun 18 | Rest week |  |  |
-| 77–80 | Jun 19 – Jul 16 | Trappe & Washington, *Introduction to Cryptography with Coding Theory* | Encrypted P2P chat: ECDH key exchange, AES-GCM, signatures. Write your own primitives to learn, but use vetted libraries in anything real. | Two peers exchange messages that a packet capture shows are encrypted. |
-| 81–83 | Jul 17 – Aug 6 | Larson, *Staff Engineer*; Winters et al., *Software Engineering at Google* (selected chapters) | Capstone: a 15-page design document for a real infrastructure change, covering consistency, capacity, cost and migration | A senior or staff engineer has reviewed it, and you have answered every comment. |
+| 77–80 | Jun 19 – Jul 16 | Aumasson, *Serious Cryptography* | Cryptopals challenges (sets 1–4). Encrypted P2P chat: ECDH key exchange, AES-GCM, signatures (use vetted libraries in anything real). | Cryptopals sets 1–4 solved. Two peers exchange messages that a packet capture shows are encrypted. |
+| 81–83 | Jul 17 – Aug 6 | Larson, *Staff Engineer*; Winters et al., *Software Engineering at Google* (selected chapters); Beyer et al., *Site Reliability Engineering* (Google, free: monitoring, incidents, on-call) | Capstone: a 15-page design document for a real infrastructure change, covering consistency, capacity, cost and migration | A senior or staff engineer has reviewed it, and you have answered every comment. |
 | 84 | Aug 7 – Aug 13 | Rest week |  |  |
 
 ## From August 14, 2028: Electives and open source
@@ -93,6 +96,7 @@ Once the core plan is done, the most valuable next step is contributing to a rea
 | OpenStax *Calculus Vol. 3* and *Differential Equations* | 8–10 weeks | You're moving into ML infrastructure, simulation or control systems. |
 | Sipser, chapters 2–5, plus a small compiler | 6–8 weeks | You're aiming at compilers or language tooling. |
 | Evans, *Domain-Driven Design*; Fowler, *Patterns of Enterprise Application Architecture* | 4–6 weeks | You lean toward product and platform architecture rather than core infra. |
+| Abelson & Sussman, *SICP* (chapters 1–4) | 6 weeks | You want the classic functional programming and metacircular evaluator ideas. |
 
 ## Rules for staying on track
 

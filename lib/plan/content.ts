@@ -20,15 +20,30 @@ export const CHANGES: { change: string; why: string }[] = [
     change: "CLRS used as a reference, Skiena as the main algorithms text",
     why: "Skiena reads faster. Use CLRS for proofs and the chapters each project needs.",
   },
-  { change: "K&R C comes before CS:APP", why: "CS:APP and OSTEP assume you can read and write C." },
+  {
+    change: "C (King + K&R) and Nand2Tetris come before CS:APP",
+    why: "CS:APP and OSTEP assume you can read and write C; Nand2Tetris Part 1 gives you a graded hardware-from-gates project.",
+  },
+  {
+    change: "Rosen replaced by MIT Mathematics for Computer Science",
+    why: "More rigorous, written for CS students, and covers discrete probability.",
+  },
+  {
+    change: "TUN/TAP replaced by Stanford CS144 labs, and Crafting Interpreters replaces SICP",
+    why: "Graded specs and tests for a real TCP implementation and a bytecode VM with GC; SICP moves to electives.",
+  },
+  {
+    change: "Trappe & Washington replaced by Serious Cryptography + Cryptopals",
+    why: "Practical cryptography and hands-on attacks instead of math-heavy theory.",
+  },
   {
     change: "The LSM engine and the replicated KV store are one project",
-    why: "Build the storage engine once, then add Raft on top.",
+    why: "Build the storage engine once, then add Raft on top via MIT 6.5840 labs.",
   },
   { change: "Leadership books read along the way", why: "They're light reading and most useful while still working." },
   {
-    change: "Added Systems Performance (Gregg) and free course labs (CS:APP labs, MIT 6.5840)",
-    why: "They give graded, well-scoped versions of several projects.",
+    change: "Added Kerrisk (TLPI), Drepper's memory paper, Beej's Guide, CMU 15-445, foundational papers, Gossip Glomers, TLA+/Jepsen, Google SRE, and Systems Performance",
+    why: "Fills the Linux systems, databases, distributed verification, and operations gaps with hands-on labs and primary sources.",
   },
 ];
 

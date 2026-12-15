@@ -60,21 +60,23 @@ export const ENTRIES: CoreEntry[] = [
     "weekEnd": 8,
     "start": "2027-01-25",
     "end": "2027-02-28",
-    "title": "C, Code, parser, CPU",
+    "title": "C, Nand2Tetris and parser",
     "reading": [
-      "Petzold — Code: The Hidden Language of Computer Hardware and Software (2nd ed.)",
-      "Kernighan & Ritchie — The C Programming Language"
+      "King — C Programming: A Modern Approach (main text)",
+      "Kernighan & Ritchie — The C Programming Language (second pass)",
+      "Nisan & Schocken — The Elements of Computing Systems (Nand2Tetris, Part 1)"
     ],
     "lightReading": [
-      "Ousterhout — A Philosophy of Software Design"
+      "Ousterhout — A Philosophy of Software Design",
+      "Petzold — Code: The Hidden Language of Computer Hardware and Software (2nd ed.)"
     ],
     "projects": [
       "Expression parser & evaluator in a typed language, no libraries (tokenizer, AST, tree optimization)",
-      "8-bit CPU emulator in C (gates → ALU, registers, RAM, fetch-decode-execute loop)"
+      "Nand2Tetris Part 1 projects (logic gates, ALU, RAM, Hack CPU, assembler)"
     ],
     "doneWhen": [
       "Parser handles nested functions with correct precedence and has tests",
-      "CPU emulator runs a hand-assembled program"
+      "Nand2Tetris Part 1 hardware simulator tests pass and the Hack CPU runs assembled programs"
     ]
   },
   {
@@ -87,7 +89,7 @@ export const ENTRIES: CoreEntry[] = [
     "end": "2027-04-04",
     "title": "Discrete math and proofs",
     "reading": [
-      "Rosen — Discrete Mathematics and Its Applications (logic, proofs, induction, counting, relations, graphs)"
+      "Lehman, Leighton & Meyer — Mathematics for Computer Science (MIT, free): logic, proofs, induction, counting, relations, graphs, discrete probability"
     ],
     "lightReading": [],
     "projects": [
@@ -191,7 +193,9 @@ export const ENTRIES: CoreEntry[] = [
     "end": "2027-09-12",
     "title": "CS:APP, labs and Unix shell",
     "reading": [
-      "Bryant & O'Hallaron — Computer Systems: A Programmer's Perspective (cover to cover)"
+      "Bryant & O'Hallaron — Computer Systems: A Programmer's Perspective (cover to cover)",
+      "Kerrisk — The Linux Programming Interface (processes, signals, pipes, IPC)",
+      "Drepper — \"What Every Programmer Should Know About Memory\" (free)"
     ],
     "lightReading": [],
     "projects": [
@@ -246,18 +250,20 @@ export const ENTRIES: CoreEntry[] = [
     "weekEnd": 47,
     "start": "2027-10-18",
     "end": "2027-11-28",
-    "title": "Networking, epoll server, TUN/TAP stack",
+    "title": "Networking, epoll server, CS144 TCP",
     "reading": [
-      "Kurose & Ross — Computer Networking: A Top-Down Approach, chapters 1–6 plus the TLS sections"
+      "Kurose & Ross — Computer Networking: A Top-Down Approach, chapters 1–6 plus the TLS sections",
+      "Beej's Guide to Network Programming (free)",
+      "Kerrisk — The Linux Programming Interface (sockets, epoll)"
     ],
     "lightReading": [],
     "projects": [
       "High-performance async TCP server on raw epoll (C or Rust), binary payloads, async routing, no thread per connection",
-      "User-space network stack over TUN/TAP (Ethernet, IPv4, ICMP, UDP)"
+      "Stanford CS144 labs: implement TCP from scratch (byte stream, reassembler, receiver, sender, network interface)"
     ],
     "doneWhen": [
       "Server holds 10,000+ idle connections",
-      "`ping` gets replies from the user-space stack"
+      "CS144 TCP lab test suite passes"
     ]
   },
   {
@@ -304,11 +310,13 @@ export const ENTRIES: CoreEntry[] = [
     "title": "DDIA, LSM engine and ledger",
     "reading": [
       "Kleppmann — Designing Data-Intensive Applications",
-      "Nygard — Release It!"
+      "Nygard — Release It!",
+      "CMU 15-445 (Database Systems, Andy Pavlo) lectures",
+      "Foundational papers: GFS, MapReduce, Bigtable, Dynamo, Spanner"
     ],
     "lightReading": [],
     "projects": [
-      "Persistent LSM storage engine (WAL, memtable, SSTables, Bloom filters, background compaction)",
+      "Persistent LSM storage engine (WAL, memtable, SSTables, Bloom filters, background compaction) + CMU 15-445 storage-engine labs",
       "Idempotent distributed ledger & payment engine (event sourcing, idempotency keys, chaos-testing scripts)"
     ],
     "doneWhen": [
@@ -338,16 +346,19 @@ export const ENTRIES: CoreEntry[] = [
     "reading": [
       "Ongaro & Ousterhout — the Raft paper",
       "Petrov — Database Internals",
-      "MIT 6.5840 (Distributed Systems) lectures"
+      "MIT 6.5840 (Distributed Systems) lectures",
+      "Jepsen analyses (how real databases fail)"
     ],
     "lightReading": [],
     "projects": [
-      "Raft in Go or Rust (leader election, log replication, persistence)",
-      "3-node replicated KV store built on the LSM engine"
+      "MIT 6.5840 labs: Raft in Go or Rust + 3-node replicated KV store built on the LSM engine",
+      "TLA+ specification for Raft",
+      "Fly.io Gossip Glomers distributed systems challenges"
     ],
     "doneWhen": [
-      "Passes 1,000+ randomized partition and crash runs",
-      "Client histories pass a linearizability checker (e.g. Porcupine)"
+      "Passes MIT 6.5840 tests and 1,000+ randomized partition and crash runs",
+      "Client histories pass a linearizability checker (e.g. Porcupine)",
+      "TLA+ spec model-checks Raft safety properties"
     ]
   },
   {
@@ -358,17 +369,17 @@ export const ENTRIES: CoreEntry[] = [
     "weekEnd": 75,
     "start": "2028-05-01",
     "end": "2028-06-11",
-    "title": "SICP and Scheme interpreter",
+    "title": "Crafting Interpreters and bytecode VM",
     "reading": [
-      "Abelson & Sussman — Structure and Interpretation of Computer Programs, chapters 1–4"
+      "Nystrom — Crafting Interpreters (free)"
     ],
     "lightReading": [],
     "projects": [
-      "Scheme interpreter: lexical scope, closures, first-class functions, generational GC"
+      "Bytecode VM and interpreter: lexical scope, closures, first-class functions, garbage collector"
     ],
     "doneWhen": [
-      "Runs the SICP metacircular evaluator examples",
-      "Memory stays flat on long runs"
+      "Passes the Lox test suite",
+      "Memory stays flat on long runs under GC"
     ]
   },
   {
@@ -391,13 +402,15 @@ export const ENTRIES: CoreEntry[] = [
     "end": "2028-07-16",
     "title": "Cryptography and encrypted P2P chat",
     "reading": [
-      "Trappe & Washington — Introduction to Cryptography with Coding Theory"
+      "Aumasson — Serious Cryptography"
     ],
     "lightReading": [],
     "projects": [
-      "Encrypted P2P chat: ECDH key exchange, AES-GCM, signatures (own primitives for learning; vetted libraries for anything real)"
+      "Cryptopals cryptography challenges (sets 1–4)",
+      "Encrypted P2P chat: ECDH key exchange, AES-GCM, signatures (vetted libraries for anything real)"
     ],
     "doneWhen": [
+      "Cryptopals sets 1–4 solved",
       "Two peers exchange messages that a packet capture shows are encrypted"
     ]
   },
@@ -412,7 +425,8 @@ export const ENTRIES: CoreEntry[] = [
     "title": "Staff capstone",
     "reading": [
       "Larson — Staff Engineer",
-      "Winters, Manshreck & Wright — Software Engineering at Google (selected chapters)"
+      "Winters, Manshreck & Wright — Software Engineering at Google (selected chapters)",
+      "Beyer et al. — Site Reliability Engineering (Google, free: monitoring, incidents, on-call)"
     ],
     "lightReading": [],
     "projects": [
@@ -459,5 +473,11 @@ export const ELECTIVES: Elective[] = [
     "title": "Evans — Domain-Driven Design; Fowler — Patterns of Enterprise Application Architecture",
     "duration": "4–6 weeks",
     "pickIf": "You lean toward product and platform architecture rather than core infra."
+  },
+  {
+    "id": "el-sicp",
+    "title": "Abelson & Sussman — Structure and Interpretation of Computer Programs (chapters 1–4)",
+    "duration": "6 weeks",
+    "pickIf": "You want the classic functional programming and metacircular evaluator ideas."
   }
 ];
