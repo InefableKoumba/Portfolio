@@ -38,8 +38,11 @@ export async function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0e0d0b",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4efe4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0d0b" },
+  ],
+  colorScheme: "light dark",
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -72,8 +75,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   };
 }
 
-// Hide the boot loader before first paint on repeat views in the same session.
-const bootScript = `try{if(sessionStorage.getItem("ik-terminal-booted")==="1")document.documentElement.dataset.booted="1"}catch(e){}`;
+// Apply stored color-scheme override before first paint to prevent theme flash.
+const themeScript = `try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute("content",s);}}catch(e){}`;
 
 export default async function LangLayout({
   children,
@@ -92,11 +95,8 @@ export default async function LangLayout({
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-        <style>{`html[data-booted="1"] .boot-loader{display:none}`}</style>
-        <noscript>
-          <style>{`.boot-loader{display:none}`}</style>
-        </noscript>
+        <meta name="color-scheme" content="light dark" />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>{children}</body>
     </html>

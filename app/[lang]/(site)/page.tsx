@@ -1,13 +1,12 @@
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "../dictionaries";
 import { PROJECTS_DATA } from "../projects-data";
-import { earliestYear, terminalStats } from "@/lib/terminal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Hero from "@/components/home/Hero";
 import Statement from "@/components/home/Statement";
 import Tickets, { type TicketItem } from "@/components/home/Tickets";
 import Ledger from "@/components/home/Ledger";
-import Pump from "@/components/home/Pump";
+import Skills from "@/components/home/Skills";
 import Contact from "@/components/home/Contact";
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
@@ -15,8 +14,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
   const sec = dict.sections;
-
-  const projectIds = dict.work.projects.map((p) => p.id);
 
   const tickets: TicketItem[] = dict.work.projects.map((p) => {
     const d = PROJECTS_DATA[p.id];
@@ -34,12 +31,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       image: d?.image ?? "",
       stack: Array.from(new Set(stack)),
     };
-  });
-
-  const stats = terminalStats({
-    projectIds,
-    certifications: dict.about.certifications.length,
-    earliestYear: earliestYear(dict.about.experience.map((e) => e.period)),
   });
 
   const a = dict.about;
@@ -69,19 +60,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <Ledger about={dict.about} ui={dict.ledger} spoken={dict.skills.spoken} />
       </section>
 
-      <section id="pump" aria-label={sec.pump.label} className="mx-auto max-w-[1440px] px-5 py-20 md:px-10 md:py-28">
-        <div className="grid gap-14 lg:grid-cols-[1fr_640px] lg:items-center">
-          <SectionHeading n={sec.pump.n} label={sec.pump.label} titleA={sec.pump.title_a} titleEm={sec.pump.title_em} />
-          <Pump
-            note={dict.pump.note}
-            rows={[
-              { label: dict.pump.products, value: stats.products, digits: 2, unit: dict.pump.unit_products },
-              { label: dict.pump.stores, value: stats.stores, digits: 2, unit: dict.pump.unit_stores },
-              { label: dict.pump.certs, value: stats.certs, digits: 2, unit: dict.pump.unit_certs },
-              { label: dict.pump.since, value: stats.since, digits: 4, unit: dict.pump.unit_since },
-            ]}
-          />
-        </div>
+      <section id="skills" aria-label={sec.skills.label} className="mx-auto max-w-[1440px] px-5 py-20 md:px-10 md:py-28">
+        <SectionHeading n={sec.skills.n} label={sec.skills.label} titleA={sec.skills.title_a} titleEm={sec.skills.title_em} />
+        <Skills domains={dict.skills.domains} />
       </section>
 
       <Contact dict={dict} locale={lang} />

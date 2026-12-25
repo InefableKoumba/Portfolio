@@ -35,7 +35,7 @@ export default function SectionHeading({
       </Reveal>
       {(titleA || titleEm) && (
         <div className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-          <Tag className={`t-display text-[clamp(52px,9.5vw,148px)] ${ink ? "text-print" : "text-fg"}`}>
+          <Tag className={`t-display text-[clamp(34px,5vw,72px)] ${ink ? "text-print" : "text-fg"}`}>
             <span className="block overflow-hidden -mt-[0.16em] pt-[0.16em] pb-[0.06em]">
               <Reveal variant="rise" as="span" className="block">
                 {titleA}{" "}

@@ -99,14 +99,31 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <Reveal variant="print" className="paper tear-tb relative p-3 md:p-6" style={{ ["--tooth" as string]: "16px" }}>
           <div className="relative aspect-[16/9] w-full overflow-hidden bg-paper-2">
-            <Image
-              src={project.image}
-              alt={project.name}
-              fill
-              priority
-              sizes="(max-width: 1440px) 100vw, 1360px"
-              className="object-cover object-top"
-            />
+            {project.image ? (
+              <Image
+                src={project.image}
+                alt={project.name}
+                fill
+                priority
+                sizes="(max-width: 1440px) 100vw, 1360px"
+                className="object-cover object-top"
+              />
+            ) : (
+              <div className="dot-matrix flex h-full w-full flex-col justify-between border border-print/15 bg-paper-2 p-8 text-print md:p-14">
+                <div className="flex items-center justify-between t-label text-print-soft">
+                  <span>{project.tags.join(" · ")}</span>
+                  <span className="text-thermal">{project.platforms.join(" / ")}</span>
+                </div>
+                <div>
+                  <p className="t-display text-[clamp(40px,7vw,96px)] text-print">{project.name}</p>
+                  {project.links.live && (
+                    <p className="mt-3 font-mono text-[15px] text-print-soft">
+                      {project.links.live.replace(/^https?:\/\//, "")}
+                    </p>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
           <div className="flex items-center justify-between px-1 pt-4 t-label text-print-soft">
             <span>{project.name}</span>
@@ -217,7 +234,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
             <p className="t-label text-muted">
               <span className="text-momo">→</span> {ui.next}
             </p>
-            <p className="t-display mt-4 text-[clamp(56px,11vw,180px)] text-fg transition-colors duration-300 group-hover:text-momo">
+            <p className="t-display mt-4 text-[clamp(36px,6vw,88px)] text-fg transition-colors duration-300 group-hover:text-momo">
               {next.name}
               <span className="ml-4 inline-block transition-transform duration-500 group-hover:translate-x-4">→</span>
             </p>

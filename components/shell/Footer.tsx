@@ -25,7 +25,7 @@ export default function Footer({
           <div className="grid gap-12 md:grid-cols-[1.3fr_1fr] md:items-end">
             <div>
               <p className="t-label text-print-soft">{ui.keep}</p>
-              <p className="t-display mt-4 text-[clamp(48px,9vw,140px)] text-print">
+              <p className="t-display mt-4 text-[clamp(34px,5.5vw,78px)] text-print">
                 {ui.thanks.split(" ").slice(0, -1).join(" ")}{" "}
                 <span className="t-em text-thermal">{ui.thanks.split(" ").slice(-1)}</span>
               </p>
@@ -54,9 +54,6 @@ export default function Footer({
             <Barcode value={`IK-${locale.toUpperCase()}-2026`} height={34} unit={2} className="text-print" />
             <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
               <span>{dict.copyright}</span>
-              <Link href={`/${locale}/plan`} className="transition-colors hover:text-thermal">
-                {ui.plan}
-              </Link>
               <Link href={`/${locale}/legal`} className="transition-colors hover:text-thermal">
                 {dict.legal}
               </Link>

@@ -43,7 +43,7 @@ export default function Marquee({ items, className = "" }: { items: string[]; cl
           <div key={copy} className="flex shrink-0 items-center">
             {run.map((it, i) => (
               <span key={`${copy}-${i}`} className="flex items-center">
-                <span className="t-display whitespace-nowrap px-6 text-[clamp(40px,6vw,88px)]">{it}</span>
+                <span className="t-display whitespace-nowrap px-6 text-[clamp(28px,4vw,54px)]">{it}</span>
                 <span className="text-[clamp(20px,2.4vw,32px)] text-thermal">✱</span>
               </span>
             ))}

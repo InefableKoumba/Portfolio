@@ -33,6 +33,21 @@
     "visit": "Visiter",
     "projects": [
       {
+        "id": "locusfinance",
+        "name": "Locus Finance",
+        "platforms": [
+          "Web"
+        ],
+        "tags": [
+          "FINTECH",
+          "CONFORMITÉ CEMAC",
+          "SYSCOHADA",
+          "COBAC / COSUMAF"
+        ],
+        "description": "Plateforme d'intelligence financière et réglementaire pour la zone CEMAC : préparation de dossiers, normes comptables SYSCOHADA, suivi des covenants, analyse de risques et conformité COBAC / COSUMAF.",
+        "link": "https://locusfinance.app"
+      },
+      {
         "id": "jecontribue-crowdfunding",
         "name": "JE CONTRIBUE",
         "platforms": [
@@ -232,46 +247,81 @@
     ],
     "domains": [
       {
-        "id": "software",
-        "title": "Ingénierie logicielle",
-        "desc": "Services backend en Go et NestJS, applications mobiles multiplateformes, systèmes de paiement.",
+        "id": "systems",
+        "title": "Programmation système",
+        "desc": "Programmation bas niveau, concurrence, gestion mémoire, programmation réseau et internals Linux.",
         "skills": [
+          "C",
+          "C++",
+          "Rust",
           "Go",
-          "TypeScript",
-          "Python",
-          "Dart / Flutter",
-          "React Native",
-          "Next.js",
+          "Linux / POSIX",
+          "Concurrence & Threads",
+          "Gestion mémoire",
+          "Sockets & TCP/IP",
+          "DNS & HTTP/2",
+          "Bash / Shell"
+        ]
+      },
+      {
+        "id": "backend",
+        "title": "Backend, APIs & Paiements",
+        "desc": "Microservices, temps réel, orchestration de paiements Mobile Money / cartes et workflows réglementaires.",
+        "skills": [
           "NestJS",
-          "Docker"
+          "Node.js",
+          "TypeScript",
+          "Socket.IO / WebSockets",
+          "REST & OpenAPI",
+          "Webhooks & Idempotence",
+          "PawaPay (MTN / Airtel MoMo)",
+          "Revolut Merchant API",
+          "Conformité SYSCOHADA / COBAC"
+        ]
+      },
+      {
+        "id": "frontend",
+        "title": "Web & Mobile",
+        "desc": "Applications web full-stack, apps mobiles iOS & Android en production et synchronisation hors-ligne.",
+        "skills": [
+          "Next.js",
+          "React",
+          "TailwindCSS",
+          "Flutter / Dart",
+          "React Native / Expo",
+          "Expo SQLite & MMKV",
+          "Offline-First Sync",
+          "Puppeteer PDF"
         ]
       },
       {
         "id": "data",
-        "title": "Data & analyse",
-        "desc": "Modélisation statistique, informatique décisionnelle et pipelines de données. Certifié SAS.",
+        "title": "Données & Stockage",
+        "desc": "Bases relationnelles, edge SQL, cache distribué, recherche vectorielle et analytique (certifié SAS).",
         "skills": [
-          "SAS Viya",
-          "SAS Visual Statistics",
-          "SAS 9.4",
           "PostgreSQL",
+          "Prisma ORM",
+          "Drizzle ORM",
+          "Turso / libSQL",
+          "SQLite",
+          "Redis",
           "pgvector",
-          "Python (pandas)",
-          "Redis"
+          "SAS Viya & SAS 9.4",
+          "Python (pandas)"
         ]
       },
       {
-        "id": "networks",
-        "title": "Systèmes & réseaux",
-        "desc": "Administration Linux, protocoles réseau, reverse proxies et CI/CD.",
+        "id": "infra",
+        "title": "Infrastructure & DevOps",
+        "desc": "Conteneurisation, reverse proxies, stockage objet, workers edge et automatisation CI/CD.",
         "skills": [
-          "Linux",
-          "Bash",
-          "TCP/IP, DNS",
+          "Docker",
+          "Administration Linux",
           "Nginx",
-          "Cloudflare Workers & R2",
           "AWS (S3, EC2)",
-          "GitHub Actions"
+          "Cloudflare Workers & R2",
+          "GitHub Actions",
+          "EAS OTA Updates"
         ]
       }
     ]
@@ -333,11 +383,11 @@
       "title_a": "Le",
       "title_em": "parcours"
     },
-    "pump": {
+    "skills": {
       "n": "04",
-      "label": "Le compteur",
-      "title_a": "En",
-      "title_em": "chiffres"
+      "label": "Compétences",
+      "title_a": "Compétences &",
+      "title_em": "systèmes"
     },
     "contact": {
       "n": "05",

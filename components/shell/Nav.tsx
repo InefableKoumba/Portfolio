@@ -8,6 +8,8 @@ import { gsap } from "gsap";
 import type { Dictionary, Locale } from "@/app/[lang]/dictionaries";
 import { PROFILE } from "@/lib/profile";
 import { getLenis } from "@/lib/scroll-store";
+import ThemeToggle from "./ThemeToggle";
+import LanguageToggle from "./LanguageToggle";
 
 type NavKey = "work" | "about" | "skills" | "contact";
 
@@ -16,7 +18,7 @@ const SECTION_TO_NAV: Record<string, NavKey> = {
   work: "work",
   about: "about",
   ledger: "about",
-  pump: "skills",
+  skills: "skills",
   contact: "contact",
 };
 
@@ -34,7 +36,7 @@ export default function Nav({ dict, locale }: { dict: Dictionary["nav"]; locale:
   const links: { key: NavKey; href: string; label: string; n: string }[] = [
     { key: "work", href: `${home}#work`, label: dict.work, n: "01" },
     { key: "about", href: `${home}#about`, label: dict.about, n: "02" },
-    { key: "skills", href: `${home}#pump`, label: dict.skills, n: "03" },
+    { key: "skills", href: `${home}#skills`, label: dict.skills, n: "03" },
     { key: "contact", href: `${home}#contact`, label: dict.contact, n: "04" },
   ];
 
@@ -120,9 +122,6 @@ export default function Nav({ dict, locale }: { dict: Dictionary["nav"]; locale:
     });
   }, [open]);
 
-  const localeHref = (target: Locale) => pathname.replace(/^\/(en|fr)(?=\/|$)/, `/${target}`);
-  const other: Locale = locale === "fr" ? "en" : "fr";
-
   return (
     <header
       data-shell
@@ -174,34 +173,8 @@ export default function Nav({ dict, locale }: { dict: Dictionary["nav"]; locale:
         </nav>
 
         <div className="flex items-center gap-2">
-          <div className="hidden items-center sm:flex t-label" aria-label={dict.language}>
-            {(["fr", "en"] as const).map((code) =>
-              code === locale ? (
-                <span key={code} aria-current="true" className={`px-2 py-2 ${open ? "text-print" : "text-fg"}`}>
-                  {code}
-                </span>
-              ) : (
-                <Link
-                  key={code}
-                  href={localeHref(code)}
-                  hrefLang={code}
-                  className="px-2 py-2 text-subtle transition-colors hover:text-momo"
-                >
-                  {code}
-                </Link>
-              )
-            )}
-          </div>
-          <a
-            href={PROFILE.cv[locale]}
-            target="_blank"
-            rel="noopener"
-            className={`sweep hidden h-9 items-center rounded-[3px] border px-4 t-label transition-colors hover:text-ink sm:inline-flex ${
-              open ? "border-print/30 text-print" : "border-line-strong text-fg"
-            }`}
-          >
-            {dict.resume} ↓
-          </a>
+          <ThemeToggle onPaper={open} />
+          <LanguageToggle locale={locale} pathname={pathname} ariaLabel={dict.language} onPaper={open} />
           <button
             ref={toggleRef}
             type="button"
@@ -250,13 +223,8 @@ export default function Nav({ dict, locale }: { dict: Dictionary["nav"]; locale:
             </Link>
           ))}
         </nav>
-        <div data-menu-item className="mt-auto flex items-center justify-between pt-10 t-label text-print">
-          <a href={PROFILE.cv[locale]} target="_blank" rel="noopener" className="underline underline-offset-4">
-            {dict.resume} ↓
-          </a>
-          <Link href={localeHref(other)} hrefLang={other} className="underline underline-offset-4">
-            {other === "fr" ? "Français" : "English"}
-          </Link>
+        <div data-menu-item className="mt-auto flex items-center justify-end pt-10 t-label text-print">
+          <LanguageToggle locale={locale} pathname={pathname} ariaLabel={dict.language} onPaper />
         </div>
       </div>
     </header>

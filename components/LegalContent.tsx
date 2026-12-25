@@ -134,7 +134,7 @@ export default function LegalContent({ locale, label }: LegalContentProps) {
           <span className="text-subtle">· {meta.version}</span>
         </div>
 
-        <h1 className="t-display text-[clamp(48px,8vw,128px)] text-fg mb-6">
+        <h1 className="t-display text-[clamp(34px,5vw,72px)] text-fg mb-6">
           {meta.title[locale]}
         </h1>
 

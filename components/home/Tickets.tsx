@@ -105,7 +105,7 @@ export default function Tickets({
                   </header>
                   <div className="perf mt-5 text-print/40" />
 
-                  <h3 className="t-display mt-5 text-[clamp(44px,5.2vw,76px)] text-print">
+                  <h3 className="t-display mt-5 text-[clamp(30px,3.4vw,48px)] text-print">
                     <Link href={caseStudy} className="transition-colors hover:text-thermal">
                       {item.name}
                     </Link>
@@ -117,13 +117,30 @@ export default function Tickets({
                     aria-hidden="true"
                     className="relative mt-5 block aspect-[16/10] overflow-hidden rounded-[2px] bg-paper-2"
                   >
-                    <Image
-                      src={item.image}
-                      alt=""
-                      fill
-                      sizes="(max-width: 768px) 92vw, 600px"
-                      className="object-cover object-top mix-blend-multiply grayscale contrast-[1.15] transition-[filter,transform] duration-700 ease-[var(--ease-paper)] group-hover:scale-[1.03] group-hover:grayscale-0 group-hover:mix-blend-normal"
-                    />
+                    {item.image ? (
+                      <Image
+                        src={item.image}
+                        alt=""
+                        fill
+                        sizes="(max-width: 768px) 92vw, 600px"
+                        className="object-cover object-top mix-blend-multiply grayscale contrast-[1.15] transition-[filter,transform] duration-700 ease-[var(--ease-paper)] group-hover:scale-[1.03] group-hover:grayscale-0 group-hover:mix-blend-normal"
+                      />
+                    ) : (
+                      <div className="dot-matrix flex h-full w-full flex-col justify-between border border-print/15 bg-paper-2 p-5 text-print">
+                        <div className="flex items-center justify-between t-label text-print-soft">
+                          <span>{item.platforms.join(" · ")}</span>
+                          <span className="text-thermal">LIVE</span>
+                        </div>
+                        <div>
+                          <p className="t-display text-[clamp(28px,3.2vw,44px)] text-print">{item.name}</p>
+                          {item.link && (
+                            <p className="mt-1 font-mono text-[12px] text-print-soft">
+                              {item.link.replace(/^https?:\/\//, "")}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    )}
                   </Link>
 
                   <p className="mt-5 text-[15px] leading-relaxed text-print">{item.description}</p>

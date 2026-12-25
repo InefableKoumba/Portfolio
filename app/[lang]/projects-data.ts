@@ -48,6 +48,91 @@ export interface ProjectDetail {
 }
 
 export const PROJECTS_DATA: Record<string, ProjectDetail> = {
+  "locusfinance": {
+    id: "locusfinance",
+    name: "Locus Finance",
+    tagline: {
+      fr: "Plateforme d'intelligence financière et réglementaire conçue pour les institutions et entreprises de la zone CEMAC.",
+      en: "Financial and regulatory intelligence platform built for institutions and corporate finance teams across the CEMAC region.",
+    },
+    overview: {
+      fr: "Locus Finance (locusfinance.app), opéré par MAZALA-FIRM, est un espace de travail spécialisé dans la conformité réglementaire, la préparation de dossiers financiers et le suivi des risques en Afrique centrale. La plateforme structure les workflows autour du référentiel comptable SYSCOHADA et des exigences COBAC et COSUMAF.",
+      en: "Locus Finance (locusfinance.app), operated by MAZALA-FIRM, is a dedicated workspace for regulatory compliance, financial dossier preparation, and risk tracking in Central Africa. The platform structures workflows around the SYSCOHADA accounting framework and COBAC / COSUMAF regulatory guidelines.",
+    },
+    problem: {
+      fr: "Les équipes financières et de conformité en zone CEMAC s'appuient encore sur des tableurs dispersés et des contrôles manuels pour suivre les covenants, préparer les dossiers réglementaires et vérifier l'alignement SYSCOHADA / COBAC / COSUMAF.",
+      en: "Finance and compliance teams in the CEMAC region often rely on scattered spreadsheets and manual checks to track covenants, assemble regulatory filings, and verify alignment with SYSCOHADA, COBAC, and COSUMAF standards.",
+    },
+    solution: {
+      fr: "Un espace web unifié qui centralise la préparation documentaire, le suivi des engagements (covenants), les contrôles de conformité réglementaire et l'analyse de risques dans une interface claire et traçable.",
+      en: "A unified web workspace that centralizes document preparation, covenant tracking, regulatory compliance checks, and risk analysis inside one structured, auditable interface.",
+    },
+    platforms: ["Web"],
+    tags: ["FINTECH", "CEMAC", "SYSCOHADA", "REGULATORY"],
+    image: "",
+    techStack: {
+      frontend: ["Next.js", "React", "TypeScript", "TailwindCSS"],
+      backend: ["Node.js", "TypeScript", "REST APIs"],
+      database: ["PostgreSQL"],
+      devops: ["Cloud Deployment", "Automated CI/CD"],
+      integrations: ["SYSCOHADA Workflows", "COBAC / COSUMAF Rules"],
+    },
+    architectureHighlights: [
+      {
+        title: {
+          fr: "Workflows alignés SYSCOHADA, COBAC & COSUMAF",
+          en: "SYSCOHADA, COBAC & COSUMAF Aligned Workflows",
+        },
+        description: {
+          fr: "Modélisation structurée des contrôles de conformité, des dossiers réglementaires et des indicateurs de risque propres au cadre financier de la CEMAC.",
+          en: "Structured modeling of compliance checks, regulatory dossiers, and risk indicators tailored to the CEMAC financial framework.",
+        },
+      },
+      {
+        title: {
+          fr: "Suivi des covenants & préparation documentaire",
+          en: "Covenant Tracking & Dossier Preparation",
+        },
+        description: {
+          fr: "Centralisation des pièces justificatives, échéances et seuils de risque pour réduire les erreurs opérationnelles lors des audits et revues.",
+          en: "Centralized supporting documents, deadlines, and risk thresholds to reduce operational friction during audits and regulatory reviews.",
+        },
+      },
+    ],
+    features: [
+      {
+        title: {
+          fr: "Conformité réglementaire CEMAC",
+          en: "CEMAC Regulatory Compliance",
+        },
+        description: {
+          fr: "Vérification structurée des exigences COBAC et COSUMAF et préparation guidée des dossiers.",
+          en: "Structured verification against COBAC and COSUMAF rules with guided dossier preparation.",
+        },
+        tech: ["COBAC", "COSUMAF", "SYSCOHADA"],
+      },
+      {
+        title: {
+          fr: "Suivi des covenants & analyse de risques",
+          en: "Covenant Tracking & Risk Analysis",
+        },
+        description: {
+          fr: "Monitoring continu des ratios, engagements contractuels et points de vigilance financière.",
+          en: "Continuous tracking of financial ratios, contractual covenants, and risk signals.",
+        },
+        tech: ["Risk Engine", "Audit Trail"],
+      },
+    ],
+    metrics: [
+      { value: "CEMAC", label: { fr: "Zone couverte", en: "Target region" } },
+      { value: "SYSCOHADA", label: { fr: "Référentiel", en: "Framework" } },
+      { value: "Web", label: { fr: "Plateforme", en: "Platform" } },
+    ],
+    links: {
+      live: "https://locusfinance.app",
+      github: "",
+    },
+  },
   "jecontribue-crowdfunding": {
     id: "jecontribue-crowdfunding",
     name: "JE CONTRIBUE",

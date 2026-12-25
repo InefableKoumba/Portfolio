@@ -11,7 +11,7 @@ export default function PlanHeader({ kicker, title, em, lead, children }: { kick
           <span aria-hidden="true" className="h-px w-10 bg-line-strong" />
           <span>Systems &amp; infrastructure plan</span>
         </p>
-        <h1 className="t-display mt-5 text-[clamp(44px,7vw,104px)] text-fg">
+        <h1 className="t-display mt-5 text-[clamp(32px,4.5vw,64px)] text-fg">
           {title} {em && <span className="t-em text-momo">{em}</span>}
         </h1>
         {lead && <p className="mt-6 max-w-[760px] text-[17px] leading-relaxed text-muted">{lead}</p>}

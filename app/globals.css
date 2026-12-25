@@ -5,15 +5,15 @@
   Base: night ink. Material: thermal paper. Accents: thermal red, Mobile Money yellow, "approved" green.
 */
 @theme inline {
-  /* Base */
-  --color-ink: #0e0d0b;
-  --color-ink-2: #161410;
-  --color-ink-3: #1f1c17;
-  --color-line: #2c2924;
-  --color-line-strong: #423d35;
-  --color-fg: #f0ebe1;
-  --color-muted: #aaa498;
-  --color-subtle: #7f796e;
+  /* Base — adapts automatically to light/dark via light-dark() */
+  --color-ink: light-dark(#f4efe4, #0e0d0b);
+  --color-ink-2: light-dark(#ebe4d5, #161410);
+  --color-ink-3: light-dark(#dfd6c3, #1f1c17);
+  --color-line: light-dark(#d4cbb8, #2c2924);
+  --color-line-strong: light-dark(#b5aa95, #423d35);
+  --color-fg: light-dark(#171512, #f0ebe1);
+  --color-muted: light-dark(#4e4940, #aaa498);
+  --color-subtle: light-dark(#6e675c, #7f796e);
 
   /* Material: thermal paper */
   --color-paper: #f2ede2;
@@ -23,9 +23,9 @@
   --color-print-soft: #5b564c;
 
   /* Accents */
-  --color-thermal: #e2482c;
-  --color-momo: #f4c21b;
-  --color-ok: #34b36c;
+  --color-thermal: light-dark(#c9371c, #e2482c);
+  --color-momo: light-dark(#b88200, #f4c21b);
+  --color-ok: light-dark(#1b8a4b, #34b36c);
 
   /* Legacy aliases (legal + internal dashboard) */
   --color-bg: var(--color-ink);
@@ -43,9 +43,18 @@
   --ease-stamp: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+:root {
+  color-scheme: light dark;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
 html {
   background-color: var(--color-ink);
-  color-scheme: dark;
   overflow-x: clip;
   scroll-padding-top: 88px;
 }
@@ -82,6 +91,16 @@ body {
   outline: 2px solid var(--color-momo);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+/* Prevent page scroll chaining behind native modal dialogs */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(14, 13, 11, 0.78);
 }
 
 /* ---------- Typographic roles ---------- */
@@ -164,7 +183,7 @@ body {
   );
 }
 .dot-matrix {
-  background-image: radial-gradient(circle, rgb(240 235 225 / 0.07) 1px, transparent 1.3px);
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--color-fg) 10%, transparent) 1px, transparent 1.3px);
   background-size: 6px 6px;
 }
 .lcd {
@@ -236,6 +255,102 @@ body {
   display: flex;
   width: max-content;
   will-change: transform;
+}
+
+/* ---------- Custom Select Inputs ("Le Terminal" branded select) ---------- */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--color-ink);
+  color: var(--color-fg);
+  border: 1px solid var(--color-line-strong);
+  border-radius: 2px;
+  padding-inline: 0.75rem 2.25rem;
+  padding-block: 0.625rem;
+  font-family: var(--font-sans);
+  font-size: max(0.9375rem, 1em);
+  line-height: 1.4;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23999080' stroke-width='2.2' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 14px 14px;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+select:hover {
+  border-color: var(--color-momo);
+}
+
+select:focus-visible {
+  border-color: var(--color-momo);
+  outline: 2px solid var(--color-momo);
+  outline-offset: 2px;
+}
+
+select option {
+  background-color: var(--color-ink-2);
+  color: var(--color-fg);
+}
+
+@supports (appearance: base-select) {
+  select,
+  select::picker(select) {
+    appearance: base-select;
+  }
+
+  select {
+    background-image: none;
+    padding-inline-end: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  select::picker-icon {
+    color: var(--color-momo);
+    margin-inline-start: auto;
+    transition: transform 180ms var(--ease-paper);
+  }
+
+  select:open::picker-icon {
+    transform: rotate(180deg);
+  }
+
+  select::picker(select) {
+    background-color: var(--color-ink-2);
+    color: var(--color-fg);
+    border: 1px solid var(--color-line-strong);
+    border-radius: 2px;
+    padding: 0.3rem;
+    margin-block-start: 4px;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
+  }
+
+  select option {
+    padding: 0.5rem 0.65rem;
+    border-radius: 2px;
+    color: var(--color-fg);
+    background-color: transparent;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  select option:hover,
+  select option:focus-visible {
+    background-color: color-mix(in srgb, var(--color-momo) 16%, transparent);
+    color: var(--color-fg);
+  }
+
+  select option:checked {
+    background-color: color-mix(in srgb, var(--color-momo) 12%, transparent);
+    color: var(--color-momo);
+    font-weight: 500;
+  }
+
+  select option::checkmark {
+    color: var(--color-momo);
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {
