@@ -18,7 +18,7 @@ export default async function PlanLayout({
   const { lang } = await params;
   const owner = await isOwner();
   return (
-    <div lang="en" className="pt-[72px] md:pt-[84px]">
+    <div lang="en" className="pb-20">
       <PlanNav locale={lang} owner={owner} />
       {children}
     </div>

@@ -1,54 +1,13 @@
-import Reveal from "./Reveal";
+import type { ReactNode } from "react";
 
-/**
- * "02 —— Les tickets" label + a huge display headline with one serif-italic accent word.
- * `tone="paper"` for headings set on thermal paper.
- */
-export default function SectionHeading({
-  n,
-  label,
-  titleA,
-  titleEm,
-  titleB,
-  tone = "ink",
-  as: Tag = "h2",
-  className = "",
-  aside,
-}: {
-  n: string;
-  label: string;
-  titleA?: string;
-  titleEm?: string;
-  titleB?: string;
-  tone?: "ink" | "paper";
-  as?: "h1" | "h2";
-  className?: string;
-  aside?: React.ReactNode;
-}) {
-  const ink = tone === "paper";
+/** A section title and, optionally, one plain sentence under it. No eyebrow, no highlighted word. */
+export default function SectionHeading({ id, title, children }: { id?: string; title: string; children?: ReactNode }) {
   return (
-    <div className={className}>
-      <Reveal variant="slide" className={`flex items-center gap-3 t-label ${ink ? "text-print-soft" : "text-muted"}`}>
-        <span className={ink ? "text-thermal" : "text-momo"}>{n}</span>
-        <span aria-hidden="true" className={`h-px w-10 ${ink ? "bg-print/40" : "bg-line-strong"}`} />
-        <span>{label}</span>
-      </Reveal>
-      {(titleA || titleEm) && (
-        <div className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-          <Tag className={`t-display text-[clamp(34px,5vw,72px)] ${ink ? "text-print" : "text-fg"}`}>
-            <span className="block overflow-hidden -mt-[0.16em] pt-[0.16em] pb-[0.06em]">
-              <Reveal variant="rise" as="span" className="block">
-                {titleA}{" "}
-                {titleEm && (
-                  <span className={`t-em text-[1.02em] ${ink ? "text-thermal" : "text-momo"}`}>{titleEm}</span>
-                )}
-                {titleB && <> {titleB}</>}
-              </Reveal>
-            </span>
-          </Tag>
-          {aside}
-        </div>
-      )}
+    <div>
+      <h2 id={id} className="t-display text-[clamp(40px,6vw,72px)]">
+        {title}
+      </h2>
+      {children && <p className="mt-4 max-w-[60ch] text-[18px] leading-[1.5] text-subtle">{children}</p>}
     </div>
   );
 }

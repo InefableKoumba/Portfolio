@@ -4,30 +4,41 @@
     "about": "About",
     "skills": "Skills",
     "contact": "Contact",
-    "resume": "Résumé",
-    "toggle_menu": "Toggle navigation menu",
     "language": "Language",
     "home": "Home",
     "menu": "Menu",
-    "close": "Close"
+    "close": "Close",
+    "primary": "Main",
+    "skip": "Skip to content",
+    "theme": {
+      "label": "Theme",
+      "system": "System",
+      "day": "Day",
+      "night": "Night",
+      "to_day": "Switch to day",
+      "to_night": "Switch to night"
+    }
   },
   "hero": {
-    "role": "Software Engineer",
+    "title": "Inefable Koumba, software engineer",
     "intro": "I build web and mobile products end to end — backend services, payment integrations, and the apps people actually use. Currently Lead Developer at FRANZER OÜ.",
     "location": "Brazzaville, Congo · Open to remote work",
     "cta_work": "See my work",
     "cta_contact": "Get in touch",
-    "label": "Software engineer · Brazzaville",
-    "title_a": "Software",
-    "title_em": "engineer",
-    "panel": {
-      "platforms": "Platforms",
-      "title": "Selected work",
-      "available": "Available for new projects"
+    "available": "Available for new projects",
+    "slip": {
+      "now": "Now",
+      "based": "Based in",
+      "speaks": "Speaks"
     }
   },
+  "sections": {
+    "about": "About",
+    "work": "Selected work",
+    "record": "Track record",
+    "skills": "Skills and systems"
+  },
   "work": {
-    "title": "Selected work",
     "intro": "Products I designed and built. Most of them are in production today.",
     "case_study": "Read case study",
     "visit": "Visit",
@@ -168,37 +179,39 @@
       }
     ]
   },
+  "work_ui": {
+    "filter_label": "Filter by platform",
+    "all": "All",
+    "stack": "Built with",
+    "shown": "shown"
+  },
   "about": {
-    "title": "About",
     "bio_1": "I'm a software engineer based in Brazzaville. Since 2024 I've led development at FRANZER OÜ, where I design backend services, card and Mobile Money payment integrations, and the web and mobile apps built on top of them.",
     "bio_2": "Before that I built municipal websites for two Luxembourg communes with E-Connect, and worked as a systems consultant for Metrologix on invoicing automation and fuel-station POS rollouts. I also hold three SAS certifications in statistical modelling and analytics.",
     "bio_3_prefix": "I hold a",
     "bio_3_degree": "Licence in Systems & Network Administration",
     "bio_3_suffix": "from ESGAE (Brazzaville) and am completing a B.Sc. in Software Development at Brigham Young University – Idaho.",
-    "experience_label": "Experience",
-    "education_label": "Education",
-    "certifications_label": "Certifications",
     "experience": [
       {
-        "period": "JAN 2024 — PRESENT",
+        "period": "Jan 2024 – present",
         "company": "FRANZER OÜ",
         "role": "Lead Developer & Technical Lead",
         "desc": "Microservices architecture decisions, high-throughput backend integrations, cross-border payment solutions & UI/UX engineering."
       },
       {
-        "period": "JAN 2024 — PRESENT",
+        "period": "Jan 2024 – present",
         "company": "MAZALA-FIRM",
         "role": "Founder & Solo Software Engineer",
         "desc": "End-to-end architecture, development, and cloud infrastructure for proprietary web & mobile platforms (Flutter, Go, PostgreSQL, cloud & DevOps)."
       },
       {
-        "period": "JAN 2022 — PRESENT",
+        "period": "Jan 2022 – present",
         "company": "Metrologix",
         "role": "IT & Systems Consultant",
         "desc": "Automated invoice management platform (>50% time savings), network integration & POS terminal rollouts for TotalEnergies & PUMA, DOMS PSS 5000 protocols."
       },
       {
-        "period": "OCT 2021 — DEC 2022",
+        "period": "Oct 2021 – Dec 2022",
         "company": "E-Connect",
         "role": "Front-End Developer · Luxembourg",
         "desc": "Built sandweiler.lu & berdorf.lu — high-fidelity, high-availability municipal platforms with seamless CMS integration."
@@ -208,13 +221,13 @@
       {
         "school": "Brigham Young University – Idaho",
         "degree": "B.Sc. Software Development",
-        "period": "Sept 2023 — Present",
+        "period": "Sept 2023 – present",
         "location": "Rexburg, Idaho, USA"
       },
       {
         "school": "ESGAE",
         "degree": "Licence — Systems & Networks Administration",
-        "period": "Oct 2018 — Jun 2021",
+        "period": "Oct 2018 – Jun 2021",
         "location": "Brazzaville, Congo"
       }
     ],
@@ -237,9 +250,15 @@
       }
     ]
   },
+  "record": {
+    "ongoing": "Ongoing",
+    "experience": "Experience",
+    "education": "Education",
+    "certs": "Certifications",
+    "certs_stamp": "Certified",
+    "spoken": "Languages"
+  },
   "skills": {
-    "title": "Skills",
-    "spoken_label": "Languages",
     "spoken": [
       "French — native",
       "English — professional"
@@ -326,19 +345,20 @@
     ]
   },
   "contact": {
-    "section": "Contact",
     "title": "Working on something? Let's talk.",
     "body": "I'm open to freelance projects, technical lead roles and full-time positions, on-site or remote. Email is the fastest way to reach me.",
     "phone_label": "Phone",
     "location_label": "Location",
     "location_value": "Brazzaville, Republic of the Congo",
-    "social_label": "Profiles"
+    "links": {
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "x": "X"
+    }
   },
   "project": {
     "back": "All projects",
     "overview": "Overview",
-    "challenge": "The problem",
-    "solution": "The solution",
     "metrics": "Results",
     "stack": "Stack",
     "architecture": "Architecture decisions",
@@ -351,119 +371,28 @@
       "database": "Data",
       "devops": "Infrastructure",
       "integrations": "Integrations"
-    }
+    },
+    "platforms": "Platforms",
+    "next": "Next project",
+    "problem": "The problem",
+    "solution": "The solution",
+    "total": "Technologies in total",
+    "results_note": "Figures as documented for this project.",
+    "breadcrumb": "Breadcrumb"
   },
   "footer": {
     "back_to_top": "Back to top",
     "copyright": "© 2026 Inefable Koumba",
-    "legal": "Legal & privacy"
-  },
-  "meta": {
-    "concept": "The Terminal"
-  },
-  "loader": {
-    "booting": "Starting terminal",
-    "approved": "Approved"
-  },
-  "sections": {
-    "about": {
-      "n": "01",
-      "label": "The statement"
-    },
-    "work": {
-      "n": "02",
-      "label": "The tickets",
-      "title_a": "Selected",
-      "title_em": "work"
-    },
-    "ledger": {
-      "n": "03",
-      "label": "The ledger",
-      "title_a": "The",
-      "title_em": "track record"
-    },
-    "skills": {
-      "n": "04",
-      "label": "Skills",
-      "title_a": "Skills &",
-      "title_em": "systems"
-    },
-    "contact": {
-      "n": "05",
-      "label": "Contact"
-    }
-  },
-  "work_ui": {
-    "filter_label": "Filter by platform",
-    "all": "All",
-    "ticket": "Ticket",
-    "stack": "Stack",
-    "shown": "shown"
-  },
-  "ledger": {
-    "date": "Date",
-    "entry": "Entry",
-    "detail": "Detail",
-    "ongoing": "Ongoing",
-    "closed": "Closed",
-    "kind_work": "Work",
-    "kind_school": "School",
-    "certs_title": "Certifications",
-    "spoken_title": "Languages"
-  },
-  "pump": {
-    "products": "Products on this site",
-    "stores": "On the App Store or Google Play",
-    "certs": "Certifications",
-    "since": "Working since",
-    "note": "Counted from the projects and records on this page.",
-    "unit_products": "pcs",
-    "unit_stores": "apps",
-    "unit_certs": "certs",
-    "unit_since": "year"
-  },
-  "contact_ui": {
-    "title_a": "Working on something?",
-    "title_em": "Let's talk.",
-    "marquee": [
-      "Freelance projects",
-      "Technical lead roles",
-      "Full-time positions",
-      "On-site or remote"
-    ],
-    "options": {
-      "email": "Email",
-      "phone": "Phone",
-      "linkedin": "LinkedIn",
-      "github": "GitHub",
-      "x": "X",
-      "cv": "Résumé (PDF)"
-    },
-    "email_label": "Email"
-  },
-  "footer_ui": {
-    "thanks": "Thank you for visiting",
-    "keep": "Keep this receipt",
-    "plan": "Learning plan"
+    "legal": "Legal & privacy",
+    "contact": "Contact",
+    "site": "Site"
   },
   "not_found": {
-    "label": "Error 404",
-    "title_a": "Transaction",
-    "title_em": "declined",
-    "body": "This page doesn't exist or has moved.",
-    "back": "Back to the terminal",
-    "code": "Reason code"
-  },
-  "project_ui": {
-    "label": "Itemised receipt",
-    "next": "Next ticket",
-    "links": "Links",
-    "before": "Before",
-    "after": "After",
-    "total": "Technologies",
-    "results_note": "Figures as documented for this project."
-  },
-  "legal_ui": {
-    "label": "Fine print"
+    "stamp": "Not found",
+    "title": "This page isn't here",
+    "body": "It doesn't exist or has moved. Check the address, or start again from the home page.",
+    "url": "Address",
+    "back": "Go to the home page",
+    "stub": "Error 404"
   }
 }

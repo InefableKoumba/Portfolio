@@ -1,34 +1,17 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import Link from "next/link";
 import { LEGAL_DATA } from "@/lib/legal-data";
-import {
-  ShieldCheck,
-  FileText,
-  Smartphone,
-  Trash2,
-  Search,
-  Printer,
-  Copy,
-  Check,
-  ExternalLink,
-  ArrowLeft,
-  Mail,
-  Building2,
-  MapPin,
-  Calendar,
-  AlertTriangle,
-  Info,
-  CheckCircle2,
-} from "lucide-react";
+import { CheckIcon, CheckCircleIcon, CopyIcon, InfoIcon, MagnifyingGlassIcon, PrinterIcon, WarningIcon, XIcon } from "@phosphor-icons/react";
+import Breadcrumb from "@/components/ui/Breadcrumb";
+import { btnPrimary, btnPrimaryDense, btnSecondary, btnSecondaryDense, chip, input, wrap } from "@/components/ui/styles";
+import { PROFILE } from "@/lib/profile";
 
 interface LegalContentProps {
   locale: "en" | "fr";
-  label: string;
 }
 
-export default function LegalContent({ locale, label }: LegalContentProps) {
+export default function LegalContent({ locale }: LegalContentProps) {
   const [activeTab, setActiveTab] = useState<"all" | "privacy" | "terms" | "permissions" | "deletion">("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -94,473 +77,262 @@ export default function LegalContent({ locale, label }: LegalContentProps) {
     }
   };
 
-  const handlePrint = () => {
-    if (typeof window !== "undefined") {
-      window.print();
-    }
+  const deletionMail = `mailto:${meta.controller.email}?subject=${encodeURIComponent(
+    "Account and Data Deletion Request"
+  )}&body=${encodeURIComponent(
+    "Hello Inefable Koumba,\n\nI would like to request the permanent deletion of my account and all associated personal data.\n\nApplication Name:\nRegistered Email / Username:\n\nThank you."
+  )}`;
+
+  const facts = [
+    { label: isFr ? "Éditeur et contrôleur" : "Publisher and controller", value: meta.controller.name, note: meta.controller.organization },
+    { label: isFr ? "Siège et juridiction" : "Jurisdiction", value: meta.controller.address[locale], note: "Loi n° 29-2019 & OHADA" },
+    { label: isFr ? "Dernière révision" : "Last revision", value: meta.lastUpdated[locale], note: meta.version },
+    { label: isFr ? "Contact DPO et légal" : "DPO and legal contact", value: meta.controller.email, href: `mailto:${meta.controller.email}`, note: "SLA 48h / 30-Day Purge" },
+  ];
+
+  const selectTab = (id: typeof activeTab) => {
+    setActiveTab(id);
+    // Update the URL hash without a scroll jump
+    window.history.replaceState(null, "", id === "all" ? `/${locale}/legal` : `/${locale}/legal#${id}`);
   };
 
   return (
-    <div className="pt-28 md:pt-36 pb-16 px-5 md:px-10 max-w-[1440px] mx-auto">
-      {/* Top Breadcrumb & Back Link */}
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-        <Link
-          href={`/${locale}`}
-          className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase text-subtle hover:text-fg transition-colors border border-line rounded-[4px] px-4 py-2 bg-ink-2"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>{meta.title[locale] ? LEGAL_DATA.navigation.quickActions.backHome[locale] : "Back"}</span>
-        </Link>
+    <div className={`${wrap} pt-8 pb-20 md:pt-10`}>
+      <Breadcrumb
+        label={isFr ? "Fil d'Ariane" : "Breadcrumb"}
+        items={[{ href: `/${locale}`, label: PROFILE.name }]}
+        current={meta.title[locale]}
+      />
 
-        {/* Action Controls: Print / Copy URL */}
-        <div className="flex items-center gap-2">
-          <button
-            onClick={handlePrint}
-            className="inline-flex items-center gap-2 font-mono text-xs text-muted hover:text-fg border border-line hover:border-line-strong bg-ink-2 hover:bg-ink-2 px-3.5 py-2 rounded-[4px] transition-all cursor-pointer"
-            title={LEGAL_DATA.navigation.quickActions.downloadPdf[locale]}
-          >
-            <Printer className="w-3.5 h-3.5 text-muted" />
-            <span className="hidden sm:inline">{LEGAL_DATA.navigation.quickActions.downloadPdf[locale]}</span>
-          </button>
-        </div>
-      </div>
+      <header className="mt-6">
+        <h1 className="max-w-[20ch] t-display text-[clamp(40px,6vw,68px)]">{meta.title[locale]}</h1>
+        <p className="mt-4 max-w-[65ch] text-[18px] leading-[1.55]">{meta.tagline[locale]}</p>
+        <button type="button" onClick={() => window.print()} className={`${btnSecondaryDense} mt-6 print:hidden`}>
+          <PrinterIcon size={20} aria-hidden="true" />
+          {LEGAL_DATA.navigation.quickActions.downloadPdf[locale]}
+        </button>
 
-      {/* Hero Header */}
-      <header className="mb-14">
-        <div className="flex items-center gap-3 t-label text-muted mb-6">
-          <span className="text-momo">00</span>
-          <span aria-hidden="true" className="h-px w-10 bg-line-strong" />
-          <span>{label}</span>
-          <span className="text-subtle">· {meta.version}</span>
-        </div>
-
-        <h1 className="t-display text-[clamp(34px,5vw,72px)] text-fg mb-6">
-          {meta.title[locale]}
-        </h1>
-
-        <p className="font-sans text-[clamp(16px,1.8vw,20px)] text-muted max-w-[980px] leading-relaxed mb-8">
-          {meta.tagline[locale]}
-        </p>
-
-        {/* Metadata Badges Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-5 rounded-[4px] bg-ink-2 border border-line">
-          <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-[4px] bg-ink-2 border border-line flex items-center justify-center shrink-0">
-              <Building2 className="w-4 h-4 text-muted" />
-            </div>
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-subtle m-0">
-                {isFr ? "Éditeur & Contrôleur" : "Publisher & Controller"}
-              </p>
-              <p className="font-sans text-xs font-semibold text-fg mt-0.5 mb-0">
-                {meta.controller.name}
-              </p>
-              <p className="font-mono text-[10px] text-subtle m-0">{meta.controller.organization}</p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-[4px] bg-ink-2 border border-line flex items-center justify-center shrink-0">
-              <MapPin className="w-4 h-4 text-muted" />
-            </div>
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-subtle m-0">
-                {isFr ? "Siège & Juridiction" : "Jurisdiction"}
-              </p>
-              <p className="font-sans text-xs font-semibold text-fg mt-0.5 mb-0">
-                {meta.controller.address[locale]}
-              </p>
-              <p className="font-mono text-[10px] text-subtle m-0">Loi n° 29-2019 & OHADA</p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-[4px] bg-ink-2 border border-line flex items-center justify-center shrink-0">
-              <Calendar className="w-4 h-4 text-muted" />
-            </div>
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-subtle m-0">
-                {isFr ? "Dernière Révision" : "Last Revision"}
-              </p>
-              <p className="font-sans text-xs font-semibold text-fg mt-0.5 mb-0">
-                {meta.lastUpdated[locale]}
-              </p>
-              <p className="font-mono text-[10px] text-subtle m-0">Annual Full Audit</p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-[4px] bg-ink-2 border border-line flex items-center justify-center shrink-0">
-              <Mail className="w-4 h-4 text-muted" />
-            </div>
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-subtle m-0">
-                {isFr ? "Contact DPO / Légal" : "DPO / Legal Contact"}
-              </p>
-              <a
-                href={`mailto:${meta.controller.email}`}
-                className="font-mono text-xs font-semibold text-momo hover:underline mt-0.5 inline-block"
-              >
-                {meta.controller.email}
-              </a>
-              <p className="font-mono text-[10px] text-subtle m-0">SLA 48h / 30-Day Purge</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Jurisdictions Banner */}
-        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-          {meta.jurisdictions.map((j) => (
-            <div
-              key={j.name}
-              className="px-4 py-3 rounded-[4px] bg-ink-2 border border-line flex flex-col justify-between"
-            >
-              <div className="flex items-center justify-between mb-1">
-                <span className="font-mono text-[11px] font-bold text-fg">{j.name}</span>
-                <span className="w-1.5 h-1.5 rounded-[4px] bg-ok" />
+        <div className="mt-10 grid gap-x-12 gap-y-8 rounded-paper bg-sheet p-5 md:p-8 lg:grid-cols-2">
+          <dl className="divide-y divide-line">
+            {facts.map((f) => (
+              <div key={f.label} className="grid gap-x-4 gap-y-0.5 py-3 first:pt-0 last:pb-0 sm:grid-cols-[180px_1fr]">
+                <dt className="t-label leading-[1.7] text-subtle">{f.label}</dt>
+                <dd>
+                  {f.href ? <a href={f.href} className="text-link">{f.value}</a> : <span className="font-bold">{f.value}</span>}
+                  <span className="block t-small text-subtle">{f.note}</span>
+                </dd>
               </div>
-              <p className="font-mono text-[10px] text-ok font-medium mb-1">{j.law}</p>
-              <p className="font-sans text-[11px] text-subtle leading-relaxed m-0">{j.scope[locale]}</p>
-            </div>
-          ))}
+            ))}
+          </dl>
+          <ul className="divide-y divide-line">
+            {meta.jurisdictions.map((j) => (
+              <li key={j.name} className="py-3 first:pt-0 last:pb-0">
+                <p className="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <span className="font-bold">{j.name}</span>
+                  <span className="t-label text-subtle">{j.law}</span>
+                </p>
+                <p className="mt-0.5 t-small text-subtle">{j.scope[locale]}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </header>
 
-      {/* Filter Tabs & Real-Time Search Bar */}
-      <div className="sticky top-20 z-40 bg-ink  py-4 border-y border-line mb-12">
-        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-          {/* Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
-            {LEGAL_DATA.navigation.tabs.map((tab) => {
-              const isActive = activeTab === tab.id;
-              const Icon =
-                tab.id === "all"
-                  ? FileText
-                  : tab.id === "privacy"
-                  ? ShieldCheck
-                  : tab.id === "terms"
-                  ? FileText
-                  : tab.id === "permissions"
-                  ? Smartphone
-                  : Trash2;
-
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => {
-                    setActiveTab(tab.id);
-                    // Update URL hash without scroll jump
-                    if (typeof window !== "undefined") {
-                      window.history.replaceState(
-                        null,
-                        "",
-                        tab.id === "all" ? `/${locale}/legal` : `/${locale}/legal#${tab.id}`
-                      );
-                    }
-                  }}
-                  className={`inline-flex items-center gap-2 font-mono text-xs font-semibold px-4 py-2.5 rounded-[4px] transition-all cursor-pointer whitespace-nowrap ${
-                    isActive
-                      ? "bg-momo text-ink "
-                      : "bg-ink-2 text-muted hover:bg-ink-2 hover:text-fg border border-line"
-                  }`}
-                >
-                  <Icon className={`w-3.5 h-3.5 ${isActive ? "text-ink" : "text-muted"}`} />
-                  <span>{tab.label[locale]}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Quick Search */}
-          <div className="relative w-full md:w-72 shrink-0">
-            <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-subtle pointer-events-none" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={isFr ? "Rechercher dans les articles..." : "Search legal clauses..."}
-              className="w-full bg-ink-2 hover:bg-ink-2 focus:bg-ink-2 border border-line focus:border-line-strong rounded-[4px] pl-9 pr-4 py-2 font-sans text-xs text-fg placeholder:text-subtle outline-none transition-all"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-subtle hover:text-fg text-xs font-mono"
-              >
-                ✕
-              </button>
-            )}
-          </div>
+      {/* Filter and search */}
+      <search className="z-40 mt-10 flex flex-col gap-3 border-y border-line bg-desk py-3 md:sticky md:top-16 md:flex-row md:items-center md:justify-between print:hidden">
+        <div className="no-scrollbar -mx-1 flex gap-1 overflow-x-auto p-1">
+          {LEGAL_DATA.navigation.tabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              aria-pressed={activeTab === tab.id}
+              onClick={() => selectTab(tab.id)}
+              className={`min-h-11 shrink-0 rounded-control px-3 t-label whitespace-nowrap ${
+                activeTab === tab.id ? "bg-carbon text-on-carbon" : "text-subtle hover:bg-copy/40 hover:text-ink"
+              }`}
+            >
+              {tab.label[locale]}
+            </button>
+          ))}
         </div>
-      </div>
+        <div className="relative w-full shrink-0 md:w-64">
+          <MagnifyingGlassIcon size={20} aria-hidden="true" className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-subtle" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            aria-label={isFr ? "Rechercher dans les articles" : "Search the clauses"}
+            placeholder={isFr ? "Rechercher" : "Search"}
+            className={`${input} ps-10 pe-11`}
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              aria-label={isFr ? "Effacer la recherche" : "Clear search"}
+              className="absolute inset-y-0 end-0 flex w-11 items-center justify-center text-subtle hover:text-ink"
+            >
+              <XIcon size={18} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      </search>
 
-      {/* Main Grid: Sidebar TOC + Articles Stream */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        {/* Desktop Sticky Table of Contents */}
-        <aside className="hidden lg:block lg:col-span-4 sticky top-44 space-y-6">
-          <div className="p-6 rounded-[4px] bg-ink-2 border border-line">
-            <div className="flex items-center justify-between pb-4 mb-4 border-b border-line">
-              <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-fg m-0">
-                {isFr ? "Table des Matières" : "Table of Contents"}
-              </h3>
-              <span className="font-mono text-[11px] text-subtle">
-                {filteredSections.length} {isFr ? "articles" : "clauses"}
-              </span>
-            </div>
-
-            <nav className="space-y-1.5 max-h-[60vh] overflow-y-auto pr-2 scrollbar-none">
+      <div className="mt-8 grid items-start gap-8 lg:grid-cols-12">
+        <aside className="hidden space-y-6 lg:sticky lg:top-40 lg:col-span-4 lg:block print:hidden">
+          <nav aria-labelledby="legal-toc" className="rounded-paper bg-sheet p-5">
+            <h2 id="legal-toc" className="t-display text-[24px] leading-none font-bold">
+              {isFr ? "Sur cette page" : "On this page"}
+            </h2>
+            <ol className="mt-4 max-h-[42vh] space-y-2 overflow-y-auto t-small">
               {filteredSections.map((sec) => (
-                <a
-                  key={sec.id}
-                  href={`#${sec.id}`}
-                  className="group flex items-start gap-2.5 py-1.5 text-xs text-muted hover:text-fg transition-colors no-underline"
-                >
-                  <span className="font-mono text-[10px] text-subtle group-hover:text-ok shrink-0 mt-0.5">
-                    →
-                  </span>
-                  <span className="font-sans leading-tight line-clamp-1">{sec.title[locale]}</span>
-                </a>
+                <li key={sec.id}>
+                  <a href={`#${sec.id}`} className="block text-subtle hover:text-carbon">{sec.title[locale]}</a>
+                </li>
               ))}
-            </nav>
-          </div>
+            </ol>
+          </nav>
 
-          {/* Direct Deletion Card */}
-          <div className="p-6 rounded-[4px] bg-ink-2 border border-thermal">
-            <div className="flex items-center gap-2 text-thermal mb-2">
-              <Trash2 className="w-4 h-4" />
-              <h4 className="font-mono text-xs font-bold uppercase tracking-wider m-0">
-                {LEGAL_DATA.navigation.quickActions.accountDeletion[locale]}
-              </h4>
-            </div>
-            <p className="font-sans text-xs text-muted leading-relaxed mb-4">
+          <section className="rounded-paper bg-sheet p-5">
+            <h2 className="t-display text-[24px] leading-none font-bold">
+              {LEGAL_DATA.navigation.quickActions.accountDeletion[locale]}
+            </h2>
+            <p className="mt-3 t-small text-subtle">
               {isFr
                 ? "Supprimez votre compte et purgez vos données personnelles de toutes nos applications en 1 clic."
                 : "Permanently delete your account and erase all data across any app developed by Inefable Koumba."}
             </p>
-            <a
-              href={`mailto:${meta.controller.email}?subject=${encodeURIComponent(
-                "Account and Data Deletion Request"
-              )}&body=${encodeURIComponent(
-                "Hello Inefable Koumba,\n\nI would like to request the permanent deletion of my account and all associated personal data.\n\nApplication Name:\nRegistered Email / Username:\n\nThank you."
-              )}`}
-              className="inline-flex items-center justify-center gap-2 w-full font-mono text-xs font-bold uppercase bg-thermal hover:bg-momo hover:text-ink text-fg py-2.5 px-4 rounded-[3px] transition-colors no-underline"
-            >
-              <Mail className="w-3.5 h-3.5" />
-              <span>{isFr ? "Envoyer la Demande (Email)" : "Send Deletion Request"}</span>
+            <a href={deletionMail} className={`${btnPrimaryDense} mt-4 w-full`}>
+              {isFr ? "Envoyer la demande" : "Send deletion request"}
             </a>
-          </div>
+          </section>
         </aside>
 
-        {/* Main Content Articles */}
-        <main className="lg:col-span-8 space-y-12">
+        <div className="min-w-0 lg:col-span-8">
           {filteredSections.length === 0 ? (
-            <div className="p-12 text-center rounded-[4px] bg-ink-2 border border-line">
-              <Search className="w-8 h-8 text-subtle mx-auto mb-4" />
-              <h3 className="font-sans text-lg font-semibold text-fg mb-2">
-                {isFr ? "Aucun article trouvé" : "No clauses match your search"}
-              </h3>
-              <p className="font-sans text-sm text-subtle max-w-md mx-auto mb-6">
-                {isFr
-                  ? "Essayez de modifier votre mot-clé ou réinitialisez le filtre pour voir toutes les sections."
-                  : "Try clearing your search term or selecting 'All Sections' to view all legal articles."}
+            <div className="rounded-paper bg-sheet p-6 md:p-10">
+              <h2 className="t-display text-[34px]">{isFr ? "Aucun article trouvé" : "No clauses match your search"}</h2>
+              <p className="mt-3 text-subtle">
+                {isFr ? "Essayez un autre mot, ou affichez toutes les sections." : "Try another word, or show every section."}
               </p>
               <button
+                type="button"
                 onClick={() => {
                   setSearchQuery("");
-                  setActiveTab("all");
+                  selectTab("all");
                 }}
-                className="font-mono text-xs uppercase bg-momo text-ink px-4 py-2 rounded-[4px] font-bold"
+                className={`${btnPrimary} mt-6`}
               >
-                {isFr ? "Réinitialiser" : "Reset Filters"}
+                {isFr ? "Tout afficher" : "Show everything"}
               </button>
             </div>
           ) : (
-            filteredSections.map((sec) => {
-              const isCopied = copiedId === sec.id;
-
-              return (
-                <article
-                  key={sec.id}
-                  id={sec.id}
-                  className="scroll-mt-36 p-6 sm:p-8 rounded-3xl bg-[#0B0D11] border border-line hover:border-line transition-all relative overflow-hidden group"
-                >
-                  {/* Anchor Bar & Header */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                    {sec.badge && (
-                      <span className="font-mono text-[10px] uppercase font-bold tracking-wider text-ok border border-ok/50 px-2.5 py-1 rounded-[3px]">
-                        {sec.badge[locale]}
-                      </span>
-                    )}
-
-                    <div className="flex items-center gap-2 ml-auto">
+            <div className="divide-y divide-line rounded-paper bg-sheet px-5 md:px-10">
+              {filteredSections.map((sec) => {
+                const isCopied = copiedId === sec.id;
+                const alert = sec.content.alert;
+                return (
+                  <article key={sec.id} id={sec.id} className="scroll-mt-40 py-10">
+                    <div className="flex items-start justify-between gap-4">
+                      <h2 className="t-display text-[34px] leading-none">{sec.title[locale]}</h2>
                       <button
+                        type="button"
                         onClick={() => copyAnchor(sec.id)}
-                        className="inline-flex items-center gap-1.5 font-mono text-[11px] text-subtle hover:text-fg border border-line hover:border-line-strong bg-ink-2 px-2.5 py-1 rounded-md transition-all cursor-pointer"
-                        title={isFr ? "Copier le lien direct vers cet article" : "Copy direct anchor link"}
+                        title={isFr ? "Copier le lien vers cet article" : "Copy a link to this clause"}
+                        aria-label={isFr ? "Copier le lien vers cet article" : "Copy a link to this clause"}
+                        className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-control text-subtle hover:bg-copy/40 hover:text-ink print:hidden"
                       >
                         {isCopied ? (
-                          <>
-                            <Check className="w-3 h-3 text-ok" />
-                            <span className="text-ok">{isFr ? "Copié !" : "Copied !"}</span>
-                          </>
+                          <CheckIcon size={20} aria-hidden="true" className="text-stamp" />
                         ) : (
-                          <>
-                            <Copy className="w-3 h-3" />
-                            <span>#{sec.id}</span>
-                          </>
+                          <CopyIcon size={20} aria-hidden="true" />
                         )}
                       </button>
                     </div>
-                  </div>
+                    <p role="status" className="sr-only">{isCopied ? (isFr ? "Lien copié" : "Link copied") : ""}</p>
+                    {sec.badge && <p className={`${chip} mt-3 bg-copy`}>{sec.badge[locale]}</p>}
+                    <p className="mt-4 max-w-[65ch] text-[17px] leading-[1.55] text-subtle">{sec.summary[locale]}</p>
 
-                  <h2 className="font-sans text-[clamp(20px,2.4vw,28px)] font-bold text-fg tracking-tight mb-3">
-                    {sec.title[locale]}
-                  </h2>
+                    {sec.content.paragraphs?.map((para, i) => (
+                      <p key={i} className="mt-4 max-w-[65ch]">{para[locale]}</p>
+                    ))}
 
-                  <p className="font-sans text-xs text-subtle leading-relaxed mb-6 border-l-2 border-line-strong pl-3 italic">
-                    {sec.summary[locale]}
-                  </p>
-
-                  {/* Body Paragraphs */}
-                  {sec.content.paragraphs && (
-                    <div className="space-y-4 mb-6">
-                      {sec.content.paragraphs.map((para, pIdx) => (
-                        <p key={pIdx} className="font-sans text-sm text-fg leading-relaxed m-0">
-                          {para[locale]}
-                        </p>
-                      ))}
-                    </div>
-                  )}
-
-                  {/* Subsections with Bullets */}
-                  {sec.content.subsections && (
-                    <div className="space-y-6 mb-6">
-                      {sec.content.subsections.map((sub, sIdx) => (
-                        <div key={sIdx} className="p-4 sm:p-5 rounded-[4px] bg-ink-2 border border-line">
-                          <h3 className="font-sans text-sm sm:text-base font-semibold text-fg mb-2">
-                            {sub.subtitle[locale]}
-                          </h3>
-                          <p className="font-sans text-xs text-muted leading-relaxed mb-3">
-                            {sub.text[locale]}
-                          </p>
-
-                          {sub.bullets && (
-                            <ul className="space-y-2 pl-4 m-0 border-l border-line">
-                              {sub.bullets.map((b, bIdx) => (
-                                <li key={bIdx} className="font-sans text-xs text-white/75 leading-relaxed">
-                                  {b[locale]}
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  {/* Structured Table (e.g. Legal Bases) */}
-                  {sec.content.table && (
-                    <div className="mb-6 overflow-x-auto rounded-[4px] border border-line">
-                      <table className="w-full text-left border-collapse">
-                        <thead>
-                          <tr className="bg-ink-2 border-b border-line">
-                            {sec.content.table.headers.map((th, hIdx) => (
-                              <th
-                                key={hIdx}
-                                className="p-3 font-mono text-[11px] font-bold uppercase tracking-wider text-muted"
-                              >
-                                {th[locale]}
-                              </th>
+                    {sec.content.subsections?.map((sub, i) => (
+                      <section key={i} className="mt-7">
+                        <h3 className="text-[17px] leading-[1.35] font-bold [overflow-wrap:anywhere]">{sub.subtitle[locale]}</h3>
+                        <p className="mt-1.5 max-w-[65ch]">{sub.text[locale]}</p>
+                        {sub.bullets && (
+                          <ul className="mt-3 max-w-[65ch] list-disc space-y-1.5 ps-5 marker:text-carbon">
+                            {sub.bullets.map((b, k) => (
+                              <li key={k}>{b[locale]}</li>
                             ))}
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-white/[0.05]">
-                          {sec.content.table.rows.map((row, rIdx) => (
-                            <tr key={rIdx} className="hover:bg-ink-2 transition-colors">
-                              {row.map((cell, cIdx) => (
-                                <td
-                                  key={cIdx}
-                                  className={`p-3 font-sans text-xs ${
-                                    cIdx === 0
-                                      ? "font-medium text-fg"
-                                      : cIdx === 2
-                                      ? "font-mono text-ok text-[11px]"
-                                      : "text-muted"
-                                  }`}
-                                >
-                                  {cell[locale]}
-                                </td>
+                          </ul>
+                        )}
+                      </section>
+                    ))}
+
+                    {sec.content.table && (
+                      <div className="mt-6 overflow-x-auto">
+                        <table className="w-full min-w-[520px] border-collapse text-start text-[15px]">
+                          <thead>
+                            <tr className="border-b border-edge">
+                              {sec.content.table.headers.map((th, i) => (
+                                <th key={i} scope="col" className="py-2.5 pe-4 text-start t-label text-subtle">{th[locale]}</th>
                               ))}
                             </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  )}
-
-                  {/* Callout Alert Box */}
-                  {sec.content.alert && (
-                    <div
-                      className={`p-4 sm:p-5 rounded-[4px] flex items-start gap-3.5 border ${
-                        sec.content.alert.type === "warning"
-                          ? "bg-ink-2 border-thermal/40 text-fg"
-                          : sec.content.alert.type === "success"
-                          ? "bg-ink-2 border-ok/40 text-fg"
-                          : "bg-ink-2 border-momo/40 text-fg"
-                      }`}
-                    >
-                      {sec.content.alert.type === "warning" ? (
-                        <AlertTriangle className="w-5 h-5 text-thermal shrink-0 mt-0.5" />
-                      ) : sec.content.alert.type === "success" ? (
-                        <CheckCircle2 className="w-5 h-5 text-ok shrink-0 mt-0.5" />
-                      ) : (
-                        <Info className="w-5 h-5 text-momo shrink-0 mt-0.5" />
-                      )}
-                      <div>
-                        <h4 className="font-sans text-sm font-bold text-fg mb-1">
-                          {sec.content.alert.title[locale]}
-                        </h4>
-                        <p className="font-sans text-xs leading-relaxed opacity-90 m-0">
-                          {sec.content.alert.text[locale]}
-                        </p>
+                          </thead>
+                          <tbody className="divide-y divide-line">
+                            {sec.content.table.rows.map((row, i) => (
+                              <tr key={i} className="align-top">
+                                {row.map((cell, k) => (
+                                  <td key={k} className={`py-3 pe-4 ${k === 0 ? "font-bold" : ""}`}>{cell[locale]}</td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
                       </div>
-                    </div>
-                  )}
-                </article>
-              );
-            })
+                    )}
+
+                    {alert && (
+                      <div className={`mt-6 flex items-start gap-3 rounded-paper p-4 ${alert.type === "warning" ? "bg-canary" : "bg-copy"}`}>
+                        {alert.type === "warning" ? (
+                          <WarningIcon size={24} aria-hidden="true" className="shrink-0" />
+                        ) : alert.type === "success" ? (
+                          <CheckCircleIcon size={24} aria-hidden="true" className="shrink-0 text-stamp" />
+                        ) : (
+                          <InfoIcon size={24} aria-hidden="true" className="shrink-0" />
+                        )}
+                        <div>
+                          <p className="font-bold">{alert.title[locale]}</p>
+                          <p className="mt-1 max-w-[62ch] text-[15px]">{alert.text[locale]}</p>
+                        </div>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
           )}
-        </main>
+        </div>
       </div>
 
-      {/* Footer Disclaimer & Store Reassurance Card */}
-      <div className="mt-16 p-8 rounded-3xl bg-ink-2 border border-line text-center max-w-[960px] mx-auto">
-        <h3 className="font-sans text-base font-bold text-fg mb-2">
-          {isFr ? "Transparence & Engagement Développeur" : "Developer Transparency Commitment"}
-        </h3>
-        <p className="font-sans text-xs text-muted leading-relaxed max-w-2xl mx-auto mb-6">
+      <section className="mt-16 max-w-[65ch] print:hidden">
+        <h2 className="t-display text-[34px]">{isFr ? "Transparence et engagement" : "Developer transparency commitment"}</h2>
+        <p className="mt-3 text-subtle">
           {isFr
             ? "Ce centre légal a été rédigé avec rigueur pour satisfaire aux exigences d'examen de l'App Store d'Apple (Guidelines 5.1), de la console développeur Google Play, du RGPD européen et des lois applicables en République du Congo. Pour toute clarification technique, contactez directement Inefable Koumba."
             : "This legal hub is drafted with legal rigor to satisfy review standards across Apple App Store Connect (Guideline 5.1), Google Play Developer Console, European GDPR, and applicable laws in the Republic of the Congo. For technical or compliance audits, contact Inefable Koumba directly."}
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <a
-            href={`mailto:${meta.controller.email}`}
-            className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase bg-momo text-ink px-5 py-2.5 rounded-[4px] hover:bg-paper transition-colors no-underline"
-          >
-            <Mail className="w-3.5 h-3.5" />
-            <span>{isFr ? "Contacter le Développeur" : "Contact Developer"}</span>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href={`mailto:${meta.controller.email}`} className={btnPrimary}>
+            {isFr ? "Contacter le développeur" : "Contact the developer"}
           </a>
-          <a
-            href="https://github.com/InefableKoumba"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase border border-line text-fg hover:text-fg hover:border-line-strong px-5 py-2.5 rounded-[4px] transition-all no-underline"
-          >
-            <ExternalLink className="w-3.5 h-3.5" />
-            <span>GitHub Profile</span>
+          <a href="https://github.com/InefableKoumba" target="_blank" rel="noopener noreferrer" className={btnSecondary}>
+            {isFr ? "Profil GitHub" : "GitHub profile"}
           </a>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

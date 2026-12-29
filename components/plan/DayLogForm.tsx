@@ -7,10 +7,10 @@ import { useAction } from "./useAction";
 import { ErrorText, input } from "./ui";
 
 const OPTIONS: { status: DayStatus; label: string; sub: string; cls: string }[] = [
-  { status: "full", label: "Full day", sub: "5 h", cls: "aria-pressed:bg-momo aria-pressed:text-ink aria-pressed:border-momo" },
-  { status: "minimum", label: "Minimum", sub: "2 h", cls: "aria-pressed:bg-momo/45 aria-pressed:text-fg aria-pressed:border-momo/60" },
-  { status: "missed", label: "Missed", sub: "0 h", cls: "aria-pressed:bg-thermal aria-pressed:text-ink aria-pressed:border-thermal" },
-  { status: "rest", label: "Rest", sub: "off", cls: "aria-pressed:bg-ink-3 aria-pressed:text-fg aria-pressed:border-fg/50" },
+  { status: "full", label: "Full day", sub: "5 h", cls: "aria-pressed:bg-carbon aria-pressed:text-on-carbon aria-pressed:border-carbon" },
+  { status: "minimum", label: "Minimum", sub: "2 h", cls: "aria-pressed:bg-carbon/45 aria-pressed:text-ink aria-pressed:border-carbon" },
+  { status: "missed", label: "Missed", sub: "0 h", cls: "aria-pressed:bg-red aria-pressed:text-on-carbon aria-pressed:border-red" },
+  { status: "rest", label: "Rest", sub: "off", cls: "aria-pressed:bg-copy aria-pressed:text-ink aria-pressed:border-ink" },
 ];
 
 /** One log entry per date: clicking a status saves it, clicking another overwrites it. */
@@ -31,7 +31,7 @@ export default function DayLogForm({ date, log, title }: { date: string; log?: D
 
   return (
     <div aria-busy={pending}>
-      {title && <p className="mb-3 t-label text-subtle">{title}</p>}
+      {title && <p className="mb-3 t-small text-subtle">{title}</p>}
       <div className="grid grid-cols-4 gap-2">
         {OPTIONS.map((o) => (
           <button
@@ -40,19 +40,19 @@ export default function DayLogForm({ date, log, title }: { date: string; log?: D
             disabled={pending}
             aria-pressed={log?.status === o.status}
             onClick={() => save(o.status)}
-            className={`flex min-h-14 flex-col items-center justify-center border border-line-strong px-1 text-center transition-colors hover:border-momo disabled:opacity-60 ${o.cls}`}
+            className={`flex min-h-14 flex-col items-center justify-center rounded-control border-[1.5px] border-edge px-1 text-center hover:border-carbon disabled:opacity-60 ${o.cls}`}
           >
             <span className="text-[14px] font-medium leading-tight">{o.label}</span>
-            <span className="t-label text-[10px] opacity-75">{o.sub}</span>
+            <span className="t-label opacity-75">{o.sub}</span>
           </button>
         ))}
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <button type="button" onClick={() => setMore((m) => !m)} aria-expanded={more} className="t-label text-subtle hover:text-fg">
+        <button type="button" onClick={() => setMore((m) => !m)} aria-expanded={more} className="t-label text-subtle hover:text-ink">
           {more ? "− Hide hours and note" : "+ Hours or note"}
         </button>
         {log && (
-          <button type="button" disabled={pending} onClick={() => run(() => logDay(date, null))} className="t-label text-subtle hover:text-thermal">
+          <button type="button" disabled={pending} onClick={() => run(() => logDay(date, null))} className="t-label text-subtle hover:text-red">
             Clear log
           </button>
         )}
@@ -84,7 +84,7 @@ export default function DayLogForm({ date, log, title }: { date: string; log?: D
               className={input}
             />
           </label>
-          <p className="t-label text-[10px] text-subtle sm:col-span-2">Saved with the next status you pick.</p>
+          <p className="t-small text-subtle sm:col-span-2">Saved with the next status you pick.</p>
         </div>
       )}
       <ErrorText error={error} />

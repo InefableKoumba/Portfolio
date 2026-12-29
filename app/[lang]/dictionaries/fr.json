@@ -4,30 +4,41 @@
     "about": "À propos",
     "skills": "Compétences",
     "contact": "Contact",
-    "resume": "CV",
-    "toggle_menu": "Ouvrir le menu de navigation",
     "language": "Langue",
     "home": "Accueil",
     "menu": "Menu",
-    "close": "Fermer"
+    "close": "Fermer",
+    "primary": "Principal",
+    "skip": "Aller au contenu",
+    "theme": {
+      "label": "Thème",
+      "system": "Système",
+      "day": "Jour",
+      "night": "Nuit",
+      "to_day": "Passer en mode jour",
+      "to_night": "Passer en mode nuit"
+    }
   },
   "hero": {
-    "role": "Ingénieur logiciel",
+    "title": "Inefable Koumba, ingénieur logiciel",
     "intro": "Je conçois et développe des produits web et mobiles de bout en bout — services backend, intégrations de paiement et applications utilisées au quotidien. Actuellement Lead Developer chez FRANZER OÜ.",
     "location": "Brazzaville, Congo · Disponible à distance",
     "cta_work": "Voir mes projets",
     "cta_contact": "Me contacter",
-    "label": "Ingénieur logiciel · Brazzaville",
-    "title_a": "Ingénieur",
-    "title_em": "logiciel",
-    "panel": {
-      "platforms": "Plateformes",
-      "title": "Projets choisis",
-      "available": "Disponible pour de nouveaux projets"
+    "available": "Disponible pour de nouveaux projets",
+    "slip": {
+      "now": "Poste",
+      "based": "Basé à",
+      "speaks": "Langues"
     }
   },
+  "sections": {
+    "about": "À propos",
+    "work": "Projets choisis",
+    "record": "Parcours",
+    "skills": "Compétences et systèmes"
+  },
   "work": {
-    "title": "Projets choisis",
     "intro": "Des produits que j'ai conçus et développés. La plupart sont en production aujourd'hui.",
     "case_study": "Lire l'étude de cas",
     "visit": "Visiter",
@@ -169,37 +180,39 @@
       }
     ]
   },
+  "work_ui": {
+    "filter_label": "Filtrer par plateforme",
+    "all": "Tous",
+    "stack": "Réalisé avec",
+    "shown": "affichés"
+  },
   "about": {
-    "title": "À propos",
     "bio_1": "Je suis ingénieur logiciel, basé à Brazzaville. Depuis 2024, je dirige le développement chez FRANZER OÜ : services backend, intégrations de paiement par carte et Mobile Money, et les applications web et mobiles qui reposent dessus.",
     "bio_2": "Auparavant, j'ai développé les sites de deux communes luxembourgeoises avec E-Connect, et j'ai travaillé comme consultant systèmes pour Metrologix (automatisation de la facturation, déploiement de terminaux de paiement en stations-service). Je suis également triple certifié SAS en modélisation statistique et analyse de données.",
     "bio_3_prefix": "Titulaire d'une",
     "bio_3_degree": "Licence en Administration des Systèmes et Réseaux",
     "bio_3_suffix": "de l'ESGAE (Brazzaville), je termine un B.Sc. en Software Development à Brigham Young University – Idaho.",
-    "experience_label": "Expérience",
-    "education_label": "Formation",
-    "certifications_label": "Certifications",
     "experience": [
       {
-        "period": "JANV. 2024 — PRÉSENT",
+        "period": "Janv. 2024 – présent",
         "company": "FRANZER OÜ",
         "role": "Lead Developer / Responsable Technique",
         "desc": "Conception d'architectures microservices, intégrations backend haute performance, solutions de paiement transfrontalier et ingénierie UI/UX."
       },
       {
-        "period": "JANV. 2024 — PRÉSENT",
+        "period": "Janv. 2024 – présent",
         "company": "MAZALA-FIRM",
         "role": "Fondateur & Ingénieur Logiciel",
         "desc": "Conception et déploiement de plateformes web & mobiles propriétaires (Flutter, Go, PostgreSQL, cloud & DevOps)."
       },
       {
-        "period": "JANV. 2022 — PRÉSENT",
+        "period": "Janv. 2022 – présent",
         "company": "Metrologix",
         "role": "Consultant IT & Systèmes",
         "desc": "Plateforme de facturation automatisée, intégration réseau et déploiement POS pour TotalEnergies & PUMA, protocoles DOMS PSS 5000."
       },
       {
-        "period": "OCT. 2021 — DÉC. 2022",
+        "period": "Oct. 2021 – déc. 2022",
         "company": "E-Connect",
         "role": "Développeur Front-End · Luxembourg",
         "desc": "Développement de sandweiler.lu & berdorf.lu — plateformes publiques communales haute disponibilité."
@@ -209,13 +222,13 @@
       {
         "school": "Brigham Young University – Idaho",
         "degree": "B.Sc. Software Development",
-        "period": "Sept. 2023 — En cours",
+        "period": "Sept. 2023 – en cours",
         "location": "Rexburg, Idaho, États-Unis"
       },
       {
         "school": "ESGAE",
         "degree": "Licence en Administration des Systèmes & Réseaux Informatiques",
-        "period": "Oct. 2018 — Juin 2021",
+        "period": "Oct. 2018 – juin 2021",
         "location": "Brazzaville, Congo"
       }
     ],
@@ -238,9 +251,15 @@
       }
     ]
   },
+  "record": {
+    "ongoing": "En cours",
+    "experience": "Expérience",
+    "education": "Formation",
+    "certs": "Certifications",
+    "certs_stamp": "Certifié",
+    "spoken": "Langues"
+  },
   "skills": {
-    "title": "Compétences",
-    "spoken_label": "Langues",
     "spoken": [
       "Français — langue maternelle",
       "Anglais — professionnel"
@@ -327,19 +346,20 @@
     ]
   },
   "contact": {
-    "section": "Contact",
-    "title": "Un projet en cours ? Parlons-en.",
+    "title": "Un projet en tête ? Parlons-en.",
     "body": "Je suis ouvert aux missions freelance, aux postes de lead technique et aux postes à temps plein, sur site ou à distance. L'email est le moyen le plus rapide de me joindre.",
     "phone_label": "Téléphone",
     "location_label": "Localisation",
     "location_value": "Brazzaville, République du Congo",
-    "social_label": "Profils"
+    "links": {
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "x": "X"
+    }
   },
   "project": {
     "back": "Tous les projets",
     "overview": "Présentation",
-    "challenge": "Le problème",
-    "solution": "La solution",
     "metrics": "Résultats",
     "stack": "Stack technique",
     "architecture": "Choix d'architecture",
@@ -352,119 +372,28 @@
       "database": "Données",
       "devops": "Infrastructure",
       "integrations": "Intégrations"
-    }
+    },
+    "platforms": "Plateformes",
+    "next": "Projet suivant",
+    "problem": "Le problème",
+    "solution": "La solution",
+    "total": "Technologies au total",
+    "results_note": "Chiffres tels que documentés pour ce projet.",
+    "breadcrumb": "Fil d'Ariane"
   },
   "footer": {
     "back_to_top": "Haut de page",
     "copyright": "© 2026 Inefable Koumba",
-    "legal": "Mentions légales"
-  },
-  "meta": {
-    "concept": "Le Terminal"
-  },
-  "loader": {
-    "booting": "Démarrage du terminal",
-    "approved": "Approuvé"
-  },
-  "sections": {
-    "about": {
-      "n": "01",
-      "label": "Le relevé"
-    },
-    "work": {
-      "n": "02",
-      "label": "Les tickets",
-      "title_a": "Projets",
-      "title_em": "choisis"
-    },
-    "ledger": {
-      "n": "03",
-      "label": "Le grand livre",
-      "title_a": "Le",
-      "title_em": "parcours"
-    },
-    "skills": {
-      "n": "04",
-      "label": "Compétences",
-      "title_a": "Compétences &",
-      "title_em": "systèmes"
-    },
-    "contact": {
-      "n": "05",
-      "label": "Contact"
-    }
-  },
-  "work_ui": {
-    "filter_label": "Filtrer par plateforme",
-    "all": "Tous",
-    "ticket": "Ticket",
-    "stack": "Stack",
-    "shown": "affichés"
-  },
-  "ledger": {
-    "date": "Date",
-    "entry": "Écriture",
-    "detail": "Détail",
-    "ongoing": "En cours",
-    "closed": "Clôturé",
-    "kind_work": "Poste",
-    "kind_school": "Formation",
-    "certs_title": "Certifications",
-    "spoken_title": "Langues"
-  },
-  "pump": {
-    "products": "Produits présentés ici",
-    "stores": "Sur l'App Store ou Google Play",
-    "certs": "Certifications",
-    "since": "En activité depuis",
-    "note": "Compté à partir des projets et du parcours présentés sur cette page.",
-    "unit_products": "pcs",
-    "unit_stores": "apps",
-    "unit_certs": "certifs",
-    "unit_since": "année"
-  },
-  "contact_ui": {
-    "title_a": "Un projet en tête ?",
-    "title_em": "Parlons-en.",
-    "marquee": [
-      "Projets freelance",
-      "Postes de lead technique",
-      "Postes à temps plein",
-      "Sur site ou à distance"
-    ],
-    "options": {
-      "email": "E-mail",
-      "phone": "Téléphone",
-      "linkedin": "LinkedIn",
-      "github": "GitHub",
-      "x": "X",
-      "cv": "CV (PDF)"
-    },
-    "email_label": "E-mail"
-  },
-  "footer_ui": {
-    "thanks": "Merci de votre visite",
-    "keep": "Conservez ce ticket",
-    "plan": "Plan d'apprentissage"
+    "legal": "Mentions légales",
+    "contact": "Contact",
+    "site": "Site"
   },
   "not_found": {
-    "label": "Erreur 404",
-    "title_a": "Transaction",
-    "title_em": "refusée",
-    "body": "Cette page n'existe pas ou a été déplacée.",
-    "back": "Retour au terminal",
-    "code": "Code motif"
-  },
-  "project_ui": {
-    "label": "Reçu détaillé",
-    "next": "Ticket suivant",
-    "links": "Liens",
-    "before": "Avant",
-    "after": "Après",
-    "total": "Technologies",
-    "results_note": "Chiffres tels que documentés pour ce projet."
-  },
-  "legal_ui": {
-    "label": "Les petites lignes"
+    "stamp": "Introuvable",
+    "title": "Cette page n'est pas ici",
+    "body": "Elle n'existe pas ou a été déplacée. Vérifiez l'adresse ou repartez de l'accueil.",
+    "url": "Adresse",
+    "back": "Aller à l'accueil",
+    "stub": "Erreur 404"
   }
 }

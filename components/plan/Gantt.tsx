@@ -21,31 +21,31 @@ export default function Gantt({ entries, base, today }: { entries: ScheduledEntr
   const todayAt = today >= start && today <= end ? pct(today) : null;
 
   return (
-    <figure aria-label="Gantt chart of the study blocks" className="border border-line bg-ink-2/60 p-4 md:p-5">
+    <figure aria-label="Gantt chart of the study blocks" className="rounded-paper bg-sheet p-4 md:p-5">
       <div className="grid grid-cols-[minmax(0,120px)_1fr] gap-x-3 md:grid-cols-[220px_1fr]">
         <span />
         <div className="relative mb-2 h-4">
           {months.map((m) => (
-            <span key={m.at} className="absolute t-label text-[9px] text-subtle" style={{ left: `${m.at}%` }}>
+            <span key={m.at} className="absolute text-[12px] text-subtle" style={{ left: `${m.at}%` }}>
               {m.label}
             </span>
           ))}
         </div>
         {studies.map((e) => (
           <div key={e.id} className="contents">
-            <Link href={`${base}/blocks/${e.id}`} className="truncate py-1 text-[13px] text-muted hover:text-momo">
+            <Link href={`${base}/blocks/${e.id}`} className="truncate py-1 text-[14px] text-subtle hover:text-carbon">
               {e.title}
             </Link>
             <div className="relative my-1.5 h-3 bg-line/40">
-              {todayAt !== null && <span aria-hidden="true" className="absolute inset-y-[-6px] w-px bg-fg/60" style={{ left: `${todayAt}%` }} />}
+              {todayAt !== null && <span aria-hidden="true" className="absolute inset-y-[-6px] w-px bg-ink/60" style={{ left: `${todayAt}%` }} />}
               <span
-                className={`absolute inset-y-0 ${e.shifted ? "border border-dashed border-subtle" : e.type === "elective" ? "bg-ok/70" : "bg-momo"}`}
+                className={`absolute inset-y-0 ${e.shifted ? "border border-dashed border-subtle" : e.type === "elective" ? "bg-stamp/70" : "bg-carbon"}`}
                 style={{ left: `${pct(e.plannedStart)}%`, width: `${width(e.plannedStart, e.plannedEnd)}%` }}
                 title={`${e.title}: planned`}
               />
               {e.shifted && (
                 <span
-                  className="absolute inset-y-[2px] bg-momo"
+                  className="absolute inset-y-[2px] bg-carbon"
                   style={{ left: `${pct(e.start)}%`, width: `${width(e.start, e.end)}%` }}
                   title={`${e.title}: adjusted`}
                 />
@@ -54,10 +54,10 @@ export default function Gantt({ entries, base, today }: { entries: ScheduledEntr
           </div>
         ))}
       </div>
-      <figcaption className="mt-4 flex flex-wrap gap-x-5 gap-y-2 t-label text-subtle">
-        <span className="flex items-center gap-2"><span aria-hidden="true" className="h-2.5 w-5 bg-momo" /> Scheduled</span>
+      <figcaption className="mt-4 flex flex-wrap gap-x-5 gap-y-2 t-small text-subtle">
+        <span className="flex items-center gap-2"><span aria-hidden="true" className="h-2.5 w-5 bg-carbon" /> Scheduled</span>
         <span className="flex items-center gap-2"><span aria-hidden="true" className="h-2.5 w-5 border border-dashed border-subtle" /> Planned, before shifts</span>
-        <span className="flex items-center gap-2"><span aria-hidden="true" className="h-2.5 w-px bg-fg/60" /> Today</span>
+        <span className="flex items-center gap-2"><span aria-hidden="true" className="h-2.5 w-px bg-ink/60" /> Today</span>
       </figcaption>
     </figure>
   );

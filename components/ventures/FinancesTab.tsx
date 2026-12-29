@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Trash2 } from "lucide-react";
+import { PlusIcon, TrashIcon } from "@phosphor-icons/react";
 import { computeFinances, formatMoney, makeId } from "@/lib/ventures/metrics";
 import type { ExpenseItem, ExpenseType, FinanceScenario, RevenueStream, Venture } from "@/lib/ventures/types";
 import { btnPrimary, Card, input } from "@/components/plan/ui";
@@ -82,7 +82,7 @@ export default function FinancesTab({
   return (
     <div className="space-y-6">
       {/* Scenario Switcher + Top Financial KPIs */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border border-line bg-ink-2/70 px-5 py-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-paper bg-sheet px-5 py-3.5">
         <label htmlFor="finance-scenario" className="t-label text-subtle">
           Revenue projection scenario
         </label>
@@ -100,52 +100,52 @@ export default function FinancesTab({
         </select>
       </div>
 
-      <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <div className="border border-line bg-ink-2/70 p-4">
+      <dl className="grid gap-px overflow-hidden rounded-paper bg-line sm:grid-cols-2 lg:grid-cols-5">
+        <div className="bg-sheet p-4">
           <dt className="t-label text-subtle">Startup CapEx</dt>
-          <dd className="t-display mt-2 text-3xl text-fg">{formatMoney(summary.capexPlanned, venture.currency)}</dd>
-          <p className="mt-1 t-label text-subtle">Actual: {formatMoney(summary.capexActual, venture.currency)}</p>
+          <dd className="t-display mt-2 text-3xl text-ink">{formatMoney(summary.capexPlanned, venture.currency)}</dd>
+          <p className="mt-1 t-small text-subtle">Actual: {formatMoney(summary.capexActual, venture.currency)}</p>
         </div>
 
-        <div className="border border-line bg-ink-2/70 p-4">
-          <dt className="t-label text-subtle">Monthly Burn</dt>
-          <dd className="t-display mt-2 text-3xl text-thermal">{formatMoney(summary.monthlyBurn, venture.currency)}</dd>
-          <p className="mt-1 t-label text-subtle">
+        <div className="bg-sheet p-4">
+          <dt className="t-label text-subtle">Monthly burn</dt>
+          <dd className="t-display mt-2 text-3xl text-red">{formatMoney(summary.monthlyBurn, venture.currency)}</dd>
+          <p className="mt-1 t-small text-subtle">
             Incl. {formatMoney(summary.nodeMonthlyCosts, venture.currency)} from canvas
           </p>
         </div>
 
-        <div className="border border-line bg-ink-2/70 p-4">
-          <dt className="t-label text-subtle">Projected Rev / mo</dt>
-          <dd className="t-display mt-2 text-3xl text-ok">
+        <div className="bg-sheet p-4">
+          <dt className="t-label text-subtle">Projected revenue / mo</dt>
+          <dd className="t-display mt-2 text-3xl text-stamp">
             {formatMoney(summary.projectedMonthlyRevenue, venture.currency)}
           </dd>
-          <p className="mt-1 t-label text-subtle">
+          <p className="mt-1 t-small text-subtle">
             Actual: {formatMoney(summary.actualMonthlyRevenue, venture.currency)}
           </p>
         </div>
 
-        <div className="border border-line bg-ink-2/70 p-4">
-          <dt className="t-label text-subtle">Monthly Net</dt>
-          <dd className={`t-display mt-2 text-3xl ${summary.monthlyNet >= 0 ? "text-ok" : "text-thermal"}`}>
+        <div className="bg-sheet p-4">
+          <dt className="t-label text-subtle">Monthly net</dt>
+          <dd className={`t-display mt-2 text-3xl ${summary.monthlyNet >= 0 ? "text-stamp" : "text-red"}`}>
             {formatMoney(summary.monthlyNet, venture.currency)}
           </dd>
-          <p className="mt-1 t-label text-subtle">
+          <p className="mt-1 t-small text-subtle">
             Break-even: {summary.breakEvenMonth ? `Month ${summary.breakEvenMonth}` : "Beyond 12m"}
           </p>
         </div>
 
-        <div className="border border-line bg-ink-2/70 p-4">
-          <dt className="t-label text-subtle">Capital to Launch</dt>
-          <dd className="t-display mt-2 text-3xl text-momo">{formatMoney(summary.capitalNeeded, venture.currency)}</dd>
-          <p className="mt-1 t-label text-subtle">CapEx + 3m runway</p>
+        <div className="bg-sheet p-4">
+          <dt className="t-label text-subtle">Capital to launch</dt>
+          <dd className="t-display mt-2 text-3xl text-ink">{formatMoney(summary.capitalNeeded, venture.currency)}</dd>
+          <p className="mt-1 t-small text-subtle">CapEx + 3m runway</p>
         </div>
       </dl>
 
-      {/* Expenses & Revenue Streams side-by-side */}
+      {/* Expenses & Revenue streams side-by-side */}
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Expenses */}
-        <Card label={`Expenses Ledger (${venture.expenses.length})`}>
+        <Card label={`Expenses (${venture.expenses.length})`}>
           <form onSubmit={addExpense} className="space-y-3 border-b border-line pb-5">
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
@@ -204,7 +204,7 @@ export default function FinancesTab({
                   required
                   value={expPlanned}
                   onChange={(e) => setExpPlanned(e.target.value)}
-                  className={`${input} mt-1 font-mono`}
+                  className={`${input} mt-1 tabular-nums`}
                 />
               </div>
               <div>
@@ -219,50 +219,50 @@ export default function FinancesTab({
                   value={expActual}
                   onChange={(e) => setExpActual(e.target.value)}
                   placeholder="0"
-                  className={`${input} mt-1 font-mono`}
+                  className={`${input} mt-1 tabular-nums`}
                 />
               </div>
             </div>
 
             <button type="submit" className={btnPrimary}>
-              <Plus className="h-4 w-4" aria-hidden="true" />
+              <PlusIcon className="h-4 w-4" aria-hidden="true" />
               Add expense
             </button>
           </form>
 
           {summary.nodeMonthlyCosts > 0 && (
-            <div className="mt-4 flex items-center justify-between border border-momo/40 bg-momo/10 px-3.5 py-2.5 text-[13px]">
-              <span className="text-momo">Synced from Operations Canvas nodes (monthly)</span>
-              <span className="font-mono text-momo">{formatMoney(summary.nodeMonthlyCosts, venture.currency)}</span>
+            <div className="mt-4 flex items-center justify-between rounded-paper bg-copy px-3.5 py-2.5 text-[14px]">
+              <span>Synced from operations canvas nodes (monthly)</span>
+              <span className="font-bold tabular-nums">{formatMoney(summary.nodeMonthlyCosts, venture.currency)}</span>
             </div>
           )}
 
           <ul className="mt-4 space-y-2">
             {venture.expenses.length === 0 && (
-              <li className="text-[14px] text-muted">No expenses logged yet.</li>
+              <li className="text-[14px] text-subtle">No expenses logged yet.</li>
             )}
             {venture.expenses.map((ex) => (
-              <li key={ex.id} className="flex items-center justify-between gap-3 border border-line bg-ink px-3.5 py-2.5">
+              <li key={ex.id} className="flex items-center justify-between gap-3 rounded-paper bg-desk px-3.5 py-2.5">
                 <div className="min-w-0">
-                  <p className="truncate text-[14px] font-medium text-fg">{ex.title}</p>
-                  <p className="mt-0.5 t-label text-subtle">
+                  <p className="truncate text-[14px] font-medium text-ink">{ex.title}</p>
+                  <p className="mt-0.5 t-small text-subtle">
                     {EXPENSE_LABELS[ex.type]} · {ex.category}
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="text-right font-mono text-[13px]">
-                    <p className="text-fg">{formatMoney(ex.planned, venture.currency)}</p>
+                  <div className="text-right t-small tabular-nums">
+                    <p className="text-ink">{formatMoney(ex.planned, venture.currency)}</p>
                     {ex.actual > 0 && (
-                      <p className="text-[11px] text-muted">Act: {formatMoney(ex.actual, venture.currency)}</p>
+                      <p className="text-[14px] text-subtle">Act: {formatMoney(ex.actual, venture.currency)}</p>
                     )}
                   </div>
                   <button
                     type="button"
                     aria-label={`Delete expense ${ex.title}`}
                     onClick={() => onChange((v) => ({ ...v, expenses: v.expenses.filter((x) => x.id !== ex.id) }))}
-                    className="text-subtle hover:text-thermal"
+                    className="text-subtle hover:text-red"
                   >
-                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <TrashIcon className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
               </li>
@@ -270,8 +270,8 @@ export default function FinancesTab({
           </ul>
         </Card>
 
-        {/* Revenue Streams */}
-        <Card label={`Revenue Streams (${venture.revenues.length})`}>
+        {/* Revenue streams */}
+        <Card label={`Revenue streams (${venture.revenues.length})`}>
           <form onSubmit={addRevenue} className="space-y-3 border-b border-line pb-5">
             <div>
               <label htmlFor="rev-title" className="block t-label text-subtle">
@@ -301,7 +301,7 @@ export default function FinancesTab({
                   required
                   value={revPrice}
                   onChange={(e) => setRevPrice(e.target.value)}
-                  className={`${input} mt-1 font-mono`}
+                  className={`${input} mt-1 tabular-nums`}
                 />
               </div>
               <div>
@@ -316,7 +316,7 @@ export default function FinancesTab({
                   required
                   value={revUnits}
                   onChange={(e) => setRevUnits(e.target.value)}
-                  className={`${input} mt-1 font-mono`}
+                  className={`${input} mt-1 tabular-nums`}
                 />
               </div>
               <div>
@@ -331,36 +331,36 @@ export default function FinancesTab({
                   value={revActual}
                   onChange={(e) => setRevActual(e.target.value)}
                   placeholder="0"
-                  className={`${input} mt-1 font-mono`}
+                  className={`${input} mt-1 tabular-nums`}
                 />
               </div>
             </div>
 
             <button type="submit" className={btnPrimary}>
-              <Plus className="h-4 w-4" aria-hidden="true" />
+              <PlusIcon className="h-4 w-4" aria-hidden="true" />
               Add revenue stream
             </button>
           </form>
 
           <ul className="mt-4 space-y-2">
             {venture.revenues.length === 0 && (
-              <li className="text-[14px] text-muted">No revenue streams modeled yet.</li>
+              <li className="text-[14px] text-subtle">No revenue streams modeled yet.</li>
             )}
             {venture.revenues.map((r) => {
               const baseMonthly = r.unitPrice * r.monthlyUnits;
               return (
-                <li key={r.id} className="flex items-center justify-between gap-3 border border-line bg-ink px-3.5 py-2.5">
+                <li key={r.id} className="flex items-center justify-between gap-3 rounded-paper bg-desk px-3.5 py-2.5">
                   <div className="min-w-0">
-                    <p className="truncate text-[14px] font-medium text-fg">{r.title}</p>
-                    <p className="mt-0.5 font-mono text-[11px] text-subtle">
+                    <p className="truncate text-[14px] font-medium text-ink">{r.title}</p>
+                    <p className="mt-0.5 t-small tabular-nums text-subtle">
                       {formatMoney(r.unitPrice, venture.currency)} × {r.monthlyUnits} / mo
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="text-right font-mono text-[13px]">
-                      <p className="text-ok">{formatMoney(baseMonthly, venture.currency)}/mo</p>
+                    <div className="text-right t-small tabular-nums">
+                      <p className="text-stamp">{formatMoney(baseMonthly, venture.currency)}/mo</p>
                       {r.actualMonthly > 0 && (
-                        <p className="text-[11px] text-muted">
+                        <p className="text-[14px] text-subtle">
                           Act: {formatMoney(r.actualMonthly, venture.currency)}
                         </p>
                       )}
@@ -369,9 +369,9 @@ export default function FinancesTab({
                       type="button"
                       aria-label={`Delete revenue stream ${r.title}`}
                       onClick={() => onChange((v) => ({ ...v, revenues: v.revenues.filter((x) => x.id !== r.id) }))}
-                      className="text-subtle hover:text-thermal"
+                      className="text-subtle hover:text-red"
                     >
-                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      <TrashIcon className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
                 </li>
@@ -383,9 +383,9 @@ export default function FinancesTab({
 
       {/* 12-Month Cumulative Cash-Flow Ledger */}
       <Card
-        label="12-Month Cumulative Cash-Flow Projection"
+        label="12-month cumulative cash flow"
         aside={
-          <span className="t-label text-momo">
+          <span className="t-label text-carbon">
             {summary.breakEvenMonth ? `Break-even at Month ${summary.breakEvenMonth}` : "Not breaking even within 12m"}
           </span>
         }
@@ -398,21 +398,21 @@ export default function FinancesTab({
             return (
               <div
                 key={p.month}
-                className={`flex flex-col justify-between border p-2.5 ${
-                  isBE ? "border-momo bg-momo/10" : "border-line bg-ink"
+                className={`flex min-w-0 flex-col justify-between rounded-paper p-2.5 ${
+                  isBE ? "bg-copy" : "bg-desk"
                 }`}
               >
                 <div className="flex items-center justify-between t-label">
                   <span className="text-subtle">M{p.month}</span>
-                  {isBE && <span className="text-momo">BE</span>}
+                  {isBE && <span className="text-carbon">BE</span>}
                 </div>
                 <div className="my-3 flex h-24 items-end">
                   <div
-                    className={`w-full transition-all ${positive ? "bg-ok" : "bg-thermal/80"}`}
+                    className={`w-full transition-all ${positive ? "bg-carbon" : "bg-red"}`}
                     style={{ height: `${pct}%` }}
                   />
                 </div>
-                <p className={`truncate font-mono text-[11px] ${positive ? "text-ok" : "text-thermal"}`}>
+                <p className={`truncate t-small tabular-nums ${positive ? "text-stamp" : "text-red"}`}>
                   {formatMoney(p.cumulative, venture.currency)}
                 </p>
               </div>

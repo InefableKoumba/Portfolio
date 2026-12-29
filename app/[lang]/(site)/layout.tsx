@@ -1,10 +1,9 @@
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "../dictionaries";
-import SmoothScroll from "@/components/shell/SmoothScroll";
 import Nav from "@/components/shell/Nav";
 import Footer from "@/components/shell/Footer";
 
-/** The shell: nav, smooth scroll, grain and footer, shared by every public page. */
+/** The shell: header and footer, shared by every public page. */
 export default async function SiteLayout({
   children,
   params,
@@ -17,13 +16,12 @@ export default async function SiteLayout({
   const dict = await getDictionary(lang);
 
   return (
-    <>
-      <div id="top" />
-      <SmoothScroll />
+    <div id="top" className="flex min-h-screen flex-col">
       <Nav dict={dict.nav} locale={lang} />
-      <main id="main">{children}</main>
-      <Footer dict={dict.footer} ui={dict.footer_ui} locale={lang} />
-      <div className="grain" aria-hidden="true" />
-    </>
+      <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+        {children}
+      </main>
+      <Footer dict={dict} locale={lang} />
+    </div>
   );
 }

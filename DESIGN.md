@@ -1,88 +1,95 @@
-# Design system: "Le Terminal"
+# Design system: "Le Carnet"
 
-The portfolio is built from the objects of the work it shows: payment terminals, thermal receipts,
-tickets, a ledger, fuel-pump displays, patch panels, USSD menus. Before adding a section, answer
-*which object from this world is it?* If the answer is "a card grid", find another object.
+The portfolio uses the design system of Carnet, the outbound email product: flat paper on a desk, written
+in one blue pen. Its signature object is the ticket, a paper slip with a perforated stub.
 
-Tokens live in `app/globals.css` (`@theme`). Fonts are loaded in `app/[lang]/layout.tsx`.
-Copy lives in `app/[lang]/dictionaries/{en,fr}.json` (same keys in both), project detail in
-`app/[lang]/projects-data.ts`, and contact details in `lib/profile.ts`.
+Tokens live in `app/globals.css`. Fonts are loaded in `app/[lang]/layout.tsx`. Shared control styles are in
+`components/ui/styles.ts`. Copy lives in `app/[lang]/dictionaries/{en,fr}.json` (same keys in both), project
+detail in `app/[lang]/projects-data.ts`, and contact details in `lib/profile.ts`.
 
-> This replaces the earlier "minimal CV" system. Its bans on grain, numbered labels and uppercase mono
-> labels no longer apply. Its bans on glassmorphism, glows, emoji, fake stats and buzzwords still do.
+> This replaces "Le Terminal", which is kept on the git branch `design/le-terminal`.
 
----
+## 1. Signature pieces
 
-## 1. Color
+Each one carries a meaning. Don't use one where its meaning doesn't apply.
 
-| Token | Value | Use |
-|-------|-------|-----|
-| `ink` / `ink-2` / `ink-3` | `#0e0d0b` / `#161410` / `#1f1c17` | Page, raised panels, hardware bodies |
-| `line` / `line-strong` | `#2c2924` / `#423d35` | Rules, borders |
-| `fg` / `muted` / `subtle` | `#f0ebe1` / `#aaa498` / `#7f796e` | Text on ink |
-| `paper` / `paper-2` / `paper-ghost` | `#f2ede2` / `#e6dfd0` / `#d3cab7` | Thermal paper (the material), ledger page, undeveloped text |
-| `print` / `print-soft` | `#1b1915` / `#5b564c` | Text on paper |
-| `thermal` | `#e2482c` | Thermal red: numbers in labels, "closed"/declined, accents on paper |
-| `momo` | `#f4c21b` | Mobile Money yellow: italic accent words, hover fills, LEDs |
-| `ok` | `#34b36c` | "Approved" green: ongoing stamps, status LEDs |
+| Piece | Looks like | Means here | Where |
+|---|---|---|---|
+| **Ticket** (`ui/Ticket.tsx`) | Slip with a perforated stub | One thing with one next action, which sits on the stub | Hero slip, projects, 404 |
+| **Carbon copy** (`copy` prop) | Flat lavender offset shadow | There is a full page behind this slip | Hero slip, projects |
+| **Pink stub** (`tone="pink"`) | Pink stub | Get in touch | Hero slip only |
+| **Stamp** (`ui/Stamp.tsx`) | Tilted, double border | A recorded fact | Certifications (green), 404 (red) |
 
-Never write raw hex in components; add a token. (Exception: hardware shading inside the canvas and the phone body.)
+Dialogs and menus also use the offset shadow (`.dialog-shadow`) to lift off the page.
+Everything around these pieces stays quiet.
 
-## 2. Type, four roles
+## 2. Never
+
+- Gradients, glows, glass, grain, soft grey card shadows.
+- Uppercase or monospace labels, small "eyebrow" headings above titles, numbered section labels.
+- One highlighted word in a headline.
+- Arrows added to button or link text. Emoji as icons.
+- Fade-in on scroll, hover lift, animated counters, smooth-scroll libraries, loaders.
+- Rows of separate KPI cards. Use one ruled strip (`grid gap-px bg-line` with `bg-sheet` cells).
+- Text under 14px. The only exception is the inside of dense figures (heatmap, Gantt, canvas), at 12px.
+
+## 3. Colour
+
+| Token | Day | Night | Role |
+|---|---|---|---|
+| `desk` | `#E8EBF4` | `#111216` | Page background |
+| `sheet` | `#FFFFFF` | `#181A20` | Surfaces |
+| `ink` | `#1B2163` | `#ECEEF2` | Text, icons |
+| `subtle` | `#565C8C` | `#A1A6B4` | Secondary text |
+| `edge` | `#70769F` | `#656B7D` | Input and control borders |
+| `line` | `#D5D9EA` | `#2A2D36` | Dividers |
+| `carbon` / `on-carbon` | `#2F35B5` / `#FFFFFF` | `#9CA3FF` / `#111216` | Primary action, links, focus |
+| `copy` / `copy-shadow` | `#E1E3FA` / `#C3C7F2` | `#232630` / `#08090C` | Stubs, chips, selection / offset shadow |
+| `pink` | `#F8C8DA` | `#4A2538` | Get in touch |
+| `canary` | `#FFDD55` | `#463B14` | Attention: notices, local dev mode |
+| `meter` | `#FFDD55` | `#FFDD55` | Meter fill |
+| `stamp` | `#0B6B4F` | `#5DD4A8` | Certified, positive |
+| `red` | `#B42318` | `#F88E86` | Errors, missed, destructive |
+
+Pink, canary, stamp and red are signals, never decoration, and always come with words. Never write raw hex in
+a component; add a token.
+
+**Day and night.** Tokens use `light-dark()`. The page follows the device unless `ThemeToggle` stores
+`light` or `dark` under the `color-scheme` key in localStorage.
+
+## 4. Type
 
 | Role | Class | Family |
-|------|-------|--------|
-| Display: huge headlines, names, numbers | `.t-display` | Big Shoulders 800, uppercase, `line-height: .86` |
-| Accent: **one** word per headline | `.t-em` | Instrument Serif italic, in `momo` (on ink) or `thermal` (on paper) |
-| Body | default | IBM Plex Sans |
-| Labels, metadata, numbers | `.t-label` | IBM Plex Mono 11px, uppercase, `letter-spacing: .16em` |
+|---|---|---|
+| Headlines, names, large figures (22px and up; 20px for panel titles) | `t-display` | Sofia Sans Extra Condensed 800 |
+| Body, 16px | default | Atkinson Hyperlegible Next |
+| Labels, chips, table heads | `t-label` | Atkinson 700, 14px |
+| Metadata | `t-small` | Atkinson 400, 14px |
 
-Section labels read `02 —— Les tickets`: number in `momo`/`thermal`, a hairline, then the label.
-Headlines that animate sit inside an `overflow-hidden` mask with `pt-[0.16em] -mt-[0.16em]` so accents (É, Ê) aren't clipped.
+Sentence case, left aligned, about 65 characters a line. Figures that line up use `tabular-nums`. Monospace is
+for code only.
 
-## 3. Motif: the tear edge
+## 5. Shape and layout
 
-The receipt's serrated edge is the recurring brand motif: `.tear-t`, `.tear-b`, `.tear-tb` (tooth size
-via `--tooth`), plus `.perf` for perforation lines. Use it on paper surfaces, tickets, the mobile menu,
-the loader exit and the footer. Keep it to edges, never as a fill pattern.
+- Radii: paper 3px (`rounded-paper`), chip 4px (`rounded-chip`), control 8px (`rounded-control`).
+- Column: `wrap` in `ui/styles.ts`, 1120px at most. The venture studio is wider because it is a workspace.
+- Sections alternate `desk` and `sheet`. The contact band is solid `carbon`.
+- Timelines hang on one dashed, perforated line. Short facts use dotted leaders (`.ledger-dots`).
+- Buttons come from `ui/styles.ts`. One primary per view or per ticket.
+- Icons: Phosphor, regular weight, paired with text unless universal.
 
-## 4. Texture
+## 6. Motion
 
-`.grain` (fixed film grain, in the shell), `.dot-matrix` (LED-board dots), `.paper` (thermal banding),
-`.ruled` (ledger lines), `.lcd` (phone screen). No stock photos; project screenshots print in greyscale
-on paper and take color on hover.
-
-## 5. Motion
-
-Every section moves differently, and the motion borrows its physics from the object:
-
-| Variant (`components/ui/Reveal.tsx`) | Physics |
-|---|---|
-| `print` | A print head: clip-reveal top-down in hard `steps()` |
-| `drop` | Paper falling on a counter: elastic settle |
-| `stamp` | A rubber stamp: comes down large, slams with `back.out` |
-| `rise` | Ink settling: headline lines rise out of a mask |
-| `slide` | Fed through a slot sideways |
-
-Section-specific motion: thermal word-by-word development (statement), Flip filtering (tickets), ruling +
-stamps (ledger), odometer wheels (counter), pinned cable drawing (patch panel), velocity marquee (contact).
-Respect `prefers-reduced-motion` everywhere. Pause loops off-screen.
-
-## 6. Layout
-
-- Container `mx-auto max-w-[1440px] px-5 md:px-10`.
-- Asymmetric grids (hero `1.25fr / 1fr`, tickets offset and tilted ±0.7°), generous vertical rhythm (`py-20 md:py-28`).
-- Buttons: `.sweep` fills from the bottom in `momo` (or `--sweep`) on hover. 3px radius. Nothing pill-shaped.
+Only functional changes (menus, toggles, presses). `prefers-reduced-motion` makes them instant.
 
 ## 7. Content honesty
 
-Real content only. Numbers on the counter are computed from data (`lib/terminal.ts`). Missing content
-gets an honest label, never placeholder facts. Open content questions are listed in `README.md`.
+Real content only: no placeholder facts, no invented figures. Open content questions are in `README.md`.
 
 ## 8. Checklist for new UI
 
-- [ ] Which object from the domain is it?
-- [ ] Tokens only. Copy in both dictionaries.
-- [ ] One accent word per headline. Labels in mono uppercase.
-- [ ] A motion that belongs to the object, plus a reduced-motion fallback
-- [ ] Checked at 390px and 1440px, with no horizontal overflow (`document.documentElement.scrollWidth === innerWidth`)
+- [ ] Tokens only, and each signature piece used for its meaning
+- [ ] One primary button per view or ticket
+- [ ] Copy in both dictionaries, checked in French
+- [ ] Day, night and keyboard focus checked
+- [ ] 360px and 1280px checked, with no sideways scroll

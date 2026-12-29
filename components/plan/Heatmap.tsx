@@ -9,18 +9,18 @@ const CELL = 13;
 const GAP = 3;
 
 const KIND_CLS: Record<CellKind, string> = {
-  full: "bg-momo",
-  minimum: "bg-momo/45",
-  missed: "bg-thermal",
-  off: "bg-ink-3",
+  full: "bg-carbon",
+  minimum: "bg-carbon/45",
+  missed: "bg-red",
+  off: "bg-copy",
   empty: "bg-line",
-  future: "border border-line-strong",
+  future: "border border-edge",
 };
 
-const HATCH = { backgroundImage: "repeating-linear-gradient(135deg, rgb(240 235 225 / 0.09) 0 2px, transparent 2px 5px)" };
+const HATCH = { backgroundImage: "repeating-linear-gradient(135deg, var(--edge) 0 1px, transparent 1px 5px)" };
 
 function cellClass(c: DayCell) {
-  return `${KIND_CLS[c.kind]} ${c.today ? "ring-2 ring-fg ring-offset-1 ring-offset-ink" : ""}`;
+  return `${KIND_CLS[c.kind]} ${c.today ? "ring-2 ring-ink ring-offset-1 ring-offset-sheet" : ""}`;
 }
 
 export function Legend() {
@@ -41,11 +41,11 @@ export function Legend() {
         </li>
       ))}
       <li className="flex items-center gap-2">
-        <span aria-hidden="true" className="inline-block h-3 w-3 ring-2 ring-fg ring-offset-1 ring-offset-ink" />
+        <span aria-hidden="true" className="inline-block h-3 w-3 ring-2 ring-ink ring-offset-1 ring-offset-sheet" />
         Today
       </li>
       <li className="flex items-center gap-2">
-        <span aria-hidden="true" className="inline-block h-3 w-5 border border-line-strong" style={HATCH} />
+        <span aria-hidden="true" className="inline-block h-3 w-5 border border-edge" style={HATCH} />
         Rest week
       </li>
     </ul>
@@ -144,25 +144,25 @@ export default function Heatmap({
     <div>
       {!compact && (
         <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
-          <div role="group" aria-label="Calendar view" className="inline-flex border border-line-strong">
+          <div role="group" aria-label="Calendar view" className="inline-flex rounded-control border border-edge bg-sheet p-0.5">
             {(["weeks", "months"] as const).map((v) => (
               <button
                 key={v}
                 type="button"
                 aria-pressed={view === v}
                 onClick={() => setView(v)}
-                className="min-h-10 px-4 t-label text-muted aria-pressed:bg-paper aria-pressed:text-print"
+                className="min-h-10 rounded-[6px] px-4 t-label text-subtle aria-pressed:bg-carbon aria-pressed:text-on-carbon"
               >
                 {v === "weeks" ? "Heatmap" : "Months"}
               </button>
             ))}
           </div>
-          <p className="t-label text-subtle">Arrow keys move between days{owner ? ". Enter edits the log." : "."}</p>
+          <p className="t-small text-subtle">Arrow keys move between days{owner ? ". Enter edits the log." : "."}</p>
         </div>
       )}
 
       {view === "weeks" ? (
-        <div ref={scroller} data-lenis-prevent className="overflow-x-auto pb-3">
+        <div ref={scroller} className="overflow-x-auto pb-3">
           <div
             role="group"
             aria-label="Study days, one column per week"
@@ -175,12 +175,12 @@ export default function Heatmap({
             }}
           >
             {model.months.map((m) => (
-              <span key={`${m.col}-${m.label}`} className="t-label whitespace-nowrap text-[10px] text-subtle" style={{ gridColumn: m.col + 2, gridRow: 1 }}>
+              <span key={`${m.col}-${m.label}`} className="text-[12px] whitespace-nowrap text-subtle" style={{ gridColumn: m.col + 2, gridRow: 1 }}>
                 {m.label}
               </span>
             ))}
             {[0, 2, 4, 6].map((r) => (
-              <span key={r} aria-hidden="true" className="t-label text-[9px] leading-[13px] text-subtle" style={{ gridColumn: 1, gridRow: r + 3 }}>
+              <span key={r} aria-hidden="true" className="text-[12px] leading-[13px] text-subtle" style={{ gridColumn: 1, gridRow: r + 3 }}>
                 {dayShort(r)}
               </span>
             ))}
@@ -188,8 +188,8 @@ export default function Heatmap({
               <span
                 key={`band-${b.id}`}
                 title={`${b.title}`}
-                className={`overflow-hidden whitespace-nowrap px-1 text-[10px] leading-[22px] ${
-                  b.rest ? "border border-line-strong text-subtle" : k % 2 ? "bg-fg/[0.07] text-muted" : "bg-fg/[0.12] text-fg"
+                className={`overflow-hidden whitespace-nowrap px-1 text-[12px] leading-[22px] ${
+                  b.rest ? "text-subtle" : k % 2 ? "bg-ink/[0.07] text-subtle" : "bg-ink/[0.12] text-ink"
                 }`}
                 style={{ gridColumn: `${b.startCol + 2} / ${b.endCol + 3}`, gridRow: 2, ...(b.rest ? HATCH : {}) }}
               >
@@ -200,7 +200,7 @@ export default function Heatmap({
               <span
                 key={`tint-${b.id}`}
                 aria-hidden="true"
-                className={b.rest ? "" : k % 2 ? "bg-fg/[0.02]" : "bg-fg/[0.045]"}
+                className={b.rest ? "" : k % 2 ? "bg-ink/[0.02]" : "bg-ink/[0.045]"}
                 style={{ gridColumn: `${b.startCol + 2} / ${b.endCol + 3}`, gridRow: "3 / 10", margin: -1.5 }}
               />
             ))}
@@ -211,10 +211,10 @@ export default function Heatmap({
         <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {months.map((g) => (
             <div key={g.key}>
-              <p className="mb-3 t-label text-muted">{g.label}</p>
+              <p className="mb-3 t-small text-subtle">{g.label}</p>
               <div className="grid grid-cols-7 gap-1">
                 {[0, 1, 2, 3, 4, 5, 6].map((d) => (
-                  <span key={d} aria-hidden="true" className="text-center t-label text-[9px] text-subtle">
+                  <span key={d} aria-hidden="true" className="text-center t-label text-subtle">
                     {dayShort(d).slice(0, 2)}
                   </span>
                 ))}
@@ -223,7 +223,7 @@ export default function Heatmap({
                   cellButton(
                     c,
                     i,
-                    `aspect-square text-[11px] ${c.kind === "full" || c.kind === "missed" ? "text-ink" : "text-muted"}`,
+                    `aspect-square text-[14px] ${c.kind === "full" || c.kind === "missed" ? "text-on-carbon" : "text-subtle"}`,
                     undefined,
                     <span aria-hidden="true">{Number(c.date.slice(8))}</span>
                   )
@@ -234,12 +234,12 @@ export default function Heatmap({
         </div>
       )}
 
-      <p aria-live="polite" className="mt-3 min-h-6 text-[14px] text-muted">
+      <p aria-live="polite" className="mt-3 min-h-6 text-[14px] text-subtle">
         {info ? info.label : ""}
       </p>
 
       {owner && selectedCell && (
-        <div className="mt-4 border border-line bg-ink-2/60 p-5">
+        <div className="mt-4 rounded-paper bg-sheet p-5">
           <DayLogForm key={selectedCell.date} date={selectedCell.date} log={selectedCell.log} title={`Log ${selectedCell.label.split(":")[0]}`} />
         </div>
       )}

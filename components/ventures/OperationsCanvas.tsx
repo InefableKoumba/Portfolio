@@ -1,24 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import {
-  Cpu,
-  DollarSign,
-  Flag,
-  KeyRound,
-  LayoutGrid,
-  Link2,
-  ListChecks,
-  Maximize,
-  Maximize2,
-  Minimize,
-  Plus,
-  Trash2,
-  Users,
-  Workflow,
-  ZoomIn,
-  ZoomOut,
-} from "lucide-react";
+import { ArrowsOutIcon, CornersInIcon, CornersOutIcon, CpuIcon, CurrencyDollarIcon, FlagIcon, FlowArrowIcon, GridFourIcon, KeyIcon, LinkSimpleIcon, ListChecksIcon, MagnifyingGlassMinusIcon, MagnifyingGlassPlusIcon, PlusIcon, TrashIcon, UsersIcon } from "@phosphor-icons/react";
 import { formatMoney, makeId } from "@/lib/ventures/metrics";
 import type { OpEdge, OpEdgeKind, OpNode, OpNodeKind, OpNodeStatus, Venture } from "@/lib/ventures/types";
 import { btn, input } from "@/components/plan/ui";
@@ -31,49 +14,49 @@ const snap = (v: number) => Math.round(v / GRID) * GRID;
 
 const KIND_META: Record<
   OpNodeKind,
-  { label: string; accent: string; border: string; badge: string; Icon: typeof Workflow }
+  { label: string; accent: string; border: string; badge: string; Icon: typeof FlowArrowIcon }
 > = {
   process: {
     label: "Process",
-    accent: "bg-momo",
-    border: "border-momo/60",
-    badge: "text-momo",
-    Icon: Workflow,
+    accent: "bg-carbon",
+    border: "border-carbon",
+    badge: "text-carbon",
+    Icon: FlowArrowIcon,
   },
   system: {
     label: "System / Tool",
-    accent: "bg-fg",
-    border: "border-line-strong",
-    badge: "text-fg",
-    Icon: Cpu,
+    accent: "bg-ink",
+    border: "border-edge",
+    badge: "text-ink",
+    Icon: CpuIcon,
   },
   revenue: {
     label: "Revenue",
-    accent: "bg-ok",
-    border: "border-ok/60",
-    badge: "text-ok",
-    Icon: DollarSign,
+    accent: "bg-stamp",
+    border: "border-stamp",
+    badge: "text-stamp",
+    Icon: CurrencyDollarIcon,
   },
   external: {
     label: "External",
-    accent: "bg-muted",
-    border: "border-line-strong",
-    badge: "text-muted",
-    Icon: Users,
+    accent: "bg-subtle",
+    border: "border-edge",
+    badge: "text-subtle",
+    Icon: UsersIcon,
   },
   milestone: {
     label: "Gate",
-    accent: "bg-thermal",
-    border: "border-thermal/60",
-    badge: "text-thermal",
-    Icon: Flag,
+    accent: "bg-red",
+    border: "border-red",
+    badge: "text-red",
+    Icon: FlagIcon,
   },
 };
 
 const EDGE_STYLE: Record<OpEdgeKind, { stroke: string; dash?: string; label: string }> = {
-  work: { stroke: "#aaa498", label: "Work flow" },
-  money: { stroke: "#34b36c", label: "Money flow" },
-  depends: { stroke: "#f4c21b", dash: "6 5", label: "Depends on" },
+  work: { stroke: "var(--subtle)", label: "Work flow" },
+  money: { stroke: "var(--stamp)", label: "Money flow" },
+  depends: { stroke: "var(--carbon)", dash: "6 5", label: "Depends on" },
 };
 
 function bezierPath(x1: number, y1: number, x2: number, y2: number) {
@@ -364,12 +347,12 @@ export default function OperationsCanvas({
     <div
       className={
         isFullscreen
-          ? "fixed inset-0 z-[70] flex flex-col gap-3 bg-ink p-4 md:p-5"
+          ? "fixed inset-0 z-[70] flex flex-col gap-3 bg-desk p-4 md:p-5"
           : "space-y-4"
       }
     >
       {/* Top Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border border-line bg-ink-2/80 px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-paper bg-sheet px-4 py-3">
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="mr-2 t-label text-subtle">Add node:</span>
           {(Object.keys(KIND_META) as OpNodeKind[]).map((kind) => {
@@ -379,50 +362,50 @@ export default function OperationsCanvas({
                 key={kind}
                 type="button"
                 onClick={() => addNode(kind)}
-                className="inline-flex min-h-9 items-center gap-1.5 border border-line-strong bg-ink px-2.5 t-label text-fg transition-colors hover:border-momo hover:text-momo"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-control border border-edge bg-sheet px-2.5 t-label text-ink transition-colors hover:border-carbon hover:text-carbon"
               >
-                <Plus className="h-3 w-3" aria-hidden="true" />
-                <Icon className="h-3 w-3" aria-hidden="true" />
+                <PlusIcon className="h-4 w-4" aria-hidden="true" />
+                <Icon className="h-4 w-4" aria-hidden="true" />
                 {label}
               </button>
             );
           })}
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => zoomBy(0.85)}
             aria-label="Zoom out"
-            className="flex h-9 w-9 items-center justify-center border border-line-strong bg-ink text-fg hover:border-momo hover:text-momo"
+            className="flex h-9 w-9 items-center justify-center rounded-control border border-edge bg-sheet text-ink hover:border-carbon hover:text-carbon"
           >
-            <ZoomOut className="h-4 w-4" aria-hidden="true" />
+            <MagnifyingGlassMinusIcon className="h-4 w-4" aria-hidden="true" />
           </button>
-          <span className="min-w-14 text-center font-mono text-[12px] text-fg">{Math.round(view.zoom * 100)}%</span>
+          <span className="min-w-14 text-center t-small tabular-nums text-ink">{Math.round(view.zoom * 100)}%</span>
           <button
             type="button"
             onClick={() => zoomBy(1.18)}
             aria-label="Zoom in"
-            className="flex h-9 w-9 items-center justify-center border border-line-strong bg-ink text-fg hover:border-momo hover:text-momo"
+            className="flex h-9 w-9 items-center justify-center rounded-control border border-edge bg-sheet text-ink hover:border-carbon hover:text-carbon"
           >
-            <ZoomIn className="h-4 w-4" aria-hidden="true" />
+            <MagnifyingGlassPlusIcon className="h-4 w-4" aria-hidden="true" />
           </button>
           <button
             type="button"
             onClick={fitView}
             title="Fit all nodes in view"
-            className="inline-flex h-9 items-center gap-1.5 border border-line-strong bg-ink px-2.5 t-label text-fg hover:border-momo hover:text-momo"
+            className="inline-flex h-9 items-center gap-1.5 rounded-control border border-edge bg-sheet px-2.5 t-label text-ink hover:border-carbon hover:text-carbon"
           >
-            <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowsOutIcon className="h-4 w-4" aria-hidden="true" />
             Fit
           </button>
           <button
             type="button"
             onClick={autoLayout}
             title="Auto-arrange nodes into a clean grid"
-            className="inline-flex h-9 items-center gap-1.5 border border-line-strong bg-ink px-2.5 t-label text-fg hover:border-momo hover:text-momo"
+            className="inline-flex h-9 items-center gap-1.5 rounded-control border border-edge bg-sheet px-2.5 t-label text-ink hover:border-carbon hover:text-carbon"
           >
-            <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+            <GridFourIcon className="h-4 w-4" aria-hidden="true" />
             Arrange
           </button>
           <button
@@ -430,20 +413,20 @@ export default function OperationsCanvas({
             onClick={() => setIsFullscreen((f) => !f)}
             aria-pressed={isFullscreen}
             title={isFullscreen ? "Exit fullscreen (Esc)" : "Open canvas in fullscreen"}
-            className={`inline-flex h-9 items-center gap-1.5 border px-2.5 t-label transition-colors ${
+            className={`inline-flex h-9 items-center gap-1.5 rounded-control border px-2.5 t-label transition-colors ${
               isFullscreen
-                ? "border-momo bg-momo/15 text-momo"
-                : "border-line-strong bg-ink text-fg hover:border-momo hover:text-momo"
+                ? "border-carbon bg-copy text-carbon"
+                : "border-edge bg-sheet text-ink hover:border-carbon hover:text-carbon"
             }`}
           >
             {isFullscreen ? (
               <>
-                <Minimize className="h-3.5 w-3.5" aria-hidden="true" />
+                <CornersInIcon className="h-4 w-4" aria-hidden="true" />
                 Exit
               </>
             ) : (
               <>
-                <Maximize className="h-3.5 w-3.5" aria-hidden="true" />
+                <CornersOutIcon className="h-4 w-4" aria-hidden="true" />
                 Fullscreen
               </>
             )}
@@ -454,10 +437,10 @@ export default function OperationsCanvas({
       {connectFromId && (
         <div
           role="status"
-          className="flex items-center justify-between border border-momo/60 bg-momo/10 px-4 py-2 text-[13px] text-momo"
+          className="flex items-center justify-between rounded-paper bg-copy px-4 py-2 text-[14px]"
         >
           <span>
-            Connecting from <strong>{nodeMap.get(connectFromId)?.title}</strong> — click any target node to link (or
+            Connecting from <strong>{nodeMap.get(connectFromId)?.title}</strong>. Click any target node to link (or
             press Esc to cancel).
           </span>
           <button type="button" onClick={() => setConnectFromId(null)} className="t-label underline">
@@ -471,18 +454,18 @@ export default function OperationsCanvas({
         {/* Interactive Canvas */}
         <div
           ref={containerRef}
-          data-lenis-prevent
+         
           onWheel={handleWheel}
           onPointerDown={handleCanvasPointerDown}
           onPointerMove={handleCanvasPointerMove}
           onPointerUp={handleCanvasPointerUp}
-          className={`relative overflow-hidden border border-line bg-ink select-none touch-none ${
+          className={`relative overflow-hidden rounded-paper bg-desk select-none touch-none ${
             isFullscreen ? "h-full min-h-[420px]" : "h-[620px]"
           } ${
             isPanning ? "cursor-grabbing" : connectFromId ? "cursor-crosshair" : "cursor-grab"
           }`}
           style={{
-            backgroundImage: "radial-gradient(rgba(170,164,152,0.22) 1px, transparent 1px)",
+            backgroundImage: "radial-gradient(var(--line) 1.2px, transparent 1.2px)",
             backgroundSize: `${GRID * view.zoom}px ${GRID * view.zoom}px`,
             backgroundPosition: `${view.x}px ${view.y}px`,
           }}
@@ -547,7 +530,7 @@ export default function OperationsCanvas({
                     <path
                       d={d}
                       fill="none"
-                      stroke={isSel ? "#f4c21b" : style.stroke}
+                      stroke={isSel ? "var(--carbon)" : style.stroke}
                       strokeWidth={isSel ? 3 : 2}
                       strokeDasharray={style.dash}
                       markerEnd={`url(#arrow-${edge.kind})`}
@@ -567,15 +550,15 @@ export default function OperationsCanvas({
                           width={edge.label.length * 7.2 + 20}
                           height={22}
                           rx={2}
-                          fill="#161410"
-                          stroke={isSel ? "#f4c21b" : "#423d35"}
+                          fill="var(--sheet)"
+                          stroke={isSel ? "var(--carbon)" : "var(--edge)"}
                         />
                         <text
                           textAnchor="middle"
                           dominantBaseline="central"
-                          fill="#f0ebe1"
-                          fontSize="10"
-                          fontFamily="var(--font-mono)"
+                          fill="var(--ink)"
+                          fontSize="12"
+                          fontFamily="var(--font-atkinson)"
                         >
                           {edge.label}
                         </text>
@@ -595,7 +578,7 @@ export default function OperationsCanvas({
                     pointerWorld.y
                   )}
                   fill="none"
-                  stroke="#f4c21b"
+                  stroke="var(--carbon)"
                   strokeWidth={2}
                   strokeDasharray="5 4"
                 />
@@ -611,9 +594,9 @@ export default function OperationsCanvas({
               const keyCount = linkedStats.keys.get(node.id) ?? 0;
               const statusDot =
                 node.status === "active"
-                  ? "bg-ok"
+                  ? "bg-stamp"
                   : node.status === "blocked"
-                    ? "bg-thermal"
+                    ? "bg-red"
                     : "bg-subtle";
 
               return (
@@ -625,9 +608,9 @@ export default function OperationsCanvas({
                     width: NODE_W,
                     minHeight: NODE_H,
                   }}
-                  className={`absolute top-0 left-0 border bg-ink-2 shadow-lg transition-shadow ${
-                    isSel ? "border-momo ring-1 ring-momo" : meta.border
-                  } ${connectFromId && connectFromId !== node.id ? "hover:border-momo hover:ring-2 hover:ring-momo/60" : ""}`}
+                  className={`absolute top-0 left-0 rounded-paper border bg-sheet ${
+                    isSel ? "border-carbon ring-1 ring-carbon" : meta.border
+                  } ${connectFromId && connectFromId !== node.id ? "hover:border-carbon hover:ring-2 hover:ring-carbon/60" : ""}`}
                 >
                   {/* Top color strip */}
                   <div className={`h-1 w-full ${meta.accent}`} />
@@ -635,7 +618,7 @@ export default function OperationsCanvas({
                   <div className="p-3">
                     <div className="flex items-center justify-between gap-2">
                       <span className={`inline-flex items-center gap-1.5 t-label ${meta.badge}`}>
-                        <Icon className="h-3 w-3" aria-hidden="true" />
+                        <Icon className="h-4 w-4" aria-hidden="true" />
                         {meta.label}
                       </span>
                       <span
@@ -644,21 +627,21 @@ export default function OperationsCanvas({
                       />
                     </div>
 
-                    <p className="mt-1.5 truncate text-[14px] font-medium text-fg">{node.title}</p>
+                    <p className="mt-1.5 truncate text-[14px] font-medium text-ink">{node.title}</p>
 
-                    <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t border-line pt-2 font-mono text-[10px] text-subtle">
+                    <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t border-line pt-2 t-small tabular-nums text-subtle">
                       {node.monthlyCost > 0 && (
-                        <span className="text-momo">{formatMoney(node.monthlyCost, venture.currency)}/mo</span>
+                        <span className="text-carbon">{formatMoney(node.monthlyCost, venture.currency)}/mo</span>
                       )}
                       {taskCount > 0 && (
-                        <span className="inline-flex items-center gap-1 text-fg">
-                          <ListChecks className="h-3 w-3" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1 text-ink">
+                          <ListChecksIcon className="h-4 w-4" aria-hidden="true" />
                           {taskCount}
                         </span>
                       )}
                       {keyCount > 0 && (
-                        <span className="inline-flex items-center gap-1 text-thermal">
-                          <KeyRound className="h-3 w-3" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1 text-red">
+                          <KeyIcon className="h-4 w-4" aria-hidden="true" />
                           {keyCount}
                         </span>
                       )}
@@ -678,9 +661,9 @@ export default function OperationsCanvas({
                       setConnectFromId(node.id);
                       setPointerWorld({ x: node.x + NODE_W + 40, y: node.y + NODE_H / 2 });
                     }}
-                    className="absolute top-1/2 -right-3 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full border border-line-strong bg-ink text-muted transition-colors hover:border-momo hover:bg-momo hover:text-ink"
+                    className="absolute top-1/2 -right-3 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full rounded-control border border-edge bg-sheet text-subtle transition-colors hover:border-carbon hover:bg-carbon hover:text-on-carbon"
                   >
-                    <Link2 className="h-3 w-3" aria-hidden="true" />
+                    <LinkSimpleIcon className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
               );
@@ -690,7 +673,7 @@ export default function OperationsCanvas({
           {/* Mini-map (bottom-right) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-3 bottom-3 h-24 w-36 overflow-hidden border border-line-strong bg-ink-2/90 p-1.5"
+            className="pointer-events-none absolute right-3 bottom-3 h-24 w-36 overflow-hidden rounded-control border border-edge bg-sheet p-1.5"
           >
             <svg viewBox={`${miniBounds.minX} ${miniBounds.minY} ${miniBounds.width} ${miniBounds.height}`} className="h-full w-full">
               {venture.nodes.map((n) => (
@@ -700,31 +683,31 @@ export default function OperationsCanvas({
                   y={n.y}
                   width={NODE_W}
                   height={NODE_H}
-                  fill={selectedNodeId === n.id ? "#f4c21b" : "#423d35"}
+                  fill={selectedNodeId === n.id ? "var(--carbon)" : "var(--edge)"}
                 />
               ))}
             </svg>
           </div>
 
           {/* Controls hint (bottom-left) */}
-          <div className="pointer-events-none absolute bottom-3 left-3 hidden border border-line bg-ink-2/90 px-3 py-1.5 t-label text-subtle sm:block">
-            Scroll: Zoom · Drag empty: Pan · Drag node: Move · Click <span className="text-momo">link</span> port: Connect
+          <div className="pointer-events-none absolute bottom-3 left-3 hidden rounded-paper bg-sheet px-3 py-1.5 t-label text-subtle sm:block">
+            Scroll: Zoom · Drag empty: Pan · Drag node: Move · Click <span className="text-carbon">link</span> port: Connect
           </div>
         </div>
 
         {/* Right-hand Inspector */}
-        <aside className={`border border-line bg-ink-2/70 p-5 ${isFullscreen ? "overflow-y-auto" : ""}`}>
+        <aside className={`rounded-paper bg-sheet p-5 ${isFullscreen ? "overflow-y-auto" : ""}`}>
           {selectedNode ? (
             <div className="space-y-4">
               <div className="flex items-center justify-between border-b border-line pb-3">
-                <h2 className="t-label text-momo">Node Inspector</h2>
+                <h2 className="t-display text-[22px] leading-none">Node</h2>
                 <button
                   type="button"
                   onClick={deleteSelectedNode}
                   aria-label="Delete node"
-                  className="inline-flex items-center gap-1 t-label text-thermal hover:underline"
+                  className="inline-flex items-center gap-1 t-label text-red hover:underline"
                 >
-                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <TrashIcon className="h-4 w-4" aria-hidden="true" />
                   Delete
                 </button>
               </div>
@@ -789,7 +772,7 @@ export default function OperationsCanvas({
                   step="any"
                   value={selectedNode.monthlyCost}
                   onChange={(e) => updateSelectedNode({ monthlyCost: Math.max(0, Number(e.target.value) || 0) })}
-                  className={`${input} mt-1.5 font-mono`}
+                  className={`${input} mt-1.5 tabular-nums`}
                 />
               </div>
 
@@ -825,7 +808,7 @@ export default function OperationsCanvas({
                     .filter((n) => n.id !== selectedNode.id)
                     .map((n) => (
                       <option key={n.id} value={n.id}>
-                        → {n.title}
+                        {n.title}
                       </option>
                     ))}
                 </select>
@@ -834,20 +817,20 @@ export default function OperationsCanvas({
           ) : selectedEdge ? (
             <div className="space-y-4">
               <div className="flex items-center justify-between border-b border-line pb-3">
-                <h2 className="t-label text-momo">Flow Inspector</h2>
+                <h2 className="t-display text-[22px] leading-none">Flow</h2>
                 <button
                   type="button"
                   onClick={deleteSelectedEdge}
-                  className="inline-flex items-center gap-1 t-label text-thermal hover:underline"
+                  className="inline-flex items-center gap-1 t-label text-red hover:underline"
                 >
-                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <TrashIcon className="h-4 w-4" aria-hidden="true" />
                   Remove
                 </button>
               </div>
 
-              <p className="text-[13px] text-muted">
-                <strong className="text-fg">{nodeMap.get(selectedEdge.from)?.title}</strong> →{" "}
-                <strong className="text-fg">{nodeMap.get(selectedEdge.to)?.title}</strong>
+              <p className="text-[14px] text-subtle">
+                <strong className="text-ink">{nodeMap.get(selectedEdge.from)?.title}</strong> to{" "}
+                <strong className="text-ink">{nodeMap.get(selectedEdge.to)?.title}</strong>
               </p>
 
               <div>
@@ -882,25 +865,25 @@ export default function OperationsCanvas({
             </div>
           ) : (
             <div className="space-y-4">
-              <h2 className="border-b border-line pb-3 t-label text-subtle">Canvas Guide</h2>
-              <p className="text-[14px] leading-relaxed text-muted">
+              <h2 className="border-b border-line pb-3 t-label text-subtle">Using the canvas</h2>
+              <p className="text-[14px] leading-relaxed text-subtle">
                 Click any node or connection cable to inspect and edit it. Use this canvas to design how your business
                 operates end-to-end.
               </p>
-              <div className="space-y-2 border-t border-line pt-3 text-[13px] text-muted">
-                <p className="t-label text-subtle">Flow Legend</p>
+              <div className="space-y-2 border-t border-line pt-3 text-[14px] text-subtle">
+                <p className="t-small text-subtle">Flow legend</p>
                 <p className="flex items-center gap-2">
-                  <span className="inline-block h-0.5 w-6 bg-muted" /> Work / Data handoff
+                  <span className="inline-block h-0.5 w-6 bg-subtle" /> Work / Data handoff
                 </p>
                 <p className="flex items-center gap-2">
-                  <span className="inline-block h-0.5 w-6 bg-ok" /> Money flow
+                  <span className="inline-block h-0.5 w-6 bg-stamp" /> Money flow
                 </p>
                 <p className="flex items-center gap-2">
-                  <span className="inline-block h-0.5 w-6 border-t-2 border-dashed border-momo" /> Dependency
+                  <span className="inline-block h-0.5 w-6 border-t-2 border-dashed border-carbon" /> Dependency
                 </p>
               </div>
               <button type="button" onClick={fitView} className={`${btn} w-full`}>
-                <Maximize2 className="h-4 w-4" aria-hidden="true" />
+                <ArrowsOutIcon className="h-4 w-4" aria-hidden="true" />
                 Fit diagram to screen
               </button>
             </div>

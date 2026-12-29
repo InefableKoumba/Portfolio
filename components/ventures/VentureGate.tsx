@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { Eye, EyeOff, Lock } from "lucide-react";
+import { EyeIcon, EyeSlashIcon } from "@phosphor-icons/react";
 import { ventureSignInAction, type VentureActionResult } from "@/lib/ventures/actions";
 import { btnPrimary, input } from "@/components/plan/ui";
 
@@ -10,22 +10,18 @@ export default function VentureGate({ lang, authConfigured }: { lang: string; au
   const [show, setShow] = useState(false);
 
   return (
-    <main className="mx-auto max-w-[560px] px-5 py-20 md:px-10 md:py-28">
-      <div className="border border-line bg-ink-2/80 p-7 md:p-9">
-        <div className="flex items-center gap-3 t-label text-momo">
-          <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Private workspace</span>
-        </div>
-        <h1 className="t-display mt-4 text-[clamp(36px,5vw,56px)] text-fg">
-          Venture <span className="t-em text-momo">Terminal</span>
+    <div className="mx-auto max-w-[560px] px-5 py-20 md:px-10 md:py-28">
+      <div className="rounded-paper bg-sheet p-7 md:p-9">
+        <h1 className="t-display text-[clamp(40px,5vw,56px)]">
+          Venture studio
         </h1>
-        <p className="mt-3 text-[15px] leading-relaxed text-muted">
-          Single-operator business studio. Sign in with your owner passphrase to access your projects, operating
+        <p className="mt-3 text-[15px] leading-relaxed text-subtle">
+          This workspace is private. Sign in with your owner passphrase to access your projects, operating
           diagrams, missing keys, and financial models.
         </p>
 
         {!authConfigured ? (
-          <p role="alert" className="mt-6 border border-thermal/50 bg-thermal/10 px-4 py-3 text-[14px] text-thermal">
+          <p role="alert" className="mt-6 rounded-paper border border-red bg-red/10 px-4 py-3 text-[14px] text-red">
             <code>PLAN_OWNER_SECRET</code> is not configured in this environment. Set it in your deployment settings to
             unlock sign-in.
           </p>
@@ -51,23 +47,23 @@ export default function VentureGate({ lang, authConfigured }: { lang: string; au
                   onClick={() => setShow((s) => !s)}
                   aria-pressed={show}
                   aria-label={show ? "Hide passphrase" : "Show passphrase"}
-                  className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted transition-colors hover:text-fg"
+                  className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-subtle transition-colors hover:text-ink"
                 >
-                  {show ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
+                  {show ? <EyeSlashIcon className="h-4 w-4" aria-hidden="true" /> : <EyeIcon className="h-4 w-4" aria-hidden="true" />}
                 </button>
               </div>
             </div>
             {state.error && (
-              <p role="alert" className="text-[14px] text-thermal">
+              <p role="alert" className="text-[14px] text-red">
                 {state.error}
               </p>
             )}
             <button type="submit" disabled={pending} className={`${btnPrimary} w-full`}>
-              {pending ? "Unlocking..." : "Unlock workspace"}
+              {pending ? "Unlocking…" : "Unlock workspace"}
             </button>
           </form>
         )}
       </div>
-    </main>
+    </div>
   );
 }

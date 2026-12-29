@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Calendar, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { CalendarBlankIcon, CaretLeftIcon, CaretRightIcon, XIcon } from "@phosphor-icons/react";
 
 const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 const MONTHS = [
@@ -97,12 +97,12 @@ export default function DatePickerInput({
           type="button"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          className="flex min-h-11 flex-1 items-center justify-between gap-2 border border-line-strong bg-ink px-3 py-2 text-left text-[15px] text-fg transition-colors hover:border-momo focus-visible:border-momo"
+          className="flex min-h-11 flex-1 items-center justify-between gap-2 rounded-control border border-edge bg-sheet px-3 py-2 text-left text-[15px] text-ink transition-colors hover:border-carbon focus-visible:border-carbon"
         >
-          <span className={value ? "font-mono text-[14px] text-fg" : "text-subtle"}>
+          <span className={value ? "tabular-nums text-[14px] text-ink" : "text-subtle"}>
             {value ? formatDisplay(value) : placeholder}
           </span>
-          <Calendar className="h-4 w-4 shrink-0 text-momo" aria-hidden="true" />
+          <CalendarBlankIcon className="h-4 w-4 shrink-0 text-carbon" aria-hidden="true" />
         </button>
 
         {value && (
@@ -110,9 +110,9 @@ export default function DatePickerInput({
             type="button"
             onClick={() => onChange("")}
             aria-label="Clear date"
-            className="flex w-10 items-center justify-center border border-l-0 border-line-strong bg-ink text-subtle transition-colors hover:text-thermal"
+            className="flex w-10 items-center justify-center border border-l-0 border-edge bg-desk text-subtle transition-colors hover:text-red"
           >
-            <X className="h-3.5 w-3.5" aria-hidden="true" />
+            <XIcon className="h-4 w-4" aria-hidden="true" />
           </button>
         )}
       </div>
@@ -121,33 +121,33 @@ export default function DatePickerInput({
         <div
           role="region"
           aria-label="Calendar picker"
-          className="mt-2 border border-line-strong bg-ink-2 p-3 shadow-xl"
+          className="mt-2 rounded-control border border-edge bg-sheet p-3 dialog-shadow"
         >
           <div className="flex items-center justify-between border-b border-line pb-2.5">
             <button
               type="button"
               onClick={() => shiftMonth(-1)}
               aria-label="Previous month"
-              className="flex h-8 w-8 items-center justify-center border border-line bg-ink text-fg hover:border-momo hover:text-momo"
+              className="flex h-8 w-8 items-center justify-center rounded-paper bg-desk text-ink hover:border-carbon hover:text-carbon"
             >
-              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              <CaretLeftIcon className="h-4 w-4" aria-hidden="true" />
             </button>
-            <span className="t-label text-fg">
+            <span className="t-label text-ink">
               {MONTHS[cursor.month]} {cursor.year}
             </span>
             <button
               type="button"
               onClick={() => shiftMonth(1)}
               aria-label="Next month"
-              className="flex h-8 w-8 items-center justify-center border border-line bg-ink text-fg hover:border-momo hover:text-momo"
+              className="flex h-8 w-8 items-center justify-center rounded-paper bg-desk text-ink hover:border-carbon hover:text-carbon"
             >
-              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              <CaretRightIcon className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
           <div className="mt-2.5 grid grid-cols-7 gap-1 text-center">
             {WEEKDAYS.map((w) => (
-              <span key={w} className="py-1 font-mono text-[10px] uppercase text-subtle">
+              <span key={w} className="py-1 t-small tabular-nums text-subtle">
                 {w}
               </span>
             ))}
@@ -164,12 +164,12 @@ export default function DatePickerInput({
                     onChange(cell.iso);
                     setOpen(false);
                   }}
-                  className={`flex h-8 w-full items-center justify-center font-mono text-[12px] transition-colors ${
+                  className={`flex h-8 w-full items-center justify-center t-small tabular-nums transition-colors ${
                     isSelected
-                      ? "bg-momo font-semibold text-ink"
+                      ? "bg-carbon font-semibold text-on-carbon"
                       : isToday
-                        ? "border border-momo/70 text-momo hover:bg-momo/15"
-                        : "text-fg hover:bg-fg/10"
+                        ? "border border-carbon text-carbon hover:bg-copy"
+                        : "text-ink hover:bg-ink/10"
                   }`}
                 >
                   {cell.day}
@@ -186,14 +186,14 @@ export default function DatePickerInput({
                 setCursor({ year: today.year, month: today.month });
                 setOpen(false);
               }}
-              className="t-label text-momo hover:underline"
+              className="t-label text-carbon hover:underline"
             >
               Today
             </button>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="t-label text-subtle hover:text-fg"
+              className="t-label text-subtle hover:text-ink"
             >
               Close
             </button>

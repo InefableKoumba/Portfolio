@@ -1,22 +1,22 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Calendar, ChevronLeft, ChevronRight, GripVertical, Plus, Trash2, X } from "lucide-react";
+import { CalendarBlankIcon, CaretLeftIcon, CaretRightIcon, DotsSixVerticalIcon, PlusIcon, TrashIcon, XIcon } from "@phosphor-icons/react";
 import { makeId } from "@/lib/ventures/metrics";
 import type { TaskPriority, TaskStatus, Venture, VentureTask } from "@/lib/ventures/types";
 import { btn, btnPrimary, input } from "@/components/plan/ui";
 import DatePickerInput from "./DatePickerInput";
 
-const COLUMNS: { status: TaskStatus; label: string; accent: string }[] = [
-  { status: "backlog", label: "Backlog", accent: "text-subtle" },
-  { status: "in_progress", label: "In Progress", accent: "text-momo" },
-  { status: "done", label: "Done", accent: "text-ok" },
+const COLUMNS: { status: TaskStatus; label: string }[] = [
+  { status: "backlog", label: "Backlog" },
+  { status: "in_progress", label: "In progress" },
+  { status: "done", label: "Done" },
 ];
 
 const PRI_CLS: Record<TaskPriority, string> = {
-  high: "border-thermal/60 text-thermal",
-  medium: "border-momo/60 text-momo",
-  low: "border-line-strong text-subtle",
+  high: "border-red text-red",
+  medium: "border-transparent bg-canary text-ink",
+  low: "border-transparent bg-sheet text-subtle",
 };
 
 export default function TasksTab({
@@ -141,7 +141,7 @@ export default function TasksTab({
   return (
     <div className="space-y-5">
       {/* Top Action & Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border border-line bg-ink-2/70 px-4 py-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-paper bg-sheet px-4 py-3.5">
         <div className="flex items-center gap-3">
           <label htmlFor="tasks-node-filter" className="t-label shrink-0 text-subtle">
             Filter by node
@@ -162,7 +162,7 @@ export default function TasksTab({
         </div>
 
         <button type="button" onClick={() => openAddDialog("backlog")} className={btnPrimary}>
-          <Plus className="h-4 w-4" aria-hidden="true" />
+          <PlusIcon className="h-4 w-4" aria-hidden="true" />
           Add task
         </button>
       </div>
@@ -183,28 +183,28 @@ export default function TasksTab({
                 }
               }}
               onDrop={(e) => handleColumnDrop(e, col.status)}
-              className={`flex min-h-[380px] flex-col border transition-colors ${
-                isDropTarget ? "border-momo bg-momo/[0.06]" : "border-line bg-ink-2/60"
+              className={`flex min-h-[380px] flex-col rounded-paper border transition-colors ${
+                isDropTarget ? "border-carbon bg-copy/40" : "border-transparent bg-sheet"
               }`}
             >
               <header className="flex items-center justify-between border-b border-line px-4 py-3">
                 <div className="flex items-center gap-2">
-                  <h2 className={`t-label ${col.accent}`}>{col.label}</h2>
-                  <span className="font-mono text-[12px] text-subtle">{items.length}</span>
+                  <h2 className="t-display text-[24px] leading-none">{col.label}</h2>
+                  <span className="t-small tabular-nums text-subtle">{items.length}</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => openAddDialog(col.status)}
                   aria-label={`Add task to ${col.label}`}
-                  className="flex h-7 w-7 items-center justify-center border border-line text-subtle transition-colors hover:border-momo hover:text-momo"
+                  className="flex h-7 w-7 items-center justify-center rounded-control border border-line text-subtle transition-colors hover:border-carbon hover:text-carbon"
                 >
-                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                  <PlusIcon className="h-4 w-4" aria-hidden="true" />
                 </button>
               </header>
 
               <div className="flex-1 space-y-2.5 p-3.5">
                 {items.length === 0 && (
-                  <p className="border border-dashed border-line py-8 text-center text-[13px] text-subtle">
+                  <p className="rounded-paper border border-dashed border-edge px-4 py-8 text-[14px] text-subtle">
                     Drop a task here or click + to add.
                   </p>
                 )}
@@ -224,49 +224,49 @@ export default function TasksTab({
                         setOverCol(col.status);
                         setOverCardId(t.id);
                       }}
-                      className={`group cursor-grab border bg-ink p-3.5 transition-all active:cursor-grabbing ${
+                      className={`group cursor-grab rounded-paper border bg-desk p-3.5 transition-all active:cursor-grabbing ${
                         isDragging
-                          ? "scale-[0.98] border-momo/60 opacity-45"
+                          ? "scale-[0.98] border-carbon opacity-45"
                           : isOverCard
-                            ? "border-t-2 border-t-momo border-x-line border-b-line"
-                            : "border-line hover:border-line-strong"
+                            ? "border-t-2 border-t-carbon border-x-line border-b-line"
+                            : "border-transparent hover:border-edge"
                       }`}
                     >
                       <div className="flex items-start gap-2">
-                        <GripVertical
+                        <DotsSixVerticalIcon
                           className="mt-0.5 h-4 w-4 shrink-0 text-subtle opacity-60 transition-opacity group-hover:opacity-100"
                           aria-hidden="true"
                         />
                         <div className="min-w-0 flex-1">
                           <p
                             className={`text-[14px] leading-snug ${
-                              t.status === "done" ? "text-subtle line-through" : "text-fg"
+                              t.status === "done" ? "text-subtle line-through" : "text-ink"
                             }`}
                           >
                             {t.title}
                           </p>
-                          {t.notes && <p className="mt-1 line-clamp-2 text-[12px] text-muted">{t.notes}</p>}
+                          {t.notes && <p className="mt-1 line-clamp-2 text-[14px] text-subtle">{t.notes}</p>}
                         </div>
                         <button
                           type="button"
                           aria-label={`Delete task ${t.title}`}
                           onClick={() => requestDeleteTask(t)}
-                          className="shrink-0 text-subtle hover:text-thermal"
+                          className="shrink-0 text-subtle hover:text-red"
                         >
-                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          <TrashIcon className="h-4 w-4" aria-hidden="true" />
                         </button>
                       </div>
 
                       <div className="mt-2.5 flex flex-wrap items-center gap-2 pl-6 t-label">
-                        <span className={`border px-1.5 py-0.5 ${PRI_CLS[t.priority]}`}>{t.priority}</span>
+                        <span className={`rounded-chip border px-1.5 py-0.5 capitalize ${PRI_CLS[t.priority]}`}>{t.priority}</span>
                         {t.dueDate && (
-                          <span className="inline-flex items-center gap-1 text-muted">
-                            <Calendar className="h-3 w-3" aria-hidden="true" />
+                          <span className="inline-flex items-center gap-1 text-subtle">
+                            <CalendarBlankIcon className="h-4 w-4" aria-hidden="true" />
                             {t.dueDate}
                           </span>
                         )}
                         {t.nodeId && nodeTitle(t.nodeId) && (
-                          <span className="border border-line px-1.5 py-0.5 text-subtle">@{nodeTitle(t.nodeId)}</span>
+                          <span className="rounded-chip bg-copy px-1.5 py-0.5 text-ink">{nodeTitle(t.nodeId)}</span>
                         )}
                       </div>
 
@@ -275,9 +275,9 @@ export default function TasksTab({
                           <button
                             type="button"
                             onClick={() => moveTask(t.id, COLUMNS[colIdx - 1].status)}
-                            className="inline-flex items-center gap-1 t-label text-muted hover:text-momo"
+                            className="inline-flex items-center gap-1 t-label text-subtle hover:text-carbon"
                           >
-                            <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                            <CaretLeftIcon className="h-4 w-4" aria-hidden="true" />
                             {COLUMNS[colIdx - 1].label}
                           </button>
                         ) : (
@@ -287,10 +287,10 @@ export default function TasksTab({
                           <button
                             type="button"
                             onClick={() => moveTask(t.id, COLUMNS[colIdx + 1].status)}
-                            className="inline-flex items-center gap-1 t-label text-momo hover:underline"
+                            className="inline-flex items-center gap-1 t-label text-carbon hover:underline"
                           >
                             {COLUMNS[colIdx + 1].label}
-                            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            <CaretRightIcon className="h-4 w-4" aria-hidden="true" />
                           </button>
                         )}
                       </div>
@@ -307,26 +307,26 @@ export default function TasksTab({
       <dialog
         ref={dialogRef}
         aria-labelledby="add-task-dialog-title"
-        className="m-auto w-[min(94vw,520px)] border border-line-strong bg-ink-2 p-0 text-fg shadow-2xl"
+        className="m-auto w-[min(94vw,520px)] rounded-control border border-edge bg-sheet p-0 text-ink dialog-shadow"
       >
         <div className="flex items-center justify-between border-b border-line px-6 py-4">
-          <h1 id="add-task-dialog-title" className="t-display text-2xl text-fg">
-            Add <span className="t-em text-momo">Task</span>
+          <h1 id="add-task-dialog-title" className="t-display text-2xl text-ink">
+            Add task
           </h1>
           <button
             type="button"
             onClick={closeAddDialog}
             aria-label="Close dialog"
-            className="flex h-9 w-9 items-center justify-center border border-line text-muted hover:border-momo hover:text-fg"
+            className="flex h-9 w-9 items-center justify-center rounded-control border border-line text-subtle hover:border-carbon hover:text-ink"
           >
-            <X className="h-4 w-4" aria-hidden="true" />
+            <XIcon className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         <form onSubmit={addTask} className="space-y-4 p-6">
           <div>
             <label htmlFor="dialog-task-title" className="block t-label text-subtle">
-              Task title <span className="text-thermal">*</span>
+              Task title <span className="text-red">*</span>
             </label>
             <input
               id="dialog-task-title"
@@ -352,7 +352,7 @@ export default function TasksTab({
                 className={`${input} mt-1.5`}
               >
                 <option value="backlog">Backlog</option>
-                <option value="in_progress">In Progress</option>
+                <option value="in_progress">In progress</option>
                 <option value="done">Done</option>
               </select>
             </div>
@@ -420,7 +420,7 @@ export default function TasksTab({
               Cancel
             </button>
             <button type="submit" className={btnPrimary}>
-              <Plus className="h-4 w-4" aria-hidden="true" />
+              <PlusIcon className="h-4 w-4" aria-hidden="true" />
               Create task
             </button>
           </div>
@@ -432,24 +432,24 @@ export default function TasksTab({
         ref={deleteDialogRef}
         aria-labelledby="delete-task-dialog-title"
         onCancel={() => setPendingDelete(null)}
-        className="m-auto w-[min(92vw,420px)] border border-line-strong bg-ink-2 p-0 text-fg shadow-2xl"
+        className="m-auto w-[min(92vw,420px)] rounded-control border border-edge bg-sheet p-0 text-ink dialog-shadow"
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
-          <h1 id="delete-task-dialog-title" className="t-display text-2xl text-thermal">
-            Delete Task?
+          <h1 id="delete-task-dialog-title" className="t-display text-2xl text-red">
+            Delete task?
           </h1>
           <button
             type="button"
             onClick={cancelDeleteTask}
             aria-label="Close dialog"
-            className="flex h-8 w-8 items-center justify-center text-muted hover:text-fg"
+            className="flex h-8 w-8 items-center justify-center text-subtle hover:text-ink"
           >
-            <X className="h-4 w-4" aria-hidden="true" />
+            <XIcon className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
         <div className="space-y-5 p-5">
-          <p className="text-[14px] leading-relaxed text-muted">
-            Remove <strong className="text-fg">{pendingDelete?.title}</strong> from this project&apos;s task board?
+          <p className="text-[14px] leading-relaxed text-subtle">
+            Remove <strong className="text-ink">{pendingDelete?.title}</strong> from this project&apos;s task board?
           </p>
           <div className="flex items-center justify-end gap-3">
             <button type="button" autoFocus onClick={cancelDeleteTask} className={btn}>
@@ -458,7 +458,7 @@ export default function TasksTab({
             <button
               type="button"
               onClick={confirmDeleteTask}
-              className="inline-flex min-h-11 items-center justify-center gap-2 bg-thermal px-5 t-label text-ink transition-opacity hover:opacity-90"
+              className="inline-flex min-h-11 items-center justify-center rounded-control gap-2 bg-red px-5 t-label text-on-carbon transition-opacity hover:opacity-90"
             >
               Delete task
             </button>

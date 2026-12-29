@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useMemo, useRef, useState } from "react";
-import { ArrowUpRight, KeyRound, Layers, Plus, Search, TrendingUp, X } from "lucide-react";
+import { KeyIcon, MagnifyingGlassIcon, PlusIcon, StackIcon, TrendUpIcon, XIcon } from "@phosphor-icons/react";
 import { createVentureAction, type VentureActionResult } from "@/lib/ventures/actions";
 import { computeFinances, computeReadiness, formatMoney } from "@/lib/ventures/metrics";
 import type { Currency, Venture, VentureStage } from "@/lib/ventures/types";
@@ -18,11 +18,11 @@ const STAGES: { value: VentureStage | "all"; label: string }[] = [
 ];
 
 const STAGE_STYLE: Record<VentureStage, string> = {
-  idea: "border-line-strong text-muted",
-  validation: "border-momo/60 text-momo",
-  building: "border-fg/50 text-fg",
-  live: "border-ok/70 text-ok",
-  paused: "border-thermal/50 text-thermal",
+  idea: "border-transparent bg-desk text-subtle",
+  validation: "border-transparent bg-canary text-ink",
+  building: "border-transparent bg-copy text-ink",
+  live: "border-stamp text-stamp",
+  paused: "border-red text-red",
 };
 
 export default function VentureHub({ ventures, lang }: { ventures: Venture[]; lang: string }) {
@@ -62,53 +62,44 @@ export default function VentureHub({ ventures, lang }: { ventures: Venture[]; la
   const closeModal = () => dialogRef.current?.close();
 
   return (
-    <main className="mx-auto max-w-[1440px] px-5 py-10 md:px-10 md:py-14">
+    <div className="mx-auto max-w-[1440px] px-4 py-10 md:px-6 md:py-14">
       {/* Header */}
-      <header className="relative overflow-hidden border-b border-line pb-10">
-        <div
-          aria-hidden="true"
-          className="dot-matrix pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]"
-        />
-        <div className="relative flex flex-wrap items-end justify-between gap-6">
+      <header>
+        <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="flex items-center gap-3 t-label text-muted">
-              <span className="text-momo">01</span>
-              <span aria-hidden="true" className="h-px w-10 bg-line-strong" />
-              <span>Solo Venture Operating System</span>
-            </p>
-            <h1 className="t-display mt-4 text-[clamp(34px,4.8vw,64px)] text-fg">
-              Business <span className="t-em text-momo">Studio</span>
+            <h1 className="t-display text-[clamp(40px,6vw,68px)]">
+              Business studio
             </h1>
-            <p className="mt-4 max-w-[680px] text-[16px] leading-relaxed text-muted">
+            <p className="mt-4 max-w-[680px] text-[18px] leading-[1.55]">
               Map how each project operates on a zoomable canvas, track requirements and missing keys, plan execution
               tasks, and model expenses against projected revenues.
             </p>
           </div>
           <button type="button" onClick={openModal} className={btnPrimary}>
-            <Plus className="h-4 w-4" aria-hidden="true" />
+            <PlusIcon className="h-4 w-4" aria-hidden="true" />
             New business project
           </button>
         </div>
 
-        {/* Portfolio KPI Strip */}
-        <dl className="relative mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
-          <div className="border border-line bg-ink-2/80 p-4">
+        {/* One ruled ledger of totals */}
+        <dl className="mt-8 grid-cols-2 md:grid-cols-4 grid gap-px overflow-hidden rounded-paper bg-line">
+          <div className="bg-sheet p-5">
             <dt className="t-label text-subtle">Projects</dt>
-            <dd className="t-display mt-2 text-4xl text-fg">{totals.count}</dd>
+            <dd className="t-display mt-2 text-4xl text-ink">{totals.count}</dd>
           </div>
-          <div className="border border-line bg-ink-2/80 p-4">
-            <dt className="t-label text-subtle">Avg Readiness</dt>
-            <dd className="t-display mt-2 text-4xl text-momo">{Math.round(totals.avgReadiness * 100)}%</dd>
+          <div className="bg-sheet p-5">
+            <dt className="t-label text-subtle">Average readiness</dt>
+            <dd className="t-display mt-2 text-4xl">{Math.round(totals.avgReadiness * 100)}%</dd>
           </div>
-          <div className="border border-line bg-ink-2/80 p-4">
-            <dt className="t-label text-subtle">Launch Blockers</dt>
-            <dd className={`t-display mt-2 text-4xl ${totals.totalBlockers > 0 ? "text-thermal" : "text-ok"}`}>
+          <div className="bg-sheet p-5">
+            <dt className="t-label text-subtle">Launch blockers</dt>
+            <dd className={`t-display mt-2 text-4xl ${totals.totalBlockers > 0 ? "text-red" : "text-stamp"}`}>
               {totals.totalBlockers}
             </dd>
           </div>
-          <div className="border border-line bg-ink-2/80 p-4">
-            <dt className="t-label text-subtle">Open Tasks</dt>
-            <dd className="t-display mt-2 text-4xl text-fg">{totals.openTasks}</dd>
+          <div className="bg-sheet p-5">
+            <dt className="t-label text-subtle">Open tasks</dt>
+            <dd className="t-display mt-2 text-4xl text-ink">{totals.openTasks}</dd>
           </div>
         </dl>
       </header>
@@ -133,7 +124,7 @@ export default function VentureHub({ ventures, lang }: { ventures: Venture[]; la
           </select>
         </div>
         <div className="relative w-full sm:w-72">
-          <Search
+          <MagnifyingGlassIcon
             className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-subtle"
             aria-hidden="true"
           />
@@ -153,18 +144,18 @@ export default function VentureHub({ ventures, lang }: { ventures: Venture[]; la
 
       {/* Venture Dossier Grid */}
       {filtered.length === 0 ? (
-        <div className="mt-10 border border-dashed border-line-strong bg-ink-2/40 px-6 py-16 text-center">
-          <p className="t-display text-3xl text-fg">
+        <div className="mt-10 rounded-paper bg-sheet px-6 py-12">
+          <p className="t-display text-3xl text-ink">
             {ventures.length === 0 ? "No business projects yet" : "No projects match this filter"}
           </p>
-          <p className="mx-auto mt-3 max-w-md text-[15px] text-muted">
+          <p className="mt-3 max-w-[56ch] text-[15px] text-subtle">
             {ventures.length === 0
-              ? "Create your first business project to open the Operations Canvas, Requirements, Missing Keys, Tasks, and Financial Ledger."
+              ? "Create your first business project to open the operations canvas, requirements, missing keys, tasks and financial ledger."
               : "Try another stage or clear your search query."}
           </p>
           {ventures.length === 0 && (
             <button type="button" onClick={openModal} className={`${btnPrimary} mt-6`}>
-              <Plus className="h-4 w-4" aria-hidden="true" />
+              <PlusIcon className="h-4 w-4" aria-hidden="true" />
               Create first project
             </button>
           )}
@@ -175,47 +166,47 @@ export default function VentureHub({ ventures, lang }: { ventures: Venture[]; la
             <Link
               key={venture.id}
               href={`/${lang}/ventures/${venture.id}`}
-              className="group flex flex-col border border-line bg-ink-2/70 transition-colors hover:border-momo"
+              className="group flex flex-col rounded-paper bg-sheet"
             >
               <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
-                <span className={`border px-2 py-0.5 t-label ${STAGE_STYLE[venture.stage]}`}>{venture.stage}</span>
-                <span className="flex items-center gap-1 t-label text-subtle transition-colors group-hover:text-momo">
-                  Open workspace <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className={`rounded-chip border px-2 py-0.5 t-label capitalize ${STAGE_STYLE[venture.stage]}`}>{venture.stage}</span>
+                <span className="flex items-center gap-1 t-label text-subtle transition-colors group-hover:text-carbon">
+                  Open workspace
                 </span>
               </div>
 
               <div className="flex flex-1 flex-col p-5">
-                <h2 className="t-display text-3xl text-fg group-hover:text-momo transition-colors">{venture.name}</h2>
-                <p className="mt-2 line-clamp-2 text-[14px] text-muted">
+                <h2 className="t-display text-[34px] leading-none group-hover:text-carbon">{venture.name}</h2>
+                <p className="mt-2 line-clamp-2 text-[14px] text-subtle">
                   {venture.tagline || "No thesis written yet."}
                 </p>
 
                 <div className="mt-5">
                   <div className="mb-1.5 flex items-center justify-between t-label">
-                    <span className="text-subtle">Launch Readiness</span>
-                    <span className="text-fg">{Math.round(readiness.score * 100)}%</span>
+                    <span className="text-subtle">Launch readiness</span>
+                    <span className="text-ink">{Math.round(readiness.score * 100)}%</span>
                   </div>
                   <ProgressBar
                     pct={readiness.score}
                     label={`${venture.name} readiness`}
-                    tone={readiness.score >= 0.8 ? "ok" : "momo"}
+                    tone={readiness.score >= 0.8 ? "done" : "meter"}
                   />
                 </div>
 
-                <div className="mt-5 grid grid-cols-2 gap-3 border-t border-line pt-4 text-[13px]">
+                <div className="mt-5 grid grid-cols-2 gap-3 border-t border-line pt-4 text-[14px]">
                   <div>
-                    <span className="t-label block text-subtle">Monthly Burn</span>
-                    <span className="mt-0.5 block font-mono text-fg">
+                    <span className="t-label block text-subtle">Monthly burn</span>
+                    <span className="mt-0.5 block tabular-nums text-ink">
                       {formatMoney(finances.monthlyBurn, venture.currency)}
                     </span>
                   </div>
                   <div>
-                    <span className="t-label block text-subtle">Target Rev / mo</span>
+                    <span className="t-label block text-subtle">Target revenue / mo</span>
                     <span
-                      className={`mt-0.5 block font-mono ${
+                      className={`mt-0.5 block tabular-nums ${
                         finances.projectedMonthlyRevenue >= finances.monthlyBurn && finances.projectedMonthlyRevenue > 0
-                          ? "text-ok"
-                          : "text-momo"
+                          ? "text-stamp"
+                          : "text-carbon"
                       }`}
                     >
                       {formatMoney(finances.projectedMonthlyRevenue, venture.currency)}
@@ -225,19 +216,19 @@ export default function VentureHub({ ventures, lang }: { ventures: Venture[]; la
 
                 <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-line pt-3 t-label text-subtle">
                   <span className="inline-flex items-center gap-1.5">
-                    <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                    <StackIcon className="h-4 w-4" aria-hidden="true" />
                     {venture.nodes.length} nodes
                   </span>
                   <span
                     className={`inline-flex items-center gap-1.5 ${
-                      readiness.openBlockers > 0 ? "text-thermal" : "text-ok"
+                      readiness.openBlockers > 0 ? "text-red" : "text-stamp"
                     }`}
                   >
-                    <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
-                    {readiness.openBlockers} blockers
+                    <KeyIcon className="h-4 w-4" aria-hidden="true" />
+                    {readiness.openBlockers} {readiness.openBlockers === 1 ? "blocker" : "blockers"}
                   </span>
                   <span className="ml-auto inline-flex items-center gap-1.5">
-                    <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
+                    <TrendUpIcon className="h-4 w-4" aria-hidden="true" />
                     {readiness.tasksDone}/{readiness.tasksTotal} tasks
                   </span>
                 </div>
@@ -251,19 +242,19 @@ export default function VentureHub({ ventures, lang }: { ventures: Venture[]; la
       <dialog
         ref={dialogRef}
         aria-labelledby="new-venture-title"
-        className="m-auto w-[min(94vw,540px)] border border-line-strong bg-ink-2 p-0 text-fg shadow-2xl"
+        className="m-auto w-[min(94vw,540px)] rounded-control border border-edge bg-sheet p-0 text-ink dialog-shadow"
       >
         <div className="flex items-center justify-between border-b border-line px-6 py-4">
-          <h1 id="new-venture-title" className="t-display text-2xl text-fg">
-            New <span className="t-em text-momo">Project</span>
+          <h1 id="new-venture-title" className="t-display text-2xl text-ink">
+            New project
           </h1>
           <button
             type="button"
             onClick={closeModal}
             aria-label="Close dialog"
-            className="flex h-9 w-9 items-center justify-center border border-line text-muted hover:border-momo hover:text-fg"
+            className="flex h-9 w-9 items-center justify-center rounded-control border border-line text-subtle hover:border-carbon hover:text-ink"
           >
-            <X className="h-4 w-4" aria-hidden="true" />
+            <XIcon className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
@@ -272,7 +263,7 @@ export default function VentureHub({ ventures, lang }: { ventures: Venture[]; la
 
           <div>
             <label htmlFor="new-venture-name" className="block t-label text-subtle">
-              Project name <span className="text-thermal">*</span>
+              Project name <span className="text-red">*</span>
             </label>
             <input
               id="new-venture-name"
@@ -306,9 +297,9 @@ export default function VentureHub({ ventures, lang }: { ventures: Venture[]; la
               {(["XAF", "EUR", "USD"] as Currency[]).map((c, idx) => (
                 <label
                   key={c}
-                  className="flex min-h-11 cursor-pointer items-center justify-center gap-2 border border-line-strong bg-ink px-3 t-label text-fg has-[:checked]:border-momo has-[:checked]:bg-momo/15 has-[:checked]:text-momo"
+                  className="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-control border border-edge bg-sheet px-3 t-label has-[:checked]:border-carbon has-[:checked]:bg-copy"
                 >
-                  <input type="radio" name="currency" value={c} defaultChecked={idx === 0} className="accent-momo" />
+                  <input type="radio" name="currency" value={c} defaultChecked={idx === 0} className="accent-carbon" />
                   {c}
                 </label>
               ))}
@@ -316,7 +307,7 @@ export default function VentureHub({ ventures, lang }: { ventures: Venture[]; la
           </fieldset>
 
           {createState.error && (
-            <p role="alert" className="text-[14px] text-thermal">
+            <p role="alert" className="text-[14px] text-red">
               {createState.error}
             </p>
           )}
@@ -331,6 +322,6 @@ export default function VentureHub({ ventures, lang }: { ventures: Venture[]; la
           </div>
         </form>
       </dialog>
-    </main>
+    </div>
   );
 }

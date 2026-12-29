@@ -54,16 +54,16 @@ export function NoteEditor({ blockId, note }: { blockId: string; note?: Note }) 
           }}
           rows={8}
           maxLength={20000}
-          className={`${input} mt-2 font-mono text-[14px]`}
+          className={`${input} mt-2`}
         />
       </label>
       <div className="mt-3 flex flex-wrap items-center gap-4">
-        <label className="flex items-center gap-2 text-[14px] text-muted">
-          <input type="checkbox" checked={priv} onChange={(e) => setPriv(e.target.checked)} className="h-4 w-4 accent-[var(--color-momo)]" />
+        <label className="flex items-center gap-2 text-[14px] text-subtle">
+          <input type="checkbox" checked={priv} onChange={(e) => setPriv(e.target.checked)} className="h-4 w-4 accent-carbon" />
           Private (only you see it)
         </label>
         <button type="submit" disabled={pending} className={btn}>Save note</button>
-        {saved && !pending && <span className="t-label text-ok" role="status">Saved</span>}
+        {saved && !pending && <span className="t-label text-stamp" role="status">Saved</span>}
       </div>
       <ErrorText error={error} />
     </form>
@@ -105,7 +105,7 @@ export function ReviewForm({ blockId, review, rule }: { blockId: string; review?
       ))}
       <div className="flex items-center gap-4">
         <button type="submit" disabled={pending} className={btn}>Save review</button>
-        {saved && !pending && <span className="t-label text-ok" role="status">Saved</span>}
+        {saved && !pending && <span className="t-label text-stamp" role="status">Saved</span>}
       </div>
       <ErrorText error={error} />
     </form>
@@ -121,7 +121,7 @@ export function ElectiveToggle({ id, active }: { id: string; active: boolean }) 
           type="button"
           disabled={pending}
           onClick={() => confirm("Remove this elective from the schedule?") && run(() => deactivateElective(id))}
-          className="t-label text-subtle hover:text-thermal"
+          className="t-label text-subtle hover:text-red"
         >
           Remove from schedule
         </button>
@@ -161,7 +161,7 @@ export function ElectiveEditor({
       {area("reading", "Reading")}
       {area("projects", "Projects")}
       {area("doneWhen", "Done when")}
-      <p className="text-[13px] text-subtle">Changing the text of an item keeps its tick only if its position stays the same.</p>
+      <p className="text-[14px] text-subtle">Changing the text of an item keeps its tick only if its position stays the same.</p>
       <button type="submit" disabled={pending} className={btn}>Save checklist</button>
       <ErrorText error={error} />
     </form>

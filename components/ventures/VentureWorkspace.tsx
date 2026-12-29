@@ -2,18 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
-import {
-  ArrowLeft,
-  Check,
-  Download,
-  LayoutDashboard,
-  ListChecks,
-  Network,
-  Save,
-  Trash2,
-  Wallet,
-  X,
-} from "lucide-react";
+import { ArrowLeftIcon, CheckIcon, DownloadSimpleIcon, FloppyDiskIcon, ListChecksIcon, SquaresFourIcon, TrashIcon, TreeStructureIcon, WalletIcon, XIcon } from "@phosphor-icons/react";
 import { deleteVentureAction, saveVentureAction } from "@/lib/ventures/actions";
 import type { Venture } from "@/lib/ventures/types";
 import { btn } from "@/components/plan/ui";
@@ -24,11 +13,11 @@ import FinancesTab from "./FinancesTab";
 
 type TabKey = "overview" | "canvas" | "tasks" | "finances";
 
-const TABS: { key: TabKey; label: string; Icon: typeof LayoutDashboard }[] = [
-  { key: "overview", label: "Overview", Icon: LayoutDashboard },
-  { key: "canvas", label: "Operations Canvas", Icon: Network },
-  { key: "tasks", label: "Tasks", Icon: ListChecks },
-  { key: "finances", label: "Finances", Icon: Wallet },
+const TABS: { key: TabKey; label: string; Icon: typeof SquaresFourIcon }[] = [
+  { key: "overview", label: "Overview", Icon: SquaresFourIcon },
+  { key: "canvas", label: "Operations canvas", Icon: TreeStructureIcon },
+  { key: "tasks", label: "Tasks", Icon: ListChecksIcon },
+  { key: "finances", label: "Finances", Icon: WalletIcon },
 ];
 
 export default function VentureWorkspace({ initialVenture, lang }: { initialVenture: Venture; lang: string }) {
@@ -100,20 +89,20 @@ export default function VentureWorkspace({ initialVenture, lang }: { initialVent
   };
 
   return (
-    <main className="mx-auto max-w-[1440px] px-5 py-8 md:px-10 md:py-10">
+    <div className="mx-auto max-w-[1440px] px-4 py-8 md:px-6 md:py-10">
       {/* Top Workspace Header */}
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
         <div className="min-w-0">
           <Link
             href={`/${lang}/ventures`}
-            className="inline-flex items-center gap-1.5 t-label text-subtle transition-colors hover:text-momo"
+            className="inline-flex items-center gap-1.5 t-label text-subtle transition-colors hover:text-carbon"
           >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowLeftIcon className="h-4 w-4" aria-hidden="true" />
             All projects
           </Link>
           <div className="mt-2 flex flex-wrap items-baseline gap-3">
-            <h1 className="t-display text-[clamp(26px,3.4vw,42px)] text-fg">{venture.name}</h1>
-            <span className="border border-momo/50 px-2 py-0.5 t-label text-momo">{venture.stage}</span>
+            <h1 className="t-display text-[clamp(34px,4.5vw,52px)]">{venture.name}</h1>
+            <span className="rounded-chip bg-copy px-2 py-0.5 t-label capitalize">{venture.stage}</span>
           </div>
         </div>
 
@@ -121,13 +110,13 @@ export default function VentureWorkspace({ initialVenture, lang }: { initialVent
           <span role="status" className="mr-1 inline-flex items-center gap-1.5 t-label text-subtle">
             {saveState === "saved" && (
               <>
-                <Check className="h-3.5 w-3.5 text-ok" aria-hidden="true" />
+                <CheckIcon className="h-4 w-4 text-stamp" aria-hidden="true" />
                 Saved
               </>
             )}
-            {saveState === "saving" && <span className="text-momo">Saving...</span>}
-            {saveState === "dirty" && <span className="text-momo">Unsaved changes</span>}
-            {saveState === "error" && <span className="text-thermal">Save failed</span>}
+            {saveState === "saving" && <span className="text-carbon">Saving…</span>}
+            {saveState === "dirty" && <span className="text-carbon">Unsaved changes</span>}
+            {saveState === "error" && <span className="text-red">Save failed</span>}
           </span>
 
           <button
@@ -136,12 +125,12 @@ export default function VentureWorkspace({ initialVenture, lang }: { initialVent
             disabled={saveState === "saving"}
             className={btn}
           >
-            <Save className="h-3.5 w-3.5" aria-hidden="true" />
+            <FloppyDiskIcon className="h-4 w-4" aria-hidden="true" />
             Save
           </button>
 
           <button type="button" onClick={exportJson} className={btn} title="Export project as JSON">
-            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <DownloadSimpleIcon className="h-4 w-4" aria-hidden="true" />
             JSON
           </button>
 
@@ -149,15 +138,15 @@ export default function VentureWorkspace({ initialVenture, lang }: { initialVent
             type="button"
             onClick={() => deleteDialogRef.current?.showModal()}
             aria-label="Delete project"
-            className="inline-flex min-h-11 items-center justify-center border border-line-strong px-3 text-subtle transition-colors hover:border-thermal hover:text-thermal"
+            className="inline-flex min-h-11 items-center justify-center rounded-control border border-edge px-3 text-subtle transition-colors hover:border-red hover:text-red"
           >
-            <Trash2 className="h-4 w-4" aria-hidden="true" />
+            <TrashIcon className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       </header>
 
       {errorMsg && (
-        <p role="alert" className="mt-4 border border-thermal/50 bg-thermal/10 px-4 py-2.5 text-[14px] text-thermal">
+        <p role="alert" className="mt-4 rounded-paper border border-red bg-red/10 px-4 py-2.5 text-[14px] text-red">
           {errorMsg}
         </p>
       )}
@@ -177,11 +166,11 @@ export default function VentureWorkspace({ initialVenture, lang }: { initialVent
               role="tab"
               aria-selected={active}
               onClick={() => setTab(key)}
-              className={`inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-3.5 t-label transition-colors ${
-                active ? "border-momo text-fg" : "border-transparent text-muted hover:text-fg"
+              className={`inline-flex shrink-0 items-center gap-2 border-b-[3px] px-4 py-3.5 t-label transition-colors ${
+                active ? "border-carbon text-ink" : "border-transparent text-subtle hover:text-ink"
               }`}
             >
-              <Icon className={`h-3.5 w-3.5 ${active ? "text-momo" : "text-subtle"}`} aria-hidden="true" />
+              <Icon className={`h-4 w-4 ${active ? "text-carbon" : "text-subtle"}`} aria-hidden="true" />
               {label}
             </button>
           );
@@ -200,24 +189,24 @@ export default function VentureWorkspace({ initialVenture, lang }: { initialVent
       <dialog
         ref={deleteDialogRef}
         aria-labelledby="delete-venture-title"
-        className="m-auto w-[min(92vw,440px)] border border-line-strong bg-ink-2 p-0 text-fg shadow-2xl"
+        className="m-auto w-[min(92vw,440px)] rounded-control border border-edge bg-sheet p-0 text-ink dialog-shadow"
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
-          <h1 id="delete-venture-title" className="t-display text-2xl text-thermal">
-            Delete Project?
+          <h1 id="delete-venture-title" className="t-display text-2xl text-red">
+            Delete project?
           </h1>
           <button
             type="button"
             onClick={() => deleteDialogRef.current?.close()}
             aria-label="Close dialog"
-            className="flex h-8 w-8 items-center justify-center text-muted hover:text-fg"
+            className="flex h-8 w-8 items-center justify-center text-subtle hover:text-ink"
           >
-            <X className="h-4 w-4" aria-hidden="true" />
+            <XIcon className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
         <div className="space-y-5 p-5">
-          <p className="text-[14px] leading-relaxed text-muted">
-            Permanently delete <strong className="text-fg">{venture.name}</strong>, including its operations canvas,
+          <p className="text-[14px] leading-relaxed text-subtle">
+            Permanently delete <strong className="text-ink">{venture.name}</strong>, including its operations canvas,
             requirements, missing keys, tasks, and financial projections? This cannot be undone.
           </p>
           <div className="flex items-center justify-end gap-3">
@@ -228,13 +217,13 @@ export default function VentureWorkspace({ initialVenture, lang }: { initialVent
               type="button"
               disabled={deleting}
               onClick={confirmDelete}
-              className="inline-flex min-h-11 items-center justify-center gap-2 bg-thermal px-5 t-label text-ink transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="inline-flex min-h-11 items-center justify-center rounded-control gap-2 bg-red px-5 t-label text-on-carbon transition-opacity hover:opacity-90 disabled:opacity-50"
             >
-              {deleting ? "Deleting..." : "Delete permanently"}
+              {deleting ? "Deleting…" : "Delete permanently"}
             </button>
           </div>
         </div>
       </dialog>
-    </main>
+    </div>
   );
 }

@@ -13,8 +13,8 @@ function inline(text: string, key: string): ReactNode[] {
     if (m.index > last) out.push(text.slice(last, m.index));
     const k = `${key}-${i++}`;
     const t = m[0];
-    if (m[1]) out.push(<code key={k} className="bg-ink-3 px-1 font-mono text-[0.9em]">{t.slice(1, -1)}</code>);
-    else if (m[2]) out.push(<strong key={k} className="font-semibold text-fg">{t.slice(2, -2)}</strong>);
+    if (m[1]) out.push(<code key={k} className="bg-copy px-1 font-mono text-[0.9em]">{t.slice(1, -1)}</code>);
+    else if (m[2]) out.push(<strong key={k} className="font-semibold text-ink">{t.slice(2, -2)}</strong>);
     else if (m[3]) out.push(<em key={k}>{t.slice(1, -1)}</em>);
     else if (m[4]) {
       const label = t.slice(1, t.indexOf("]("));
@@ -44,7 +44,7 @@ export default function Markdown({ source }: { source: string }) {
       while (i < lines.length && !lines[i].startsWith("```")) code.push(lines[i++]);
       i++;
       blocks.push(
-        <pre key={key} className="overflow-x-auto border border-line bg-ink p-3 font-mono text-[13px] leading-relaxed">
+        <pre key={key} className="overflow-x-auto rounded-paper bg-desk p-3 t-small tabular-nums leading-relaxed">
           <code>{code.join("\n")}</code>
         </pre>
       );
@@ -52,7 +52,7 @@ export default function Markdown({ source }: { source: string }) {
     }
     const h = /^(#{1,3})\s+(.*)$/.exec(line);
     if (h) {
-      const cls = "t-label mt-2 text-fg";
+      const cls = "t-label mt-2 text-ink";
       blocks.push(<p key={key} className={cls} role="heading" aria-level={h[1].length + 2}>{inline(h[2], key)}</p>);
       i++;
       continue;
@@ -77,5 +77,5 @@ export default function Markdown({ source }: { source: string }) {
     while (i < lines.length && lines[i].trim() && !/^(#{1,3}\s|```|\s*([-*]|\d+\.)\s)/.test(lines[i])) para.push(lines[i++]);
     blocks.push(<p key={key}>{inline(para.join(" "), key)}</p>);
   }
-  return <div className="space-y-3 text-[15px] leading-relaxed text-muted">{blocks}</div>;
+  return <div className="space-y-3 text-[15px] leading-relaxed text-subtle">{blocks}</div>;
 }

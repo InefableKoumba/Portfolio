@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getDictionary, hasLocale, locales } from "../../dictionaries";
+import { hasLocale, locales } from "../../dictionaries";
 import { LEGAL_DATA } from "@/lib/legal-data";
 import LegalContent from "@/components/LegalContent";
 
@@ -69,11 +69,10 @@ export default async function LegalPage({
   if (!hasLocale(lang)) notFound();
 
   const locale = lang as "fr" | "en";
-  const dict = await getDictionary(locale);
 
   return (
     <div id="legal-main">
-      <LegalContent locale={locale} label={dict.legal_ui.label} />
+      <LegalContent locale={locale} />
     </div>
   );
 }

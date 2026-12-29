@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CheckIcon, CircleIcon } from "@phosphor-icons/react";
 import { saveLinks, toggleItem } from "@/lib/plan/actions";
 import { fmtDate } from "@/lib/plan/dates";
 import type { ProjectLinks } from "@/lib/plan/types";
@@ -21,13 +22,13 @@ function Links({ links }: { links?: ProjectLinks }) {
   return (
     <span className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1">
       {links.repo && (
-        <a href={links.repo} target="_blank" rel="noopener noreferrer" className="t-label text-momo hover:underline">
-          Repo ↗
+        <a href={links.repo} target="_blank" rel="noopener noreferrer" className="text-link text-[14px]">
+          Repository
         </a>
       )}
       {links.writeup && (
-        <a href={links.writeup} target="_blank" rel="noopener noreferrer" className="t-label text-momo hover:underline">
-          Write-up ↗
+        <a href={links.writeup} target="_blank" rel="noopener noreferrer" className="text-link text-[14px]">
+          Write-up
         </a>
       )}
     </span>
@@ -56,7 +57,7 @@ function LinkEditor({ item, onClose }: { item: ChecklistItem; onClose: () => voi
       </label>
       <div className="flex gap-2">
         <button type="submit" disabled={pending} className={btn}>Save links</button>
-        <button type="button" onClick={onClose} className="t-label px-3 text-subtle hover:text-fg">Cancel</button>
+        <button type="button" onClick={onClose} className="t-label px-3 text-subtle hover:text-ink">Cancel</button>
       </div>
       <ErrorText error={error} />
     </form>
@@ -78,23 +79,23 @@ function Row({ item, owner }: { item: ChecklistItem; owner: boolean }) {
             disabled={pending}
             onChange={(e) => run(() => toggleItem(item.id, e.target.checked))}
             aria-label={item.text}
-            className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-[var(--color-ok)]"
+            className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-stamp"
           />
         ) : (
-          <span aria-hidden="true" className={`mt-0.5 w-5 shrink-0 text-center ${done ? "text-ok" : "text-subtle"}`}>
-            {done ? "✓" : "○"}
+          <span aria-hidden="true" className={`mt-0.5 w-5 shrink-0 ${done ? "text-stamp" : "text-subtle"}`}>
+            {done ? <CheckIcon size={18} aria-hidden="true" /> : <CircleIcon size={18} aria-hidden="true" />}
           </span>
         )}
         <div className="min-w-0 flex-1">
-          <p className={`text-[15px] leading-relaxed ${done ? "text-muted" : "text-fg"}`}>
+          <p className={`text-[15px] leading-relaxed ${done ? "text-subtle" : "text-ink"}`}>
             {!owner && <span className="sr-only">{done ? "Done: " : "Not done: "}</span>}
             {item.text}
             {item.light && <span className="ml-2 t-label text-subtle">Light reading</span>}
           </p>
-          {done && <p className="t-label mt-1 text-ok">Done {fmtDate(item.doneOn!)}</p>}
+          {done && <p className="t-label mt-1 text-stamp">Done {fmtDate(item.doneOn!)}</p>}
           {item.project && <Links links={item.links} />}
           {item.project && owner && !editing && (
-            <button type="button" onClick={() => setEditing(true)} className="mt-1.5 t-label text-subtle hover:text-fg">
+            <button type="button" onClick={() => setEditing(true)} className="mt-1.5 t-label text-subtle hover:text-ink">
               {item.links?.repo || item.links?.writeup ? "Edit links" : "+ Add GitHub link"}
             </button>
           )}

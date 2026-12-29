@@ -1,50 +1,31 @@
 @import "tailwindcss";
 
 /*
-  "Le Terminal" — design tokens. See DESIGN.md.
-  Base: night ink. Material: thermal paper. Accents: thermal red, Mobile Money yellow, "approved" green.
+  "Le Carnet" design tokens. See DESIGN.md.
+  Flat paper on a desk, written in one blue pen. Colours adapt to day/night through light-dark();
+  the page follows the device unless <meta name="color-scheme"> says otherwise (see ThemeToggle).
 */
-@theme inline {
-  /* Base — adapts automatically to light/dark via light-dark() */
-  --color-ink: light-dark(#f4efe4, #0e0d0b);
-  --color-ink-2: light-dark(#ebe4d5, #161410);
-  --color-ink-3: light-dark(#dfd6c3, #1f1c17);
-  --color-line: light-dark(#d4cbb8, #2c2924);
-  --color-line-strong: light-dark(#b5aa95, #423d35);
-  --color-fg: light-dark(#171512, #f0ebe1);
-  --color-muted: light-dark(#4e4940, #aaa498);
-  --color-subtle: light-dark(#6e675c, #7f796e);
-
-  /* Material: thermal paper */
-  --color-paper: #f2ede2;
-  --color-paper-2: #e6dfd0;
-  --color-paper-ghost: #d3cab7;
-  --color-print: #1b1915;
-  --color-print-soft: #5b564c;
-
-  /* Accents */
-  --color-thermal: light-dark(#c9371c, #e2482c);
-  --color-momo: light-dark(#b88200, #f4c21b);
-  --color-ok: light-dark(#1b8a4b, #34b36c);
-
-  /* Legacy aliases (legal + internal dashboard) */
-  --color-bg: var(--color-ink);
-  --color-surface: var(--color-ink-2);
-  --color-accent: var(--color-momo);
-
-  /* Type: display / serif italic accent / sans body / mono labels */
-  --font-display: var(--font-shoulders), "Arial Narrow", Impact, sans-serif;
-  --font-serif: var(--font-instrument), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-plex-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-jetbrains: var(--font-plex-mono), ui-monospace, monospace;
-
-  --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-stamp: cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
 :root {
   color-scheme: light dark;
+
+  --desk: light-dark(#e8ebf4, #111216);
+  --sheet: light-dark(#ffffff, #181a20);
+  --ink: light-dark(#1b2163, #eceef2);
+  --subtle: light-dark(#565c8c, #a1a6b4);
+  --edge: light-dark(#70769f, #656b7d);
+  --line: light-dark(#d5d9ea, #2a2d36);
+  --carbon: light-dark(#2f35b5, #9ca3ff);
+  --on-carbon: light-dark(#ffffff, #111216);
+  --copy: light-dark(#e1e3fa, #232630);
+  --copy-shadow: light-dark(#c3c7f2, #08090c);
+  --pink: light-dark(#f8c8da, #4a2538);
+  --canary: light-dark(#ffdd55, #463b14);
+  --meter: #ffdd55;
+  --stamp: light-dark(#0b6b4f, #5dd4a8);
+  --red: light-dark(#b42318, #f88e86);
+
+  accent-color: var(--carbon);
+  scrollbar-color: var(--edge) var(--desk);
 }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
@@ -53,317 +34,269 @@
   color-scheme: light;
 }
 
-html {
-  background-color: var(--color-ink);
-  overflow-x: clip;
-  scroll-padding-top: 88px;
+@theme inline {
+  --color-desk: var(--desk);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-subtle: var(--subtle);
+  --color-edge: var(--edge);
+  --color-line: var(--line);
+  --color-carbon: var(--carbon);
+  --color-on-carbon: var(--on-carbon);
+  --color-copy: var(--copy);
+  --color-pink: var(--pink);
+  --color-canary: var(--canary);
+  --color-meter: var(--meter);
+  --color-stamp: var(--stamp);
+  --color-red: var(--red);
+
+  --font-display: var(--font-sofia), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-atkinson), "Noto Sans", sans-serif;
+
+  --radius-paper: 3px;
+  --radius-chip: 4px;
+  --radius-control: 8px;
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
+@layer base {
+  html {
+    background-color: var(--desk);
+    scroll-padding-top: 88px;
+  }
+  body {
+    background-color: var(--desk);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background-color: var(--copy-shadow);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--carbon);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    background-color: rgb(17 18 22 / 0.55);
+  }
 }
 
-body {
-  background-color: var(--color-ink);
-  color: var(--color-fg);
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  overflow-x: clip;
-}
-
-::selection {
-  background-color: var(--color-momo);
-  color: var(--color-ink);
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-momo);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-/* Prevent page scroll chaining behind native modal dialogs */
-dialog:modal {
-  overscroll-behavior: contain;
-}
-dialog::backdrop {
-  overflow: hidden;
-  overscroll-behavior: contain;
-  background-color: rgba(14, 13, 11, 0.78);
-}
-
-/* ---------- Typographic roles ---------- */
-.t-display {
+/* ---------- Type roles ---------- */
+/* Tall, narrow display face. Never below 22px. */
+@utility t-display {
   font-family: var(--font-display);
   font-weight: 800;
-  font-variation-settings: "opsz" 72;
-  text-transform: uppercase;
-  line-height: 0.86;
+  line-height: 0.95;
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
-.t-em {
-  font-family: var(--font-serif);
-  font-style: italic;
+/* Field labels, chips, table heads, buttons. */
+@utility t-label {
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+/* Metadata. Never smaller. */
+@utility t-small {
+  font-size: 14px;
+  line-height: 1.45;
   font-weight: 400;
-  text-transform: none;
-  letter-spacing: -0.02em;
 }
-.t-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.4;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-}
-
-/* ---------- Motif: the tear edge ("la dentelure") ---------- */
-/* A receipt's serrated edge. Used as section edges, ticket edges, dividers and menu edge. */
-.tear-b {
-  --tooth: 14px;
-  -webkit-mask:
-    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
-  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
-}
-.tear-t {
-  --tooth: 14px;
-  -webkit-mask:
-    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
-  mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
-}
-.tear-tb {
-  --tooth: 14px;
-  -webkit-mask:
-    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x,
-    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x;
-  mask:
-    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x,
-    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x;
-}
-/* A standalone serrated rule */
-.tear-rule {
-  height: 8px;
-  background:
-    linear-gradient(135deg, transparent 50%, currentColor 50%) 0 0 / 10px 8px repeat-x,
-    linear-gradient(-135deg, transparent 50%, currentColor 50%) 0 0 / 10px 8px repeat-x;
-  opacity: 0.9;
-}
-/* Perforation: a dotted cut line */
-.perf {
-  background-image: radial-gradient(circle, currentColor 1.4px, transparent 1.6px);
-  background-size: 9px 4px;
-  background-repeat: repeat-x;
-  background-position: left center;
-  height: 4px;
-}
-
-/* ---------- Textures ---------- */
-.paper {
-  background-color: var(--color-paper);
-  color: var(--color-print);
-  background-image:
-    radial-gradient(ellipse at 30% 0%, rgb(255 255 255 / 0.55), transparent 60%),
-    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.018) 0 1px, transparent 1px 3px);
-}
-.ruled {
-  background-image: repeating-linear-gradient(
-    180deg,
-    transparent 0 47px,
-    rgb(27 25 21 / 0.14) 47px 48px
-  );
-}
-.dot-matrix {
-  background-image: radial-gradient(circle, color-mix(in srgb, var(--color-fg) 10%, transparent) 1px, transparent 1.3px);
-  background-size: 6px 6px;
-}
-.lcd {
-  background-color: #a7b394;
-  color: #1f2618;
-  background-image:
-    linear-gradient(rgb(255 255 255 / 0.08), transparent 40%),
-    radial-gradient(circle, rgb(31 38 24 / 0.07) 0.7px, transparent 0.9px);
-  background-size: auto, 3px 3px;
-  box-shadow: inset 0 2px 10px rgb(0 0 0 / 0.35);
-}
-
-/* Film grain over everything */
-.grain {
-  position: fixed;
-  inset: -50%;
-  z-index: 100;
-  pointer-events: none;
-  opacity: 0.07;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  animation: grain 0.9s steps(6) infinite;
-}
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-4%, 3%); }
-  40% { transform: translate(3%, -5%); }
-  60% { transform: translate(-6%, -2%); }
-  80% { transform: translate(5%, 4%); }
-  100% { transform: translate(0, 0); }
-}
-
-/* ---------- Hover fill: thermal sweep ---------- */
-.sweep {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-.sweep::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--sweep, var(--color-momo));
-  transform: translateY(101%);
-  transition: transform 380ms var(--ease-paper);
-}
-.sweep:hover::before,
-.sweep:focus-visible::before,
-.sweep[aria-pressed="true"]::before {
-  transform: translateY(0);
-}
-
-/* Inline text link */
-.text-link {
-  color: inherit;
+@utility text-link {
+  color: var(--carbon);
+  font-weight: 700;
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
   text-underline-offset: 4px;
-  text-decoration-thickness: 1px;
-  transition: text-decoration-color 150ms ease, color 150ms ease;
-}
-.text-link:hover {
-  color: var(--color-momo);
-  text-decoration-color: var(--color-momo);
-}
-
-/* Marquee */
-.marquee-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-}
-
-/* ---------- Custom Select Inputs ("Le Terminal" branded select) ---------- */
-select {
-  appearance: none;
-  -webkit-appearance: none;
-  background-color: var(--color-ink);
-  color: var(--color-fg);
-  border: 1px solid var(--color-line-strong);
-  border-radius: 2px;
-  padding-inline: 0.75rem 2.25rem;
-  padding-block: 0.625rem;
-  font-family: var(--font-sans);
-  font-size: max(0.9375rem, 1em);
-  line-height: 1.4;
-  cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23999080' stroke-width='2.2' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.75rem center;
-  background-size: 14px 14px;
-  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
-}
-
-select:hover {
-  border-color: var(--color-momo);
-}
-
-select:focus-visible {
-  border-color: var(--color-momo);
-  outline: 2px solid var(--color-momo);
-  outline-offset: 2px;
-}
-
-select option {
-  background-color: var(--color-ink-2);
-  color: var(--color-fg);
-}
-
-@supports (appearance: base-select) {
-  select,
-  select::picker(select) {
-    appearance: base-select;
+  &:hover {
+    opacity: 0.8;
   }
+}
 
-  select {
-    background-image: none;
-    padding-inline-end: 0.75rem;
-    align-items: center;
+/* ---------- Signature: ticket ---------- */
+/* The offset shadow is a carbon copy: "there is a full page underneath this slip". */
+@layer components {
+  .ticket {
+    display: flex;
+    flex-direction: column;
+  }
+  .ticket[data-copy] {
+    filter: drop-shadow(0 0 1px var(--line)) drop-shadow(6px 6px 0 var(--copy-shadow));
+  }
+  .ticket-body,
+  .ticket-stub {
+    padding: 18px 20px;
+  }
+  .ticket-body {
+    flex: 1;
+    background: var(--sheet);
+    border-radius: 3px 3px 0 0;
+    mask:
+      radial-gradient(circle 9px at 0 100%, #0000 97%, #000) 0 0 / 51% 100% no-repeat,
+      radial-gradient(circle 9px at 100% 100%, #0000 97%, #000) 100% 0 / 51% 100% no-repeat;
+  }
+  .ticket-stub {
+    display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0.5rem;
+    align-items: center;
+    gap: 12px;
+    background: var(--copy);
+    border-top: 2px dashed var(--ink);
+    border-radius: 0 0 3px 3px;
+    mask:
+      radial-gradient(circle 9px at 0 0, #0000 97%, #000) 0 0 / 51% 100% no-repeat,
+      radial-gradient(circle 9px at 100% 0, #0000 97%, #000) 100% 0 / 51% 100% no-repeat;
+  }
+  .ticket-stub[data-tone="pink"] {
+    background: var(--pink);
   }
 
-  select::picker-icon {
-    color: var(--color-momo);
-    margin-inline-start: auto;
-    transition: transform 180ms var(--ease-paper);
+  /* ---------- Signature: stamp ---------- */
+  .stamp {
+    display: inline-block;
+    padding: 4px 10px;
+    color: var(--stamp);
+    border: 4px double currentColor;
+    border-radius: 6px;
+    transform: rotate(-6deg);
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 22px;
+    line-height: 1.05;
+  }
+  .stamp[data-tone="red"] {
+    color: var(--red);
   }
 
-  select:open::picker-icon {
-    transform: rotate(180deg);
+  /* Printed-bill dotted leader */
+  .ledger-dots {
+    flex: 1 1 auto;
+    min-width: 24px;
+    margin-bottom: 5px;
+    border-bottom: 2px dotted var(--edge);
   }
 
-  select::picker(select) {
-    background-color: var(--color-ink-2);
-    color: var(--color-fg);
-    border: 1px solid var(--color-line-strong);
-    border-radius: 2px;
-    padding: 0.3rem;
-    margin-block-start: 4px;
-    box-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
+  .dialog-shadow {
+    box-shadow: 6px 6px 0 var(--copy-shadow);
   }
+}
 
-  select option {
-    padding: 0.5rem 0.65rem;
-    border-radius: 2px;
-    color: var(--color-fg);
-    background-color: transparent;
+/* ---------- Mobile menu (Popover API, anchored to its button where supported) ---------- */
+@layer components {
+  .mobile-nav-trigger {
+    anchor-name: --mobile-nav;
+  }
+  .mobile-nav-popover {
+    position: fixed;
+    inset: 4.5rem 1rem auto auto;
+    margin: 0;
+    inline-size: min(calc(100dvw - 2rem), 20rem);
+    max-block-size: calc(100dvh - 5.5rem);
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    background: var(--sheet);
+    color: var(--ink);
+    box-shadow: 6px 6px 0 var(--copy-shadow);
+  }
+  @supports (position-area: block-end) {
+    .mobile-nav-popover {
+      position-anchor: --mobile-nav;
+      inset: auto;
+      position-area: block-end span-inline-start;
+      margin-block-start: 0.5rem;
+    }
+  }
+}
+
+/* ---------- Selects ---------- */
+@layer base {
+  select {
+    appearance: none;
+    min-height: 44px;
+    background-color: var(--sheet);
+    color: var(--ink);
+    border: 1.5px solid var(--edge);
+    border-radius: var(--radius-control);
+    padding-inline: 0.75rem 2.25rem;
+    padding-block: 0.5rem;
+    font-size: 16px;
+    line-height: 1.4;
     cursor: pointer;
-    transition: background-color 120ms ease, color 120ms ease;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2370769F' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+  }
+  select option {
+    background-color: var(--sheet);
+    color: var(--ink);
   }
 
-  select option:hover,
-  select option:focus-visible {
-    background-color: color-mix(in srgb, var(--color-momo) 16%, transparent);
-    color: var(--color-fg);
-  }
-
-  select option:checked {
-    background-color: color-mix(in srgb, var(--color-momo) 12%, transparent);
-    color: var(--color-momo);
-    font-weight: 500;
-  }
-
-  select option::checkmark {
-    color: var(--color-momo);
+  @supports (appearance: base-select) {
+    select,
+    select::picker(select) {
+      appearance: base-select;
+    }
+    select {
+      background-image: none;
+      padding-inline-end: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    select::picker-icon {
+      color: var(--subtle);
+      margin-inline-start: auto;
+    }
+    select::picker(select) {
+      background-color: var(--sheet);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-control);
+      padding: 0.3rem;
+      margin-block-start: 4px;
+      box-shadow: 6px 6px 0 var(--copy-shadow);
+    }
+    select option {
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-chip);
+      background-color: transparent;
+    }
+    select option:hover,
+    select option:focus-visible {
+      background-color: var(--desk);
+    }
+    select option:checked {
+      background-color: var(--copy);
+      font-weight: 700;
+    }
+    select option::checkmark {
+      color: var(--carbon);
+    }
   }
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
+@utility no-scrollbar {
   scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grain {
-    animation: none;
-  }
   *,
   *::before,
   *::after {
@@ -373,7 +306,6 @@ select option {
 }
 
 @media print {
-  .grain,
   header[data-shell],
   footer[data-shell] {
     display: none !important;

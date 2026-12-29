@@ -45,7 +45,7 @@ export function Backup({ locale }: { locale: string }) {
             ref={file}
             type="file"
             accept="application/json,.json"
-            className="mt-2 block w-full text-[14px] text-muted file:mr-3 file:border file:border-line-strong file:bg-transparent file:px-3 file:py-2 file:text-fg"
+            className="mt-2 block w-full text-[14px] text-subtle file:mr-3 file:rounded-control file:border-[1.5px] file:border-solid file:border-ink file:bg-transparent file:font-bold file:px-3 file:py-2 file:text-ink"
             onChange={() => setDone(false)}
           />
         </label>
@@ -63,7 +63,7 @@ export function Backup({ locale }: { locale: string }) {
         >
           Import
         </button>
-        {done && <p role="status" className="mt-2 t-label text-ok">Progress restored.</p>}
+        {done && <p role="status" className="mt-2 t-label text-stamp">Progress restored.</p>}
         <ErrorText error={error} />
       </div>
     </div>

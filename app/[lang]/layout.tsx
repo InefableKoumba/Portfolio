@@ -1,36 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Big_Shoulders, Instrument_Serif, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import "../globals.css";
 import { hasLocale, locales } from "./dictionaries";
 import { notFound } from "next/navigation";
 
-const shoulders = Big_Shoulders({
+// Variable on purpose: listing fixed weights here makes `next build` fail intermittently
+// ("next/font/google queries have exactly one entry").
+const sofia = Sofia_Sans_Extra_Condensed({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-shoulders",
+  variable: "--font-sofia",
   display: "swap",
-  axes: ["opsz"],
 });
 
-const instrument = Instrument_Serif({
+const atkinson = Atkinson_Hyperlegible_Next({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-instrument",
+  weight: ["400", "700"],
+  variable: "--font-atkinson",
   display: "swap",
-  weight: "400",
-  style: ["normal", "italic"],
-});
-
-const plexSans = IBM_Plex_Sans({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-plex-sans",
-  display: "swap",
-  weight: ["400", "500", "600"],
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-plex-mono",
-  display: "swap",
-  weight: ["400", "500"],
 });
 
 export async function generateStaticParams() {
@@ -39,8 +25,8 @@ export async function generateStaticParams() {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4efe4" },
-    { media: "(prefers-color-scheme: dark)", color: "#0e0d0b" },
+    { media: "(prefers-color-scheme: light)", color: "#E8EBF4" },
+    { media: "(prefers-color-scheme: dark)", color: "#111216" },
   ],
   colorScheme: "light dark",
 };
@@ -91,7 +77,7 @@ export default async function LangLayout({
   return (
     <html
       lang={lang}
-      className={`${shoulders.variable} ${instrument.variable} ${plexSans.variable} ${plexMono.variable}`}
+      className={`${sofia.variable} ${atkinson.variable}`}
       suppressHydrationWarning
     >
       <head>

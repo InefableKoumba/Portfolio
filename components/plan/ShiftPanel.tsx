@@ -43,12 +43,12 @@ export default function ShiftPanel({ shifts, rule }: { shifts: Shift[]; rule: st
         </button>
       </form>
       {last && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 text-[14px] text-muted">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 text-[14px] text-subtle">
           <span>
             {shifts.length} shift{shifts.length > 1 ? "s" : ""}, {total} week{total > 1 ? "s" : ""} in total. Last: +{last.weeks} on {last.appliedOn}
             {last.reason ? `, “${last.reason}”` : ""}.
           </span>
-          <button type="button" disabled={pending} onClick={() => run(() => undoShift())} className="t-label text-subtle hover:text-thermal">
+          <button type="button" disabled={pending} onClick={() => run(() => undoShift())} className="t-label text-subtle hover:text-red">
             Undo last shift
           </button>
         </div>

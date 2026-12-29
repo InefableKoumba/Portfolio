@@ -1,66 +1,61 @@
 import Link from "next/link";
 import type { Dictionary, Locale } from "@/app/[lang]/dictionaries";
 import { PROFILE } from "@/lib/profile";
-import Barcode from "@/components/ui/Barcode";
+import { wrap } from "@/components/ui/styles";
+import LanguageToggle from "./LanguageToggle";
+import ThemeToggle from "./ThemeToggle";
 
-/** The bottom of the receipt: torn edge, thanks line, itemised links, barcode. */
-export default function Footer({
-  dict,
-  ui,
-  locale,
-}: {
-  dict: Dictionary["footer"];
-  ui: Dictionary["footer_ui"];
-  locale: Locale;
-}) {
-  const rows = [
-    ...PROFILE.socials.map((s) => ({ label: s.label, href: s.href, external: true })),
-    { label: PROFILE.email, href: `mailto:${PROFILE.email}`, external: false },
+export default function Footer({ dict, locale }: { dict: Dictionary; locale: Locale }) {
+  const f = dict.footer;
+  const home = `/${locale}`;
+  const site = [
+    { href: `${home}#work`, label: dict.nav.work },
+    { href: `${home}#about`, label: dict.nav.about },
+    { href: `${home}#skills`, label: dict.nav.skills },
+    { href: `${home}/legal`, label: f.legal },
   ];
 
   return (
-    <footer data-shell className="relative mt-24">
-      <div className="paper tear-t pt-16" style={{ ["--tooth" as string]: "18px" }}>
-        <div className="mx-auto max-w-[1440px] px-5 pb-10 md:px-10">
-          <div className="grid gap-12 md:grid-cols-[1.3fr_1fr] md:items-end">
-            <div>
-              <p className="t-label text-print-soft">{ui.keep}</p>
-              <p className="t-display mt-4 text-[clamp(34px,5.5vw,78px)] text-print">
-                {ui.thanks.split(" ").slice(0, -1).join(" ")}{" "}
-                <span className="t-em text-thermal">{ui.thanks.split(" ").slice(-1)}</span>
-              </p>
-            </div>
-            <ul className="font-mono text-[13px] text-print">
-              {rows.map((r) => (
-                <li key={r.href}>
-                  <a
-                    href={r.href}
-                    {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="group flex items-baseline gap-3 py-1.5"
-                  >
-                    <span className="uppercase tracking-[0.12em] transition-colors group-hover:text-thermal">{r.label}</span>
-                    <span aria-hidden="true" className="perf flex-1 translate-y-[-3px] text-print/40" />
-                    <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
-                      {r.external ? "↗" : "→"}
-                    </span>
-                  </a>
+    <footer data-shell className="border-t border-line bg-desk py-12">
+      <div className={wrap}>
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="space-y-2 lg:col-span-6">
+            <p className="t-display text-[26px]">{PROFILE.name}</p>
+            <p className="max-w-[40ch] t-small text-subtle">{dict.hero.location}</p>
+          </div>
+          <nav aria-label={f.site} className="space-y-2.5 lg:col-span-3">
+            <h2 className="t-label">{f.site}</h2>
+            <ul className="space-y-2 t-small text-subtle">
+              {site.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="hover:text-ink">{l.label}</Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
+          <nav aria-label={f.contact} className="space-y-2.5 lg:col-span-3">
+            <h2 className="t-label">{f.contact}</h2>
+            <ul className="space-y-2 t-small text-subtle">
+              <li>
+                <a href={`mailto:${PROFILE.email}`} className="hover:text-ink">{PROFILE.email}</a>
+              </li>
+              {PROFILE.socials.map((s) => (
+                <li key={s.href}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-ink">{s.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
 
-          <div className="mt-14 h-px bg-print/20" />
-          <div className="mt-6 flex flex-wrap items-end justify-between gap-6 t-label text-print-soft">
-            <Barcode value={`IK-${locale.toUpperCase()}-2026`} height={34} unit={2} className="text-print" />
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-              <span>{dict.copyright}</span>
-              <Link href={`/${locale}/legal`} className="transition-colors hover:text-thermal">
-                {dict.legal}
-              </Link>
-              <a href="#top" className="transition-colors hover:text-thermal">
-                {dict.back_to_top} ↑
-              </a>
-            </div>
+        <div className="mt-10 flex flex-col justify-between gap-4 border-t border-line pt-6 md:flex-row md:items-center">
+          <p className="flex flex-wrap items-center gap-x-5 gap-y-2 t-small text-subtle">
+            <span>{f.copyright}</span>
+            <a href="#top" className="text-link">{f.back_to_top}</a>
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <LanguageToggle locale={locale} label={dict.nav.language} full />
+            <ThemeToggle labels={dict.nav.theme} />
           </div>
         </div>
       </div>

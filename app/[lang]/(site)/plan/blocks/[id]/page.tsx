@@ -11,6 +11,7 @@ import Checklist, { type ChecklistItem } from "@/components/plan/Checklist";
 import Markdown from "@/components/plan/Markdown";
 import { ElectiveEditor, NoteEditor, ReviewForm, StatusSelect } from "@/components/plan/BlockForms";
 import StoreNotice from "../../StoreNotice";
+import { wrap } from "@/components/ui/styles";
 
 type Props = { params: Promise<{ lang: string; id: string }> };
 
@@ -44,19 +45,18 @@ export default async function BlockPage({ params }: Props) {
 
   return (
     <article>
-      <header className="relative overflow-hidden">
-        <div aria-hidden="true" className="dot-matrix absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
-        <div className="relative mx-auto max-w-[1440px] px-5 pt-10 pb-10 md:px-10 md:pt-14">
-          <Link href={`${base}/blocks`} className="group inline-flex items-center gap-2 t-label text-muted hover:text-momo">
-            <span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">←</span> All blocks
+      <header>
+        <div className={`${wrap} py-10`}>
+          <Link href={`${base}/blocks`} className="t-label text-carbon hover:underline">
+            All blocks
           </Link>
-          <p className="mt-8 t-label text-momo">
-            {e.type === "rest" ? "Rest week" : e.type === "elective" ? "Elective" : phase?.title} · Weeks {e.weekStart}–{e.weekEnd}
+          <h1 className="t-display mt-5 text-[clamp(40px,6vw,68px)]">{e.title}</h1>
+          <p className="mt-3 text-[17px] text-subtle">
+            {e.type === "rest" ? "Rest week" : e.type === "elective" ? "Elective" : phase?.title}, weeks {e.weekStart}–{e.weekEnd}
           </p>
-          <h1 className="t-display mt-4 text-[clamp(40px,6.5vw,96px)] text-fg">{e.title}</h1>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <StatusChip status={status} />
-            <span className="text-[15px] text-muted">{fmtRange(e.start, e.end)}</span>
+            <span className="text-[15px] text-subtle">{fmtRange(e.start, e.end)}</span>
             {e.shifted && <span className="text-[14px] text-subtle">Planned {fmtRange(e.plannedStart, e.plannedEnd)}</span>}
             {status === "in_progress" && daysLeft > 0 && <span className="t-label text-subtle">{daysLeft} days left</span>}
           </div>
@@ -75,10 +75,10 @@ export default async function BlockPage({ params }: Props) {
       </header>
       <StoreNotice show={storeError} />
 
-      <div className="mx-auto grid max-w-[1440px] gap-5 px-5 md:px-10 lg:grid-cols-[1.4fr_1fr]">
+      <div className={`${wrap} grid gap-5 lg:grid-cols-[1.4fr_1fr]`}>
         {e.type === "rest" ? (
           <Card label="This week" className="lg:col-span-2">
-            <p className="text-[17px] text-muted">No new material: finish the project, write it up, and review.</p>
+            <p className="text-[17px] text-subtle">No new material: finish the project, write it up, and review.</p>
             <p className="mt-3 text-[15px] text-subtle">{RULES[1]}</p>
           </Card>
         ) : (
@@ -86,7 +86,7 @@ export default async function BlockPage({ params }: Props) {
             <div className="space-y-5">
               {e.type === "elective" && e.pickIf && (
                 <Card label="Pick it if">
-                  <p className="text-muted">{e.pickIf}</p>
+                  <p className="text-subtle">{e.pickIf}</p>
                 </Card>
               )}
               <Card label="Reading">
@@ -106,7 +106,7 @@ export default async function BlockPage({ params }: Props) {
             </div>
 
             <div className="space-y-5">
-              <Card label="Notes" aside={note?.private ? <span className="text-thermal">Private</span> : undefined}>
+              <Card label="Notes" aside={note?.private ? <span className="text-red">Private</span> : undefined}>
                 {owner ? (
                   <NoteEditor blockId={e.id} note={note} />
                 ) : note ? (
@@ -132,7 +132,7 @@ export default async function BlockPage({ params }: Props) {
                         {([["What did I finish?", review.finished], ["What slipped?", review.slipped], ["What changes next?", review.changes]] as const).map(([q, a]) => (
                           <div key={q}>
                             <dt className="t-label text-subtle">{q}</dt>
-                            <dd className="mt-1 whitespace-pre-line text-muted">{a || "—"}</dd>
+                            <dd className="mt-1 whitespace-pre-line text-subtle">{a || "—"}</dd>
                           </div>
                         ))}
                       </dl>
@@ -146,9 +146,9 @@ export default async function BlockPage({ params }: Props) {
 
         <nav aria-label="Other blocks" className="flex flex-wrap justify-between gap-4 border-t border-line pt-6 lg:col-span-2">
           {prev ? (
-            <Link href={`${base}/blocks/${prev.id}`} className="t-label text-muted hover:text-momo">← {prev.title}</Link>
+            <Link href={`${base}/blocks/${prev.id}`} className="t-label text-carbon hover:underline">Previous: {prev.title}</Link>
           ) : <span />}
-          {next && <Link href={`${base}/blocks/${next.id}`} className="t-label text-muted hover:text-momo">{next.title} →</Link>}
+          {next && <Link href={`${base}/blocks/${next.id}`} className="t-label text-carbon hover:underline">Next: {next.title}</Link>}
         </nav>
       </div>
     </article>
