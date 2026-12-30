@@ -94,18 +94,29 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
           </div>
         </header>
 
-        {project.image && (
+        {(project.logo || project.image) && (
           <div className="mt-10 rounded-paper bg-sheet p-3 md:p-5">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-paper bg-copy">
-              <Image
-                src={project.image}
-                alt={project.name}
-                fill
-                priority
-                sizes="(max-width: 1120px) 100vw, 1040px"
-                className="object-cover object-top"
-              />
-            </div>
+            {project.logo ? (
+              <div className="flex aspect-[16/7] w-full items-center justify-center rounded-paper bg-[#f7f4ee] p-10 md:p-16">
+                {/* eslint-disable-next-line @next/next/no-img-element -- SVG/PNG brand logos render crisply with object-contain */}
+                <img
+                  src={project.logo}
+                  alt={project.name}
+                  className="max-h-[65%] max-w-[68%] object-contain"
+                />
+              </div>
+            ) : (
+              <div className="relative aspect-[16/9] overflow-hidden rounded-paper bg-copy">
+                <Image
+                  src={project.image}
+                  alt={project.name}
+                  fill
+                  priority
+                  sizes="(max-width: 1120px) 100vw, 1040px"
+                  className="object-cover object-top"
+                />
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -174,6 +185,32 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
                   </li>
                 ))}
               </ul>
+            </Part>
+          )}
+
+          {project.promoImages && project.promoImages.length > 0 && (
+            <Part title={t.promos}>
+              <div className="grid gap-5 sm:grid-cols-2">
+                {project.promoImages.map((src, i) => (
+                  <a
+                    key={src}
+                    href={src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`group block overflow-hidden rounded-paper border border-line bg-copy p-2 transition-colors hover:border-edge ${
+                      i === 0 && project.promoImages!.length % 2 === 1 ? "sm:col-span-2" : ""
+                    }`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element -- preserve natural aspect ratio of posters and banners without cropping */}
+                    <img
+                      src={src}
+                      alt={`${project.name} — ${t.promos} ${i + 1}`}
+                      loading="lazy"
+                      className="h-auto w-full rounded-[4px] object-contain transition-transform duration-300 group-hover:scale-[1.01]"
+                    />
+                  </a>
+                ))}
+              </div>
             </Part>
           )}
 

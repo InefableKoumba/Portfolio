@@ -14,10 +14,11 @@ export type ProjectItem = {
   description: string;
   link: string;
   image: string;
+  logo?: string;
   stack: string[];
 };
 
-const FILTERS = ["all", "Web", "Android", "iOS"] as const;
+const FILTERS = ["all", "Web", "Android", "iOS", "Linux"] as const;
 type Filter = (typeof FILTERS)[number];
 
 /** One slip per project. The case study is the full page behind it, hence the carbon-copy shadow. */
@@ -75,11 +76,20 @@ export default function Projects({
                 }
               >
                 <Link href={href} tabIndex={-1} aria-hidden="true" className="relative block aspect-[16/10] overflow-hidden rounded-paper bg-copy">
-                  {item.image ? (
+                  {item.logo ? (
+                    <span className="flex h-full w-full items-center justify-center bg-[#f7f4ee] p-8">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- SVG/PNG brand logos render crisply with object-contain */}
+                      <img
+                        src={item.logo}
+                        alt=""
+                        className="max-h-[62%] max-w-[74%] object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    </span>
+                  ) : item.image ? (
                     <Image src={item.image} alt="" fill sizes="(max-width: 768px) 92vw, 520px" className="object-cover object-top" />
                   ) : (
                     <span className="flex h-full items-end p-5 t-display text-[clamp(32px,4vw,44px)]">
-                      {item.link.replace(/^https?:\/\//, "")}
+                      {item.link ? item.link.replace(/^https?:\/\//, "") : item.name}
                     </span>
                   )}
                 </Link>

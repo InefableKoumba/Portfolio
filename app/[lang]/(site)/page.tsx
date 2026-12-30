@@ -30,6 +30,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       description: p.description,
       link: p.link,
       image: d?.image ?? "",
+      logo: d?.logo ?? "",
       stack: Array.from(new Set(stack)),
     };
   });

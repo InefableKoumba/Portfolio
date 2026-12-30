@@ -29,6 +29,8 @@ export interface ProjectDetail {
   platforms: string[];
   tags: string[];
   image: string;
+  logo?: string;
+  promoImages?: string[];
   techStack: {
     frontend: string[];
     backend: string[];
@@ -70,6 +72,12 @@ export const PROJECTS_DATA: Record<string, ProjectDetail> = {
     platforms: ["Web"],
     tags: ["FINTECH", "CEMAC", "SYSCOHADA", "REGULATORY"],
     image: "",
+    logo: "/assets/logos/locusfinance.svg",
+    promoImages: [
+      "/assets/promos/locus-1.webp",
+      "/assets/promos/locus-2.webp",
+      "/assets/promos/locus-3.webp",
+    ],
     techStack: {
       frontend: ["Next.js", "React", "TypeScript", "TailwindCSS"],
       backend: ["Node.js", "TypeScript", "REST APIs"],
@@ -132,6 +140,547 @@ export const PROJECTS_DATA: Record<string, ProjectDetail> = {
       live: "https://locusfinance.app",
       github: "",
     },
+  },
+  "carnet": {
+    id: "carnet",
+    name: "Carnet",
+    tagline: {
+      fr: "AI SDR autonome et plateforme hybride de prospection B2B avec automatisation IMAP/SMTP.",
+      en: "Autonomous B2B outbound AI SDR and hybrid lead discovery platform with IMAP/SMTP automation.",
+    },
+    overview: {
+      fr: "Carnet automatise la découverte de prospects B2B, l'enrichissement et les campagnes d'outreach personnalisées grâce à l'IA (Anthropic SDK), des workflows durables Inngest et une synchronisation directe des boîtes mail via ImapFlow et Nodemailer.",
+      en: "Carnet automates B2B lead discovery, prospect enrichment, and personalized outbound campaigns using the Anthropic SDK, durable Inngest workflows, and direct mailbox sync via ImapFlow and Nodemailer.",
+    },
+    problem: {
+      fr: "Les petites équipes B2B perdent des heures à jongler entre bases de contacts, rédaction manuelle d'emails et suivi des réponses sans pipeline unifié.",
+      en: "Small B2B teams lose hours stitching together lead spreadsheets, manual email drafting, and reply tracking without a unified pipeline.",
+    },
+    solution: {
+      fr: "Une plateforme full-stack Next.js + Drizzle/libSQL qui orchestre la recherche de leads, la génération de messages contextualisés et la détection automatique des réponses par boîte mail.",
+      en: "A full-stack Next.js + Drizzle/libSQL platform orchestrating lead sourcing, context-aware message drafting, and automated reply detection across connected inboxes.",
+    },
+    platforms: ["Web"],
+    tags: ["AI SDR", "B2B OUTBOUND", "NEXT.JS", "INNGEST"],
+    image: "",
+    logo: "/assets/logos/carnet.svg",
+    promoImages: [
+      "/assets/promos/carnet-1.webp",
+      "/assets/promos/carnet-2.webp",
+      "/assets/promos/carnet-3.webp",
+    ],
+    techStack: {
+      frontend: ["Next.js", "React", "TypeScript", "TailwindCSS", "next-intl"],
+      backend: ["Anthropic SDK", "Inngest", "Better Auth", "ImapFlow", "Nodemailer"],
+      database: ["Turso (libSQL)", "Drizzle ORM"],
+      devops: ["Playwright E2E", "Bun"],
+      integrations: ["IMAP / SMTP Mailboxes", "Claude AI"],
+    },
+    architectureHighlights: [
+      {
+        title: { fr: "Orchestration durable avec Inngest", en: "Durable Workflow Orchestration with Inngest" },
+        description: {
+          fr: "Exécution fiable des séquences d'envoi, relances temporisées et parsing IMAP sans perte d'état.",
+          en: "Reliable execution of multi-step email sequences, timed follow-ups, and IMAP reply parsing with automatic retries.",
+        },
+      },
+    ],
+    features: [
+      {
+        title: { fr: "Découverte hybride & IA SDR", en: "Hybrid Lead Discovery & AI SDR" },
+        description: {
+          fr: "Qualification de prospects et rédaction personnalisée bilingue avec suivi complet des conversations.",
+          en: "Prospect qualification and bilingual personalized outreach with full inbox thread tracking.",
+        },
+        tech: ["Anthropic SDK", "ImapFlow", "Inngest"],
+      },
+    ],
+    metrics: [
+      { value: "FR / EN", label: { fr: "Campagnes bilingues", en: "Bilingual campaigns" } },
+      { value: "IMAP", label: { fr: "Sync boîtes mail", en: "Inbox sync" } },
+      { value: "Web", label: { fr: "Plateforme", en: "Platform" } },
+    ],
+    links: { live: "", github: "" },
+  },
+  "ozawapi": {
+    id: "ozawapi",
+    name: "Ozawapi",
+    tagline: {
+      fr: "Détection de vol de carburant, alertes de sabotage et conformité chaîne du froid pour flottes poids lourds.",
+      en: "Fuel-theft detection, sabotage alerting, and cold-chain compliance for commercial truck fleets.",
+    },
+    overview: {
+      fr: "Ozawapi surveille en temps réel les niveaux de carburant, les trajets GPS et les températures frigorifiques des flottes de transport en République du Congo afin d'identifier immédiatement siphonnages, sabotages et ruptures de la chaîne du froid.",
+      en: "Ozawapi monitors real-time fuel levels, GPS routes, and refrigerated cargo temperatures for truck fleets in the Republic of the Congo to surface siphoning, tampering, and cold-chain breaches immediately.",
+    },
+    problem: {
+      fr: "Les transporteurs perdent une part majeure de leur marge à cause des siphonnages non détectés, des arrêts suspects hors itinéraire et des pertes de cargaisons réfrigérées.",
+      en: "Fleet operators lose substantial margin to undetected fuel siphoning, unauthorized stops, and spoiled temperature-sensitive cargo.",
+    },
+    solution: {
+      fr: "Une console opérationnelle Next.js 16 + Leaflet/OpenStreetMap + Recharts alimentée par SQLite pour croiser télémétrie carburant, géofencing et courbes de température.",
+      en: "An operational Next.js 16 + Leaflet/OpenStreetMap + Recharts console backed by SQLite that correlates fuel telemetry, geofencing, and temperature logs.",
+    },
+    platforms: ["Web"],
+    tags: ["FLEET IOT", "FUEL THEFT", "COLD CHAIN", "LEAFLET"],
+    image: "",
+    logo: "/assets/logos/ozawapi.svg",
+    promoImages: [
+      "/assets/promos/ozawapi-1.webp",
+      "/assets/promos/ozawapi-2.webp",
+      "/assets/promos/ozawapi-3.webp",
+    ],
+    techStack: {
+      frontend: ["Next.js 16", "React", "TypeScript", "TailwindCSS v4", "Leaflet", "Recharts"],
+      backend: ["Next.js Server Actions", "Node.js"],
+      database: ["SQLite (better-sqlite3)"],
+      devops: ["Docker Compose", "Vitest"],
+      integrations: ["OpenStreetMap", "GPS & Fuel Telemetry"],
+    },
+    architectureHighlights: [
+      {
+        title: { fr: "Détection d'anomalies carburant & chaîne du froid", en: "Fuel Anomaly & Cold-Chain Detection" },
+        description: {
+          fr: "Corrélation automatique entre chutes brusques de niveau, vitesse nulle et seuils thermiques pour déclencher des alertes exploitables.",
+          en: "Automated correlation of sudden tank drops, stationary GPS events, and thermal thresholds for actionable fleet alerts.",
+        },
+      },
+    ],
+    features: [
+      {
+        title: { fr: "Cartographie flotte & alertes sabotage", en: "Live Fleet Map & Sabotage Alerts" },
+        description: {
+          fr: "Suivi visuel des camions sur Leaflet avec historique des incidents et rapports de conformité.",
+          en: "Visual fleet tracking on Leaflet with incident timelines and compliance reports.",
+        },
+        tech: ["Leaflet", "Recharts", "SQLite"],
+      },
+    ],
+    metrics: [
+      { value: "24/7", label: { fr: "Surveillance flotte", en: "Fleet monitoring" } },
+      { value: "GPS + °C", label: { fr: "Carburant & Froid", en: "Fuel & Cold-chain" } },
+      { value: "Web", label: { fr: "Plateforme", en: "Platform" } },
+    ],
+    links: { live: "", github: "" },
+  },
+  "aurelia-hr": {
+    id: "aurelia-hr",
+    name: "Aurelia HR",
+    tagline: {
+      fr: "Assistant RH IA bilingue connecté aux politiques et dossiers de l'entreprise.",
+      en: "Company-wide bilingual AI HR assistant grounded in internal policies and records.",
+    },
+    overview: {
+      fr: "Aurelia HR permet aux collaborateurs de poser leurs questions RH en français ou en anglais. L'assistant répond à partir des règlements et dossiers internes, prépare les documents (DOCX/PDF) et exécute les demandes une fois validées par un responsable.",
+      en: "Aurelia HR lets employees ask HR questions in French or English. The assistant answers from company policies and records, prepares DOCX/PDF requests, and executes actions once an authorized manager confirms.",
+    },
+    problem: {
+      fr: "Les équipes RH passent l'essentiel de leur temps à répondre aux mêmes demandes administratives et à générer manuellement attestations et formulaires.",
+      en: "HR teams spend most of their week answering repetitive policy questions and manually drafting letters, leave forms, and approvals.",
+    },
+    solution: {
+      fr: "Un serveur Next.js bilingue (next-intl) couplé à une application mobile compagnon, stockage S3 présigné et génération automatisée de documents DOCX/PDF avec circuit d'approbation.",
+      en: "A bilingual Next.js server paired with a companion mobile app, presigned S3 document storage, and automated DOCX/PDF generation with human-in-the-loop approval.",
+    },
+    platforms: ["Web", "Android", "iOS"],
+    tags: ["AI HR", "BILINGUAL", "APPROVAL WORKFLOWS", "DOCX/PDF"],
+    image: "",
+    logo: "/assets/logos/aurelia-hr.png",
+    promoImages: [
+      "/assets/promos/aurelia-hr-1.webp",
+      "/assets/promos/aurelia-hr-2.webp",
+      "/assets/promos/aurelia-hr-3.webp",
+    ],
+    techStack: {
+      frontend: ["Next.js", "React", "TypeScript", "TailwindCSS", "next-intl", "Motion"],
+      backend: ["Next.js App Router", "pdf-lib", "docx", "mammoth"],
+      database: ["SQLite (better-sqlite3)"],
+      devops: ["AWS S3 Presigned URLs"],
+      integrations: ["Companion Mobile App", "Policy Knowledge Base"],
+    },
+    architectureHighlights: [
+      {
+        title: { fr: "Exécution contrôlée avec validation humaine", en: "Human-in-the-Loop Action Execution" },
+        description: {
+          fr: "L'assistant prépare les demandes et documents à partir des règles internes mais n'exécute chaque action qu'après approbation explicite.",
+          en: "The assistant prepares requests and documents grounded in company rules while gating every state change behind manager approval.",
+        },
+      },
+    ],
+    features: [
+      {
+        title: { fr: "Génération documentaire & portail employé", en: "Document Generation & Employee Portal" },
+        description: {
+          fr: "Création de documents DOCX/PDF, recherche dans les politiques RH et accès web + mobile.",
+          en: "Automated DOCX/PDF generation, policy lookup, and unified web + mobile access.",
+        },
+        tech: ["pdf-lib", "docx", "AWS S3"],
+      },
+    ],
+    metrics: [
+      { value: "FR / EN", label: { fr: "Bilingue natif", en: "Native bilingual" } },
+      { value: "Web + App", label: { fr: "Multiplateforme", en: "Cross-platform" } },
+      { value: "PDF/DOCX", label: { fr: "Génération auto", en: "Auto generation" } },
+    ],
+    links: { live: "", github: "" },
+  },
+  "velox": {
+    id: "velox",
+    name: "VELOX",
+    tagline: {
+      fr: "Plateforme SaaS multi-tenant d'intelligence appels d'offres et de gestion de propositions IA (CEMAC).",
+      en: "AI-powered procurement intelligence and bid management multi-tenant SaaS for the CEMAC region.",
+    },
+    overview: {
+      fr: "VELOX centralise la veille des marchés publics, l'analyse IA des dossiers d'appel d'offres (DAO), le coffre-fort de pièces administratives vérifiées et la rédaction collaborative en temps réel des offres techniques et financières.",
+      en: "VELOX centralizes public tender discovery, AI analysis of RFP documents, a verified compliance document vault, and real-time collaborative technical and financial bid authoring.",
+    },
+    problem: {
+      fr: "Répondre à un appel d'offres en zone CEMAC implique des délais serrés, des pièces administratives souvent expirées et une coordination complexe entre équipes.",
+      en: "Bidding on CEMAC public tenders involves tight deadlines, expiring compliance certificates, and error-prone coordination across contributors.",
+    },
+    solution: {
+      fr: "Un SaaS multi-tenant construit avec Next.js, AI SDK, Tiptap Collaboration, libSQL/Drizzle, Upstash Redis et AWS S3 pour accélérer le montage des dossiers de bout en bout.",
+      en: "A multi-tenant SaaS built with Next.js, Vercel AI SDK, Tiptap Collaboration, libSQL/Drizzle, Upstash Redis, and AWS S3 to streamline bid assembly end to end.",
+    },
+    platforms: ["Web"],
+    tags: ["AI PROCUREMENT", "MULTI-TENANT SAAS", "TIPTAP", "CEMAC"],
+    image: "",
+    logo: "/assets/logos/velox.svg",
+    promoImages: [
+      "/assets/promos/velox-1.webp",
+      "/assets/promos/velox-2.webp",
+      "/assets/promos/velox-3.webp",
+    ],
+    techStack: {
+      frontend: ["Next.js", "React", "TypeScript", "Base UI", "Tiptap Collaborative Editor"],
+      backend: ["Vercel AI SDK", "Auth.js + Drizzle Adapter", "Node.js"],
+      database: ["Turso (libSQL)", "Drizzle ORM", "Upstash Redis"],
+      devops: ["AWS S3 Presigned Uploads"],
+      integrations: ["OpenAI / AI SDK", "Real-Time Collaboration"],
+    },
+    architectureHighlights: [
+      {
+        title: { fr: "Édition collaborative & coffre-fort administratif", en: "Collaborative Bid Editor & Verified Vault" },
+        description: {
+          fr: "Rédaction simultanée des mémoires techniques via Tiptap couplée au suivi automatique de validité des pièces légales.",
+          en: "Simultaneous proposal drafting with Tiptap Collaboration paired with automated expiry tracking for mandatory legal documents.",
+        },
+      },
+    ],
+    features: [
+      {
+        title: { fr: "Analyse IA des DAO & montage d'offres", en: "AI Tender Analysis & Bid Assembly" },
+        description: {
+          fr: "Extraction des critères d'éligibilité, checklists automatiques et export structuré des dossiers.",
+          en: "Automated eligibility extraction, requirement checklists, and structured dossier export.",
+        },
+        tech: ["AI SDK", "Tiptap", "Drizzle"],
+      },
+    ],
+    metrics: [
+      { value: "CEMAC", label: { fr: "Marchés publics", en: "Public tenders" } },
+      { value: "Multi-tenant", label: { fr: "Architecture SaaS", en: "SaaS architecture" } },
+      { value: "Web", label: { fr: "Plateforme", en: "Platform" } },
+    ],
+    links: { live: "", github: "" },
+  },
+  "linuxdm": {
+    id: "linuxdm",
+    name: "LinuxDM",
+    tagline: {
+      fr: "Gestionnaire de téléchargement multi-connexions natif Linux en Rust avec intégration navigateur MV3.",
+      en: "Native multi-connection Linux download manager in Rust with dynamic segmentation and MV3 browser integration.",
+    },
+    overview: {
+      fr: "Inspiré d'IDM, LinuxDM est un gestionnaire de téléchargement natif Linux articulé autour d'un moteur Rust (segmentation dynamique HTTP/1.1 & HTTP/2, fallocate + pwrite positionnel, persistance crash-safe SQLite WAL), d'une interface desktop Tauri 2 et d'une extension navigateur Manifest V3 connectée via Native Messaging et socket Unix 0600.",
+      en: "Inspired by IDM, LinuxDM is a native Linux download manager built around a Rust core (HTTP/1.1 & HTTP/2 dynamic segmentation, fallocate + positional pwrite, crash-safe SQLite WAL persistence), a Tauri 2 desktop UI, and a Manifest V3 browser extension communicating over Native Messaging and a 0600 Unix domain socket.",
+    },
+    problem: {
+      fr: "Les utilisateurs Linux manquent d'un gestionnaire de téléchargement natif moderne offrant segmentation dynamique, reprise fiable après coupure et capture transparente depuis Chromium/Firefox.",
+      en: "Linux users lack a modern native download manager combining dynamic multi-connection segmentation, crash-safe resume, and seamless Chromium/Firefox link interception.",
+    },
+    solution: {
+      fr: "Un workspace Rust multi-crates (`linuxdm-core`, `linuxdm-host`, `linuxdm-cli`) couplé à une app Tauri 2 avec icône StatusNotifierItem (`ksni`), intégration D-Bus (notifications, logind, NetworkManager) et packaging `.deb`, `.rpm`, AppImage et AUR.",
+      en: "A multi-crate Rust workspace (`linuxdm-core`, `linuxdm-host`, `linuxdm-cli`) paired with a Tauri 2 desktop app (`ksni` tray), D-Bus integration (notifications, logind, NetworkManager), and `.deb`, `.rpm`, AppImage, and AUR packaging.",
+    },
+    platforms: ["Linux"],
+    tags: ["RUST", "TAURI 2", "SYSTEMS PROGRAMMING", "MANIFEST V3"],
+    image: "",
+    logo: "/assets/logos/linuxdm.png",
+    techStack: {
+      frontend: ["Tauri 2", "React", "TypeScript", "Vite"],
+      backend: ["Rust", "HTTP/1.1 & HTTP/2", "Unix Domain Sockets (0600)", "D-Bus"],
+      database: ["SQLite (WAL Mode)"],
+      devops: [".deb / .rpm / AppImage / AUR", "Cargo Workspace"],
+      integrations: ["Chrome Manifest V3 Extension", "Chromium Native Messaging", "NetworkManager / logind"],
+    },
+    architectureHighlights: [
+      {
+        title: { fr: "Segmentation dynamique & I/O positionnel crash-safe", en: "Dynamic Segmentation & Crash-Safe Positional I/O" },
+        description: {
+          fr: "Pré-allocation disque avec fallocate, écriture concurrente via pwrite, reprise vérifiée par ETag, limitation token-bucket et checksums MD5/SHA-1/SHA-256.",
+          en: "Disk pre-allocation with fallocate, concurrent positional pwrite, ETag-verified resume, token-bucket rate limiting, and MD5/SHA-1/SHA-256 integrity checks.",
+        },
+      },
+      {
+        title: { fr: "Pont Native Messaging + Socket Unix 0600", en: "Native Messaging Shim + 0600 Unix Socket IPC" },
+        description: {
+          fr: "Le binaire `linuxdm-host` relaie liens, cookies et en-têtes depuis l'extension navigateur vers le démon avec démarrage automatique et permissions strictes.",
+          en: "The `linuxdm-host` relay binary forwards captured links, cookies, and headers from the browser extension to the daemon with auto-launch and strict socket permissions.",
+        },
+      },
+    ],
+    features: [
+      {
+        title: { fr: "Inspecteur de segments & planificateur de files", en: "Live Segment Inspector & Queue Scheduler" },
+        description: {
+          fr: "Visualisation en temps réel de chaque segment, gestion des files, captures par lot et CLI headless.",
+          en: "Live per-segment progress visualization, download queues, batch link capture, and headless daemon CLI.",
+        },
+        tech: ["Rust", "Tauri 2", "SQLite WAL"],
+      },
+    ],
+    metrics: [
+      { value: "Rust", label: { fr: "Moteur natif", en: "Native engine" } },
+      { value: "SQLite WAL", label: { fr: "Reprise crash-safe", en: "Crash-safe resume" } },
+      { value: "Linux", label: { fr: "Desktop + CLI", en: "Desktop + CLI" } },
+    ],
+    links: { live: "", github: "" },
+  },
+  "mallos": {
+    id: "mallos",
+    name: "MallOS",
+    tagline: {
+      fr: "Système d'exploitation pour centres commerciaux : portail QR visiteurs, espace boutiques et pilotage multi-centres.",
+      en: "Operating platform for shopping malls: QR visitor portal, tenant workspaces, and multi-mall administration.",
+    },
+    overview: {
+      fr: "MallOS digitalise l'expérience complète d'un centre commercial : les visiteurs scannent un QR code pour explorer boutiques et offres, les commerçants gèrent leurs commandes et vitrines, et la direction pilote abonnements, performances et plusieurs centres depuis un tableau de bord unifié.",
+      en: "MallOS digitizes the full shopping mall lifecycle: visitors scan QR codes to browse stores and offers, tenants manage storefronts and orders, and mall management oversees subscriptions, analytics, and multi-site operations from one dashboard.",
+    },
+    problem: {
+      fr: "La gestion des galeries marchandes reste fragmentée entre annuaires papier, suivi manuel des boutiques et absence de canal numérique pour les visiteurs sur place.",
+      en: "Shopping mall operations remain fragmented across static directories, manual tenant tracking, and no unified digital touchpoint for on-site visitors.",
+    },
+    solution: {
+      fr: "Une plateforme Next.js + Prisma (PostgreSQL / SQLite) + Better Auth offrant portails QR publics, espaces boutiques dédiés et back-office direction multi-centres.",
+      en: "A Next.js + Prisma (PostgreSQL / SQLite) + Better Auth platform delivering public QR visitor portals, dedicated tenant dashboards, and multi-mall administration.",
+    },
+    platforms: ["Web"],
+    tags: ["SHOPPING MALLS", "QR PORTAL", "MULTI-SITE SAAS", "PRISMA"],
+    image: "",
+    logo: "/assets/logos/mallos.png",
+    promoImages: [
+      "/assets/promos/mallos-1.webp",
+      "/assets/promos/mallos-2.webp",
+      "/assets/promos/mallos-3.webp",
+    ],
+    techStack: {
+      frontend: ["Next.js", "React", "TypeScript", "TailwindCSS", "TanStack Table", "cmdk"],
+      backend: ["Next.js Server Actions", "Better Auth", "QRCode Engine"],
+      database: ["PostgreSQL", "SQLite", "Prisma ORM"],
+      devops: ["Multi-site Seeding & Migrations"],
+      integrations: ["QR Code Visitor Routing"],
+    },
+    architectureHighlights: [
+      {
+        title: { fr: "Architecture multi-centres & isolation par rôle", en: "Multi-Mall Architecture & Role Isolation" },
+        description: {
+          fr: "Séparation nette entre portail visiteur QR, espace commerçant et administration groupe avec tables de pilotage TanStack.",
+          en: "Clean separation across public QR visitor portals, tenant workspaces, and group management backed by TanStack data tables.",
+        },
+      },
+    ],
+    features: [
+      {
+        title: { fr: "Portail QR visiteurs & gestion des boutiques", en: "QR Visitor Portal & Tenant Management" },
+        description: {
+          fr: "Découverte instantanée des enseignes par scan QR, commandes boutiques et suivi des abonnements direction.",
+          en: "Instant store discovery via QR scan, tenant order management, and mall subscription tracking.",
+        },
+        tech: ["Prisma", "Better Auth", "QRCode"],
+      },
+    ],
+    metrics: [
+      { value: "3 Portals", label: { fr: "Visiteur / Boutique / Admin", en: "Visitor / Tenant / Admin" } },
+      { value: "QR", label: { fr: "Accès sur site", en: "On-site entry" } },
+      { value: "Web", label: { fr: "Plateforme", en: "Platform" } },
+    ],
+    links: { live: "", github: "" },
+  },
+  "lhorizon": {
+    id: "lhorizon",
+    name: "L'horizon",
+    tagline: {
+      fr: "Boutique en ligne congolaise multi-rayons avec apport d'affaires et paiement Mobile Money.",
+      en: "Congolese multi-category online storefront with referral commissions and Mobile Money checkout.",
+    },
+    overview: {
+      fr: "L'horizon est une plateforme e-commerce conçue pour Brazzaville, Pointe-Noire et l'ensemble de la République du Congo couvrant repas livrés, électronique, cosmétiques et mode, avec prix en FCFA, paiement MTN Mobile Money / Airtel Money et programme d'apport d'affaires intégré.",
+      en: "L'horizon is an e-commerce platform built for Brazzaville, Pointe-Noire, and the Republic of the Congo spanning food delivery, electronics, cosmetics, and fashion, with XAF pricing, MTN Mobile Money / Airtel Money checkout, and a built-in referral program.",
+    },
+    problem: {
+      fr: "Acheter en ligne au Congo reste freiné par l'absence de paiements mobiles locaux fluides, des catalogues peu fiables et des circuits de livraison mal coordonnés.",
+      en: "Online shopping in the Republic of the Congo is slowed by friction in local Mobile Money checkout, unreliable catalogs, and fragmented delivery coordination.",
+    },
+    solution: {
+      fr: "Un storefront Next.js rapide avec base SQLite, génération QR, assistance IA Google GenAI pour le catalogue et back-office complet de gestion des commandes et apporteurs d'affaires.",
+      en: "A fast Next.js storefront backed by SQLite, QR order tracking, Google GenAI catalog assistance, and a full back-office for orders and referral partners.",
+    },
+    platforms: ["Web"],
+    tags: ["E-COMMERCE", "MOBILE MONEY", "FCFA", "REFERRALS"],
+    image: "",
+    logo: "/assets/logos/lhorizon.png",
+    promoImages: [
+      "/assets/promos/lhorizon-1.webp",
+      "/assets/promos/lhorizon-2.webp",
+      "/assets/promos/lhorizon-3.webp",
+    ],
+    techStack: {
+      frontend: ["Next.js", "React", "TypeScript", "TailwindCSS"],
+      backend: ["Next.js Server Actions", "Google GenAI SDK", "Sharp", "QRCode"],
+      database: ["SQLite (better-sqlite3)"],
+      devops: ["Self-hosted Node.js"],
+      integrations: ["MTN Mobile Money", "Airtel Money"],
+    },
+    architectureHighlights: [
+      {
+        title: { fr: "Checkout FCFA & programme d'apport d'affaires", en: "XAF Checkout & Referral Engine" },
+        description: {
+          fr: "Parcours de commande optimisé mobile avec suivi des commissions d'apporteurs et validation rapide Mobile Money.",
+          en: "Mobile-first checkout with automatic referral attribution and streamlined Mobile Money confirmation.",
+        },
+      },
+    ],
+    features: [
+      {
+        title: { fr: "Multi-rayons & back-office logistique", en: "Multi-Category Catalog & Order Back-Office" },
+        description: {
+          fr: "Gestion des rayons (repas, tech, beauté, mode), suivi des livraisons à Brazzaville et Pointe-Noire.",
+          en: "Catalog management across food, electronics, beauty, and fashion with delivery tracking across Brazzaville and Pointe-Noire.",
+        },
+        tech: ["Next.js", "SQLite", "Mobile Money"],
+      },
+    ],
+    metrics: [
+      { value: "FCFA", label: { fr: "Paiement MoMo / Airtel", en: "MoMo / Airtel checkout" } },
+      { value: "4 Rayons", label: { fr: "Catalogue unifié", en: "Unified catalog" } },
+      { value: "Web", label: { fr: "Plateforme", en: "Platform" } },
+    ],
+    links: { live: "", github: "" },
+  },
+  "fecoket": {
+    id: "fecoket",
+    name: "FECOKET",
+    tagline: {
+      fr: "Site officiel de la Fédération Congolaise de Basket-Ball à direction artistique sportive et motion GSAP.",
+      en: "Official web platform for the Congolese Basketball Federation featuring custom editorial motion.",
+    },
+    overview: {
+      fr: "Vitrine institutionnelle et sportive de la Fédération Congolaise de Basket-Ball (FECOKET), conçue avec Next.js 16, GSAP ScrollTrigger et Lenis pour offrir une expérience fluide, rythmée par l'univers du parquet et des compétitions nationales.",
+      en: "Institutional and sports web platform for the Congolese Basketball Federation (FECOKET), crafted with Next.js 16, GSAP ScrollTrigger, and Lenis for an editorial experience inspired by national basketball competitions.",
+    },
+    problem: {
+      fr: "La fédération avait besoin d'une présence numérique moderne capable de valoriser les sélections nationales, les compétitions et les actualités auprès du public et des partenaires.",
+      en: "The federation needed a modern digital flagship to showcase national teams, tournaments, and news for fans and institutional partners.",
+    },
+    solution: {
+      fr: "Une architecture Next.js 16 légère avec animations GSAP orchestrées au scroll (dont un compte à rebours 24 secondes) et performances optimisées.",
+      en: "A lightweight Next.js 16 architecture with scroll-choreographed GSAP motion (including a 24-second shot-clock intro) and fast loading performance.",
+    },
+    platforms: ["Web"],
+    tags: ["SPORTS", "BASKETBALL", "NEXT.JS 16", "GSAP"],
+    image: "",
+    logo: "/assets/logos/fecoket.png",
+    promoImages: ["/assets/promos/fecoket-1.webp"],
+    techStack: {
+      frontend: ["Next.js 16", "React", "TypeScript", "GSAP + ScrollTrigger", "Lenis"],
+      backend: ["Next.js App Router"],
+      database: ["Static Editorial Data"],
+      devops: ["Bun", "Edge Deployment"],
+      integrations: ["Custom Motion Choreography"],
+    },
+    architectureHighlights: [
+      {
+        title: { fr: "Direction artistique sportive & motion 60fps", en: "Editorial Sports Direction & 60fps Motion" },
+        description: {
+          fr: "Transitions GSAP calibrées avec respect strict de prefers-reduced-motion et défilement fluide Lenis.",
+          en: "Choreographed GSAP timelines with full prefers-reduced-motion support and Lenis smooth scrolling.",
+        },
+      },
+    ],
+    features: [
+      {
+        title: { fr: "Vitrine fédérale & compétitions", en: "Federation Flagship & Competitions" },
+        description: {
+          fr: "Mise en valeur des équipes, calendriers et identité visuelle de la FECOKET sur mobile et desktop.",
+          en: "Responsive showcase of national teams, events, and visual identity across mobile and desktop.",
+        },
+        tech: ["Next.js 16", "GSAP", "Lenis"],
+      },
+    ],
+    metrics: [
+      { value: "24s", label: { fr: "Motion shot-clock", en: "Shot-clock motion" } },
+      { value: "Next 16", label: { fr: "App Router", en: "App Router" } },
+      { value: "Web", label: { fr: "Plateforme", en: "Platform" } },
+    ],
+    links: { live: "", github: "" },
+  },
+  "trilingo": {
+    id: "trilingo",
+    name: "TriLingo",
+    tagline: {
+      fr: "Application d'apprentissage de l'espagnol, du mandarin et de l'allemand fondée sur les sciences cognitives.",
+      en: "Evidence-based language learning platform for Spanish, Mandarin Chinese, and German (CEFR A1–B1).",
+    },
+    overview: {
+      fr: "TriLingo accompagne les adultes de zéro vers l'autonomie (CECRL A1 à B1) en espagnol, chinois mandarin et allemand à travers des sessions courtes combinant répétition espacée, récupération active, entraînement phonétique à haute variabilité (HVPT) et mise en pratique orale dès la première session.",
+      en: "TriLingo guides adult learners from zero to independent use (CEFR A1–B1) in Spanish, Mandarin Chinese, and German through short sessions built on spaced repetition, active retrieval, high-variability phonetic training (HVPT), and speaking from day one.",
+    },
+    problem: {
+      fr: "La plupart des apps de langues récompensent les séries quotidiennes et les QCM passifs sans développer la capacité réelle à comprendre et parler.",
+      en: "Most language apps optimize for streaks and passive tapping rather than durable listening comprehension and real speaking ability.",
+    },
+    solution: {
+      fr: "Une architecture pédagogique structurée autour de compétences mesurables (can-do CECRL), d'un moteur de révision espacée et d'exercices de rappel actif avant correction.",
+      en: "A learning architecture built around measurable CEFR can-do outcomes, scheduled spaced review, and active recall prompts before revealing answers.",
+    },
+    platforms: ["Web", "Android", "iOS"],
+    tags: ["EDTECH", "SPACED REPETITION", "SPANISH / MANDARIN / GERMAN", "NEXT.JS"],
+    image: "",
+    techStack: {
+      frontend: ["Next.js", "React", "TypeScript", "TailwindCSS", "Radix UI", "shadcn/ui"],
+      backend: ["Next.js App Router"],
+      database: ["Structured Curriculum & SRS State"],
+      devops: ["Web + Mobile Architecture"],
+      integrations: ["HVPT Audio Drills", "CEFR A1–B1 Curriculum"],
+    },
+    architectureHighlights: [
+      {
+        title: { fr: "Moteur pédagogique fondé sur la recherche L2", en: "L2 Research-Backed Learning Engine" },
+        description: {
+          fr: "Combinaison de répétition espacée, récupération active, entraînement tonal/phonétique et feedback correctif ciblé.",
+          en: "Combines spaced practice, retrieval practice, tonal/phonetic perception training, and targeted corrective feedback.",
+        },
+      },
+    ],
+    features: [
+      {
+        title: { fr: "Parcours Espagnol, Mandarin & Allemand", en: "Spanish, Mandarin & German Tracks" },
+        description: {
+          fr: "Sessions de 10 à 15 minutes orientées situations réelles (travail, voyage, examens DELE / HSK / Goethe).",
+          en: "10–15 minute sessions tailored for real-life fluency and DELE / HSK / Goethe exam readiness.",
+        },
+        tech: ["SRS", "HVPT", "CEFR A1–B1"],
+      },
+    ],
+    metrics: [
+      { value: "3 Langs", label: { fr: "ES · ZH · DE", en: "ES · ZH · DE" } },
+      { value: "A1–B1", label: { fr: "Niveaux CECRL", en: "CEFR levels" } },
+      { value: "Web + App", label: { fr: "Plateformes", en: "Platforms" } },
+    ],
+    links: { live: "", github: "" },
   },
   "jecontribue-crowdfunding": {
     id: "jecontribue-crowdfunding",

@@ -59,6 +59,145 @@
         "link": "https://locusfinance.app"
       },
       {
+        "id": "carnet",
+        "name": "Carnet",
+        "platforms": [
+          "Web"
+        ],
+        "tags": [
+          "IA SDR",
+          "PROSPECTION B2B",
+          "NEXT.JS",
+          "INNGEST"
+        ],
+        "description": "Plateforme autonome de prospection B2B et d'AI SDR combinant découverte hybride de prospects, enrichissement, séquences email IMAP/SMTP et automatisation événementielle.",
+        "link": ""
+      },
+      {
+        "id": "ozawapi",
+        "name": "Ozawapi",
+        "platforms": [
+          "Web"
+        ],
+        "tags": [
+          "IOT & FLOTTE",
+          "ANTI-VOL CARBURANT",
+          "CHAÎNE DU FROID",
+          "CARTOGRAPHIE"
+        ],
+        "description": "Système de détection de vol de carburant, d'alertes de sabotage et de suivi de la chaîne du froid en temps réel pour les flottes de camions en République du Congo.",
+        "link": ""
+      },
+      {
+        "id": "aurelia-hr",
+        "name": "Aurelia HR",
+        "platforms": [
+          "Web",
+          "Android",
+          "iOS"
+        ],
+        "tags": [
+          "ASSISTANT RH IA",
+          "BILINGUE FR/EN",
+          "WORKFLOWS",
+          "DOCUMENTS"
+        ],
+        "description": "Assistant RH conversationnel d'entreprise (FR/EN) connecté aux politiques et dossiers internes : répond aux employés, prépare les demandes et exécute les actions après validation.",
+        "link": ""
+      },
+      {
+        "id": "velox",
+        "name": "VELOX",
+        "platforms": [
+          "Web"
+        ],
+        "tags": [
+          "APPELS D'OFFRES IA",
+          "SAAS MULTI-TENANT",
+          "CEMAC",
+          "COLLABORATION"
+        ],
+        "description": "Plateforme SaaS multi-tenant d'intelligence marchés publics et de gestion d'appels d'offres propulsée par l'IA pour la zone CEMAC, avec édition collaborative temps réel.",
+        "link": ""
+      },
+      {
+        "id": "linuxdm",
+        "name": "LinuxDM",
+        "platforms": [
+          "Linux"
+        ],
+        "tags": [
+          "RUST",
+          "TAURI 2",
+          "SYSTÈME",
+          "EXTENSION MV3"
+        ],
+        "description": "Gestionnaire de téléchargement multi-connexions natif Linux en Rust (segmentation dynamique, SQLite WAL, IPC Unix socket 0600, D-Bus) avec application desktop Tauri 2 et extension Manifest V3.",
+        "link": ""
+      },
+      {
+        "id": "mallos",
+        "name": "MallOS",
+        "platforms": [
+          "Web"
+        ],
+        "tags": [
+          "CENTRES COMMERCIAUX",
+          "PORTAIL QR",
+          "MULTI-SITES",
+          "SAAS"
+        ],
+        "description": "Plateforme tout-en-un pour les centres commerciaux et leurs boutiques : portail visiteur par QR code, espace commerçant, gestion des loyers/abonnements et administration multi-centres.",
+        "link": ""
+      },
+      {
+        "id": "lhorizon",
+        "name": "L'horizon",
+        "platforms": [
+          "Web"
+        ],
+        "tags": [
+          "E-COMMERCE",
+          "MOBILE MONEY",
+          "APPORT D'AFFAIRES",
+          "CONGO"
+        ],
+        "description": "Boutique en ligne congolaise multi-rayons (repas livrés, électronique, cosmétiques, mode) avec programme d'apport d'affaires, prix en FCFA et paiement MTN MoMo / Airtel Money.",
+        "link": ""
+      },
+      {
+        "id": "fecoket",
+        "name": "FECOKET",
+        "platforms": [
+          "Web"
+        ],
+        "tags": [
+          "FÉDÉRATION SPORTIVE",
+          "BASKET-BALL",
+          "GSAP",
+          "NEXT.JS 16"
+        ],
+        "description": "Site officiel de la Fédération Congolaise de Basket-Ball mettant en scène actualités, compétitions nationales et animations éditoriales sur mesure (Next.js 16, GSAP, Lenis).",
+        "link": ""
+      },
+      {
+        "id": "trilingo",
+        "name": "TriLingo",
+        "platforms": [
+          "Web",
+          "Android",
+          "iOS"
+        ],
+        "tags": [
+          "EDTECH",
+          "ESPAGNOL / MANDARIN / ALLEMAND",
+          "SRS",
+          "CECRL A1-B1"
+        ],
+        "description": "Application d'apprentissage de l'espagnol, du chinois mandarin et de l'allemand basée sur la répétition espacée, la récupération active et l'entraînement phonétique intensif.",
+        "link": ""
+      },
+      {
         "id": "jecontribue-crowdfunding",
         "name": "JE CONTRIBUE",
         "platforms": [
@@ -364,6 +503,7 @@
     "stack": "Stack technique",
     "architecture": "Choix d'architecture",
     "features": "Fonctionnalités",
+    "promos": "Visuels promotionnels",
     "live": "Visiter le site",
     "source": "Code source",
     "categories": {

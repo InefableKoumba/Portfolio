@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <title>VELOX Business Partnerships</title>
+  <!-- Outer ring -->
+  <circle cx="50" cy="50" r="43.5" stroke="#C88A2E" stroke-width="2.6" />
+  <!-- Left leg of V + lower right leg stopping cleanly below the curved arrow -->
+  <path
+    d="M23.8 36.8 H29.2 L43.4 68.0 L48.3 57.6 L55.4 55.1 L46.5 74.4 H41.0 Z"
+    fill="#C88A2E"
+  />
+  <!-- Upper right leg + upward-right arrowhead -->
+  <path
+    d="M53.2 48.2 L60.3 32.8 L56.6 34.6 L54.7 30.8 L67.1 24.4 L69.7 38.2 L65.6 38.9 L64.8 34.4 L59.1 46.8 Z"
+    fill="#C88A2E"
+  />
+  <!-- Smooth curved forward arrow branching from the V vertex -->
+  <path
+    d="M40.3 64.2 C41.6 52.8 52.0 47.4 67.6 47.4 L63.7 43.5 L66.7 40.5 L75.9 49.7 L66.7 58.9 L63.7 55.9 L67.6 52.0 C54.5 52.0 45.6 56.2 43.6 66.8 Z"
+    fill="#C88A2E"
+  />
+</svg>

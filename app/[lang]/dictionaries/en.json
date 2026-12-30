@@ -59,6 +59,145 @@
         "link": "https://locusfinance.app"
       },
       {
+        "id": "carnet",
+        "name": "Carnet",
+        "platforms": [
+          "Web"
+        ],
+        "tags": [
+          "AI SDR",
+          "B2B OUTBOUND",
+          "NEXT.JS",
+          "INNGEST"
+        ],
+        "description": "Autonomous B2B outbound AI SDR and hybrid lead discovery platform combining prospect enrichment, IMAP/SMTP email sequences, and event-driven workflow automation.",
+        "link": ""
+      },
+      {
+        "id": "ozawapi",
+        "name": "Ozawapi",
+        "platforms": [
+          "Web"
+        ],
+        "tags": [
+          "FLEET IOT",
+          "FUEL THEFT",
+          "COLD CHAIN",
+          "MAPS"
+        ],
+        "description": "Real-time fuel-theft detection, sabotage alerting, and cold-chain compliance monitoring for truck fleets operating in the Republic of the Congo.",
+        "link": ""
+      },
+      {
+        "id": "aurelia-hr",
+        "name": "Aurelia HR",
+        "platforms": [
+          "Web",
+          "Android",
+          "iOS"
+        ],
+        "tags": [
+          "AI HR ASSISTANT",
+          "FR / EN",
+          "WORKFLOWS",
+          "DOCUMENTS"
+        ],
+        "description": "Company-wide bilingual HR assistant grounded in internal policies and records: answers employee questions, drafts requests, and executes actions once approved.",
+        "link": ""
+      },
+      {
+        "id": "velox",
+        "name": "VELOX",
+        "platforms": [
+          "Web"
+        ],
+        "tags": [
+          "AI PROCUREMENT",
+          "MULTI-TENANT SAAS",
+          "CEMAC",
+          "COLLABORATION"
+        ],
+        "description": "AI-powered procurement intelligence and bid management SaaS for the CEMAC region featuring real-time collaborative proposal editing and verified document vaults.",
+        "link": ""
+      },
+      {
+        "id": "linuxdm",
+        "name": "LinuxDM",
+        "platforms": [
+          "Linux"
+        ],
+        "tags": [
+          "RUST",
+          "TAURI 2",
+          "SYSTEMS",
+          "MV3 EXTENSION"
+        ],
+        "description": "Native multi-connection Linux download manager written in Rust with dynamic segmentation, SQLite WAL crash-safe persistence, 0600 Unix socket IPC, D-Bus integration, Tauri 2 UI, and a Manifest V3 browser extension.",
+        "link": ""
+      },
+      {
+        "id": "mallos",
+        "name": "MallOS",
+        "platforms": [
+          "Web"
+        ],
+        "tags": [
+          "SHOPPING MALLS",
+          "QR PORTAL",
+          "MULTI-SITE",
+          "SAAS"
+        ],
+        "description": "Operating platform for shopping malls and retail tenants: QR visitor portal, merchant workspace, subscription & lease billing, and multi-mall administration.",
+        "link": ""
+      },
+      {
+        "id": "lhorizon",
+        "name": "L'horizon",
+        "platforms": [
+          "Web"
+        ],
+        "tags": [
+          "E-COMMERCE",
+          "MOBILE MONEY",
+          "REFERRALS",
+          "CONGO"
+        ],
+        "description": "Congolese multi-category online storefront (food delivery, electronics, cosmetics, fashion) with a built-in referral program, XAF pricing, and MTN MoMo / Airtel Money checkout.",
+        "link": ""
+      },
+      {
+        "id": "fecoket",
+        "name": "FECOKET",
+        "platforms": [
+          "Web"
+        ],
+        "tags": [
+          "SPORTS FEDERATION",
+          "BASKETBALL",
+          "GSAP",
+          "NEXT.JS 16"
+        ],
+        "description": "Official web platform for the Congolese Basketball Federation showcasing national competitions, news, and custom editorial motion built with Next.js 16, GSAP, and Lenis.",
+        "link": ""
+      },
+      {
+        "id": "trilingo",
+        "name": "TriLingo",
+        "platforms": [
+          "Web",
+          "Android",
+          "iOS"
+        ],
+        "tags": [
+          "EDTECH",
+          "SPANISH / MANDARIN / GERMAN",
+          "SRS",
+          "CEFR A1-B1"
+        ],
+        "description": "Evidence-based language learning app for Spanish, Mandarin Chinese, and German combining spaced repetition, active retrieval, and high-variability phonetic training.",
+        "link": ""
+      },
+      {
         "id": "jecontribue-crowdfunding",
         "name": "JE CONTRIBUE",
         "platforms": [
@@ -363,6 +502,7 @@
     "stack": "Stack",
     "architecture": "Architecture decisions",
     "features": "Features",
+    "promos": "Promotional visuals",
     "live": "Visit site",
     "source": "Source code",
     "categories": {
